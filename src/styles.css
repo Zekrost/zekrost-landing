@@ -2,6 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/lato-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/lato-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/lato-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/lato-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dejavu-sans-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/dejavu-sans-mono-700.woff2") format("woff2");
+}
+
 @layer base {
   html {
     background: #F7F5EF;
@@ -12,7 +82,7 @@
   body {
     background: #F7F5EF;
     color: #191916;
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-family: "Lato", Arial, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -23,7 +93,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: 96px;
   }
 
   ::-webkit-scrollbar {
@@ -48,38 +118,45 @@
   --zk-panel: #FFFFFF;
   --zk-ink: #191916;
   --zk-secondary: #585852;
-  --zk-rule: #D9D7CE;
+  --zk-rule: #D6D3CA;
   --zk-control: #73736B;
   --zk-signal: #FF6B35;
+  --zk-ink-orange: #A3320C;
+  --zk-light-orange: #FF936C;
   --zk-link: #A3320C;
   --zk-action: #191916;
-  --zk-on-action: #FFFFFF;
-  --zk-hover: #363630;
+  --zk-on-action: #F7F5EF;
+  --zk-hover: #363631;
   --zk-focus: #A3320C;
-  --zk-title: "Manrope", system-ui, sans-serif;
-  --zk-body: "IBM Plex Sans", system-ui, sans-serif;
-  --zk-code: "DM Mono", ui-monospace, monospace;
-  --zk-gutter: clamp(1rem, 5vw, 5rem);
+  --zk-title: "Montserrat", Arial, sans-serif;
+  --zk-body: "Lato", Arial, sans-serif;
+  --zk-code: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --zk-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --zk-gap: clamp(1rem, 2.5vw, 2rem);
+  --zk-section: clamp(4.5rem, 9vw, 7.5rem);
+  --zk-radius: 0.625rem;
+  --zk-motion: 180ms;
   min-height: 100vh;
   color: var(--zk-ink);
   background: var(--zk-bg);
-  font: 1rem/1.55 var(--zk-body);
+  font: 400 1rem/1.6 var(--zk-body);
 }
 
-.zk[data-theme="dark"],
 .zk [data-theme="dark"] {
   color-scheme: dark;
-  --zk-bg: #171715;
-  --zk-panel: #22221F;
+  --zk-bg: #191916;
+  --zk-panel: #242421;
   --zk-ink: #F7F5EF;
   --zk-secondary: #BFBEBA;
-  --zk-rule: #41413C;
+  --zk-rule: #363631;
   --zk-control: #91918A;
   --zk-link: #FF936C;
-  --zk-action: var(--zk-signal);
+  --zk-action: #FF6B35;
   --zk-on-action: #191916;
-  --zk-hover: #FF865A;
+  --zk-hover: #FF936C;
   --zk-focus: #FF936C;
+  background: var(--zk-bg);
+  color: var(--zk-ink);
 }
 
 .zk :focus-visible {
@@ -89,163 +166,198 @@
 
 @layer components {
   .zk-wrap {
-    inline-size: min(78rem, 100% - 2 * var(--zk-gutter));
+    inline-size: min(80rem, 100% - 2 * var(--zk-gutter));
     margin-inline: auto;
   }
 
-  .zk-display {
-    font: 700 clamp(2.25rem, 5vw, 4.75rem) / 1.04 var(--zk-title);
-    letter-spacing: -0.045em;
-    text-wrap: balance;
+  .zk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zk-gap);
   }
 
-  .zk-section-title {
-    font: 700 clamp(1.625rem, 2.9vw, 2.85rem) / 1.12 var(--zk-title);
+  @media (min-width: 768px) {
+    .zk-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .zk-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .zk-section {
+    padding-block: var(--zk-section);
+  }
+
+  .zk-section-compact {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .zk-page-hero {
+    padding-block: clamp(4rem, 9vw, 8rem) clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .zk-display {
+    font: 700 clamp(2.375rem, 5.7vw, 5.25rem) / 1.07 var(--zk-title);
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
-  .zk-intro {
-    max-width: 38rem;
-    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
-    line-height: 1.55;
-    color: var(--zk-secondary);
+  .zk-page-title {
+    font: 700 clamp(2.375rem, 4.8vw, 4rem) / 1.1 var(--zk-title);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
-  .zk-label {
-    @apply font-mono text-xs font-semibold uppercase tracking-[0.08em];
+  .zk-h2 {
+    font: 700 clamp(1.75rem, 3.4vw, 3rem) / 1.15 var(--zk-title);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  .zk-mono {
-    @apply font-mono text-[13px] leading-[1.45] tracking-normal;
-    font-variant-numeric: tabular-nums;
+  .zk-h3 {
+    font: 700 clamp(1.375rem, 2vw, 1.75rem) / 1.25 var(--zk-title);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
-  .zk-action {
+  .zk-lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+
+  .zk-eyebrow {
+    margin-bottom: 1rem;
+    color: var(--zk-ink-orange);
+    font: 700 0.8125rem/1.4 var(--zk-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .zk-eyebrow-inverted {
+    color: var(--zk-light-orange);
+  }
+
+  .zk-button {
     display: inline-flex;
     min-block-size: 2.875rem;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: 0.5rem;
-    background: var(--zk-action);
-    color: var(--zk-on-action);
-    font: 700 0.9375rem/1.3 var(--zk-body);
-    padding-inline: 1.25rem;
-    transition: background-color 120ms ease, transform 120ms ease;
+    font: 700 1rem/1.4 var(--zk-body);
+    padding: 0.75rem 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color var(--zk-motion) ease, border-color var(--zk-motion) ease, color var(--zk-motion) ease, transform var(--zk-motion) ease;
   }
 
-  .zk-action:hover {
+  .zk-button-primary {
+    background: var(--zk-action);
+    color: var(--zk-on-action);
+  }
+
+  .zk-button-primary:hover {
     background: var(--zk-hover);
   }
 
-  .zk-action:active {
-    transform: translateY(1px);
-  }
-
-  .zk-action-secondary {
-    display: inline-flex;
-    min-block-size: 2.875rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    border: 1px solid var(--zk-control);
-    border-radius: 0.5rem;
+  .zk-button-secondary {
+    border-color: var(--zk-control);
     color: var(--zk-ink);
-    font: 700 0.9375rem/1.3 var(--zk-body);
-    padding-inline: 1.25rem;
-    transition: border-color 120ms ease, background-color 120ms ease;
+    background: transparent;
   }
 
-  .zk-action-secondary:hover {
+  .zk-button-secondary:hover {
     border-color: var(--zk-ink);
     background: var(--zk-panel);
   }
 
-  .zk-link {
+  .zk-button:active {
+    transform: translateY(1px);
+  }
+
+  .zk-inline-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--zk-link);
     font-weight: 700;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    text-underline-offset: 0.18em;
   }
 
-  .zk-link:hover {
+  .zk-inline-link:hover {
     text-decoration-thickness: 2px;
   }
-}
 
-/* Vertical orange trace connecting the 3 hero verification layers */
-.zk-trace-list {
-  position: relative;
-  display: grid;
-  gap: 14px;
-  padding-left: 28px;
-}
+  .zk-inline-link-inverted {
+    color: var(--zk-light-orange);
+  }
 
-.zk-trace-list::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 24px;
-  bottom: 24px;
-  width: 2px;
-  background: var(--zk-signal);
-}
+  .zk-statusline {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--zk-secondary);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
 
-.zk-trace-item {
-  position: relative;
-}
-
-.zk-trace-item::before {
-  content: "";
-  position: absolute;
-  left: -26px;
-  top: 20px;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  border: 2.5px solid var(--zk-signal);
-  background: var(--zk-bg);
-}
-
-.zk-trace-item--final::before {
-  background: var(--zk-bg);
-  border: 4px solid var(--zk-signal);
-}
-
-/* Horizontal 4-step process trace (Brand Bible §8.1 / §8.2) */
-.zk-stepper {
-  position: relative;
-}
-
-@media (min-width: 1080px) {
-  .zk-stepper::before {
+  .zk-statusline::before {
     content: "";
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 7px;
-    height: 2px;
+    width: 0.625rem;
+    height: 0.625rem;
+    flex: 0 0 auto;
+    border-radius: 2px;
     background: var(--zk-signal);
   }
-}
 
-.zk-step-dot {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  border: 2.5px solid var(--zk-signal);
-  background: var(--zk-bg);
-}
+  .zk-statusline-inverted {
+    color: var(--zk-secondary);
+  }
 
-.zk-step-dot--final {
-  background: var(--zk-ink);
-  border: 4px solid var(--zk-signal);
+  .zk-surface {
+    border: 1px solid var(--zk-rule);
+    border-radius: var(--zk-radius);
+    background: var(--zk-panel);
+  }
+
+  .zk-mono {
+    font-family: var(--zk-code);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zk-skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    transform: translateY(-160%);
+    border-radius: 0.375rem;
+    background: var(--zk-action);
+    color: var(--zk-on-action);
+    font: 700 0.875rem/1.4 var(--zk-body);
+    padding: 0.625rem 1rem;
+    transition: transform var(--zk-motion) ease;
+  }
+
+  .zk-skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 {
   "name": "zekrost",
   "version": "1.0.0",
-  "description": "Zekrost — Construye el software. Comprueba lo que hace.",
+  "description": "Zekrost — Engineering what comes next. Productos e infraestructura de software, e ingeniería empresarial.",
   "type": "module",
   "scripts": {
     "dev": "npm run build:css && concurrently -k \"npm:watch:css\" \"vite\"",

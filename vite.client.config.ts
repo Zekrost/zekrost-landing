@@ -2,6 +2,9 @@ import { defineConfig } from "vite";
 import elurJsPlugin from "@elurjs/vite-plugin-elur";
 
 export default defineConfig({
+  resolve: {
+    dedupe: ["@elurjs/core"],
+  },
   publicDir: false,
   plugins: [elurJsPlugin()],
   build: {

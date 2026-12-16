@@ -22,3 +22,11 @@ export function MailIcon(cls = "w-5 h-5") {
     <path d="m3 7 9 6 9-6" />
   </svg>`;
 }
+
+export function ArrowRightIcon(cls = "w-4 h-4") {
+  return html`<svg class=${cls} fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 12h14" />
+    <path d="m13 6 6 6-6 6" />
+  </svg>`;
+}

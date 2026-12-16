@@ -1,0 +1,22 @@
+{
+  "name": "Zekrost",
+  "short_name": "Zekrost",
+  "description": "Zekrost desarrolla productos e infraestructura de software y presta servicios especializados de ingeniería empresarial.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F7F5EF",
+  "theme_color": "#191916",
+  "icons": [
+    {
+      "src": "/images/brand/zekrost-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/zekrost-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

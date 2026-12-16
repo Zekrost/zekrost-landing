@@ -1,5 +1,7 @@
 import { html } from "@elurjs/core";
 import type { GenerateMetadata } from "@elurjs/kit";
+import { ROUTES } from "./data/content.ts";
+import { PrimaryLink, SecondaryLink } from "./components/ui.ts";
 
 export const generateMetadata: GenerateMetadata = () => ({
   title: "Página no encontrada — Zekrost",
@@ -8,12 +10,19 @@ export const generateMetadata: GenerateMetadata = () => ({
 
 export default function NotFoundPage() {
   return html`
-    <section data-theme="dark" class="flex min-h-[70vh] items-center justify-center bg-zk-dark-bg pt-16 text-zk-dark-ink">
-      <div class="px-6 text-center">
-        <p class="font-mono text-[56px] font-medium leading-none tracking-[-0.03em] text-zk-dark-ink">404</p>
-        <h1 class="mt-5 font-title text-[32px] font-bold leading-[1.14] tracking-[-0.03em] text-zk-dark-ink">Página no encontrada</h1>
-        <p class="mt-3 text-base leading-[1.6] text-zk-dark-secondary">La página que buscas no existe o fue movida.</p>
-        <a href="/" class="zk-action mt-8">Volver al inicio</a>
+    <section class="zk-page-hero">
+      <div class="zk-wrap">
+        <div class="max-w-[46rem]">
+          <p class="zk-mono text-[4rem] font-bold leading-none text-zk-ink">404</p>
+          <h1 class="zk-page-title mt-6 text-zk-ink">Página no encontrada</h1>
+          <p class="zk-lead mt-6 text-zk-secondary">
+            La página que buscas no existe o fue movida. Puedes volver al inicio o continuar por una de las rutas principales.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            ${PrimaryLink(ROUTES.home, "Volver al inicio")}
+            ${SecondaryLink(ROUTES.contact, "Contactar con Zekrost")}
+          </div>
+        </div>
       </div>
     </section>
   `;
