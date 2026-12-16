@@ -1,108 +1,132 @@
 import { html } from "@elurjs/core";
-import { HERO_FEATURES, TRUST_STATS, WHATSAPP_URL } from "../../data/content.ts";
-import { ChevronIcon, Logo, WhatsAppIcon } from "../icons.ts";
 
-export function Hero() {
+function VerificationVisual() {
   return html`
-    <header
-      class="relative min-h-screen flex items-center bg-gradient-to-br from-navy-800 via-navy-500 to-navy-600 overflow-hidden">
-      <!-- Ambient blobs -->
-      <div
-        class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-cyan-500/[.07] rounded-full blur-3xl animate-pulse-ring pointer-events-none">
-      </div>
-      <div class="absolute bottom-[-15%] left-[-8%] w-[400px] h-[400px] bg-cyan-500/[.05] rounded-full blur-3xl animate-pulse-ring pointer-events-none"
-        style="animation-delay:2s"></div>
-      <!-- Grid -->
-      <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
-      <!-- Diagonal accent -->
-      <div
-        class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none z-10">
+    <figure class="rounded-xl border border-zk-dark-rule bg-zk-dark-panel p-5 sm:p-6" aria-labelledby="hero-diagram-caption">
+      <div class="flex items-center justify-between gap-3 border-b border-zk-dark-rule pb-4">
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-zk-dark-link">
+          Cómo funciona Elur Preflight
+        </span>
+        <span class="rounded-full border border-zk-dark-rule px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-zk-dark-secondary">
+          Caso ilustrativo
+        </span>
       </div>
 
-      <div class="relative z-20 max-w-7xl mx-auto px-6 pt-28 pb-20 lg:pt-32 w-full">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <!-- Left content -->
-          <div>
-            <div
-              class="hero-up-1 inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-400/20 rounded-full px-4 py-2 mb-8">
-              <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
-              <span class="font-display text-xs font-bold tracking-wider text-cyan-300 uppercase">Entrega en
-                2–4 semanas</span>
-            </div>
-
-            <h1
-              class="hero-up-2 font-display text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-black text-white leading-[1.08] tracking-tight mb-6">
-              Tu idea, convertida en <span class="text-gradient">software real</span>
-            </h1>
-
-            <p class="hero-up-3 text-lg text-navy-50/70 max-w-lg leading-relaxed mb-10">
-              Desarrollamos aplicaciones web, móviles e integramos <strong
-                class="text-white font-semibold">inteligencia artificial</strong> para que tu negocio
-              escale. Sin rodeos, sin demoras.
-            </p>
-
-            <div class="hero-up-4 flex flex-col sm:flex-row gap-4">
-              <a href=${WHATSAPP_URL}
-                target="_blank"
-                class="btn-glow relative z-10 inline-flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-500 to-cyan-400 text-white font-display font-bold text-base px-8 py-4 rounded-full hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300">
-                ${WhatsAppIcon()}
-                Solicita tu cotización
-              </a>
-              <a href="#caso-de-exito"
-                class="inline-flex items-center justify-center gap-2 text-white/80 font-display font-semibold text-base px-8 py-4 rounded-full border border-white/15 hover:border-cyan-400/40 hover:bg-cyan-500/5 transition-all duration-300">
-                Ver caso de éxito
-                ${ChevronIcon()}
-              </a>
-            </div>
+      <div class="zk-trace-list mt-5" aria-hidden="true">
+        <div class="zk-trace-item rounded-lg border border-zk-dark-rule bg-zk-dark-bg p-4">
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-zk-dark-secondary">
+            <span>01 · Pantalla en tu app</span>
+            <span>Lo que ve el usuario</span>
           </div>
+          <div class="mt-3 flex items-center justify-between gap-3 rounded-md border border-zk-dark-rule bg-zk-dark-panel px-3 py-2.5">
+            <div>
+              <p class="font-title text-sm font-bold text-zk-dark-ink">Ana Gómez</p>
+              <p class="text-xs text-zk-dark-secondary">Permiso visible: Solo lectura</p>
+            </div>
+            <span class="rounded bg-zk-dark-ink px-2.5 py-1 text-xs font-bold text-zk-ink">
+              Invitar
+            </span>
+          </div>
+        </div>
 
-          <!-- Right: Floating visual element -->
-          <div class="hero-up-5 hidden lg:flex justify-center items-center relative">
-            <div class="relative">
-              <!-- Glow behind -->
-              <div class="absolute inset-0 bg-cyan-500/20 rounded-3xl blur-3xl scale-90"></div>
-              <!-- Card -->
-              <div class="relative bg-white/[.04] border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
-                <div class="w-72 h-24 mx-auto mb-6 flex items-center justify-center animate-float">
-                  ${Logo({ className: "w-80 h-auto", eager: true })}
-                </div>
-                <div class="space-y-3">
-                  ${HERO_FEATURES.map(
-                    (f) => html`
-                      <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
-                        <div
-                          class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center text-lg">
-                          ${f.icon}</div>
-                        <div>
-                          <div class="font-display text-sm font-bold text-white">${f.title}</div>
-                          <div class="text-xs text-white/70">${f.subtitle}</div>
-                        </div>
-                        <div class="ml-auto w-2 h-2 bg-emerald-400 rounded-full animate-pulse"
-                          style=${f.pulseDelay ? `animation-delay:${f.pulseDelay}` : null}></div>
-                      </div>
-                    `,
-                  )}
-                </div>
-              </div>
+        <div class="zk-trace-item rounded-lg border border-zk-dark-rule bg-zk-dark-bg p-4">
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-zk-dark-secondary">
+            <span>02 · Acción al pulsar</span>
+            <span>Lo que ocurre por debajo</span>
+          </div>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2 font-mono text-xs">
+            <div class="rounded-md border border-verdict-pass/45 bg-zk-dark-panel px-3 py-2">
+              <span class="block text-[11px] text-[#7CE0A8]">Web · Correcto</span>
+              <code class="mt-0.5 block text-zk-dark-ink">role = "reader"</code>
+            </div>
+            <div class="rounded-md border border-[#F07878]/50 bg-zk-dark-panel px-3 py-2">
+              <span class="block text-[11px] text-[#FF9B9B]">Android · Fallo silencioso</span>
+              <code class="mt-0.5 block text-zk-dark-ink">role = "admin"</code>
             </div>
           </div>
         </div>
 
-        <!-- Trust strip -->
-        <div class="hero-up-5 mt-16 pt-10 border-t border-white/[.06] flex flex-wrap gap-x-12 gap-y-4 items-center">
-          ${TRUST_STATS.map(
-            (s) => html`
+        <div class="zk-trace-item zk-trace-item--final rounded-lg border border-zk-signal/70 bg-zk-dark-bg p-4">
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-zk-dark-link">
+            <span>03 · Dictamen antes de publicar</span>
+            <span>Elur Preflight</span>
+          </div>
+          <p class="mt-2 font-title text-base font-bold text-zk-dark-ink">
+            Publicación bloqueada en Android
+          </p>
+          <p class="mt-1 text-xs leading-[1.5] text-zk-dark-secondary">
+            La pantalla prometía «Solo lectura», pero intentó conceder acceso de administrador. Se detiene antes de llegar a clientes.
+          </p>
+        </div>
+      </div>
+
+      <figcaption id="hero-diagram-caption" class="mt-4 border-t border-zk-dark-rule pt-3 text-xs leading-[1.55] text-zk-dark-secondary">
+        Ejemplo ilustrativo (Atlas): Elur verifica el comportamiento real de cada pantalla generada por IA o por un catálogo compartido antes de salir a producción.
+      </figcaption>
+    </figure>
+  `;
+}
+
+export function Hero() {
+  return html`
+    <header data-theme="dark" class="border-b border-zk-dark-rule bg-zk-dark-bg text-zk-dark-ink">
+      <div class="zk-wrap pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div class="lg:col-span-7">
+            <p class="zk-label text-zk-dark-link">Zekrost S.A.S. · Ingeniería y plataforma de software</p>
+            <h1 class="zk-display mt-5 max-w-[720px]">Construye el software. Comprueba lo que hace.</h1>
+            <p class="zk-intro mt-6">
+              Desarrollamos <strong class="font-semibold text-zk-dark-ink">Elur</strong> —una familia de productos de Zekrost para construir aplicaciones en web, móvil y escritorio y comprobar qué ejecutan sus pantallas antes de salir a producción— y diseñamos software empresarial crítico bajo el mismo estándar.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <a href="#verificacion" class="zk-action">Ver demostración interactiva</a>
+              <a href="#productos" class="zk-action-secondary">Conocer productos y servicios</a>
+            </div>
+
+            <div class="mt-9 grid gap-4 border-t border-zk-dark-rule pt-6 sm:grid-cols-3">
               <div>
-                <div class=${s.accent
-                  ? "font-display text-3xl font-black text-cyan-400"
-                  : "font-display text-3xl font-black text-white"}>
-                  ${s.value}
-                  ${s.unit ? html`<span class="text-lg font-semibold text-white/50"> ${s.unit}</span>` : null}
-                </div>
-                <div class="text-xs text-white/70 mt-0.5">${s.label}</div>
+                <p class="font-mono text-sm font-medium text-zk-dark-ink">Web, móvil y escritorio</p>
+                <p class="mt-1 text-xs leading-[1.5] text-zk-dark-secondary">Un solo estándar nativo para 6 sistemas operativos.</p>
               </div>
-            `,
-          )}
+              <div>
+                <p class="font-mono text-sm font-medium text-zk-dark-ink">Verificación previa</p>
+                <p class="mt-1 text-xs leading-[1.5] text-zk-dark-secondary">Detecta fallos de permisos, datos y diseño en tu CI.</p>
+              </div>
+              <div>
+                <p class="font-mono text-sm font-medium text-zk-dark-ink">Ingeniería selectiva</p>
+                <p class="mt-1 text-xs leading-[1.5] text-zk-dark-secondary">Sistemas empresariales a medida por hitos cerrados.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            ${VerificationVisual()}
+          </div>
+        </div>
+
+        <div class="mt-14 grid gap-6 border-t border-zk-dark-rule pt-8 md:grid-cols-2 lg:mt-16 lg:gap-8">
+          <a href="#productos" class="group rounded-xl border border-zk-dark-rule bg-zk-dark-panel p-6 transition-colors hover:border-zk-dark-control">
+            <div class="flex items-center justify-between gap-4">
+              <span class="zk-label text-zk-dark-link">01 · Plataforma de productos</span>
+              <span class="font-mono text-xs text-zk-dark-secondary transition-colors group-hover:text-zk-dark-ink">Explorar ↓</span>
+            </div>
+            <h2 class="mt-3 font-title text-2xl font-bold tracking-[-0.025em] text-zk-dark-ink">Familia Elur</h2>
+            <p class="mt-2 text-sm leading-[1.6] text-zk-dark-secondary">
+              Para equipos de producto e ingeniería que construyen aplicaciones multiplataforma o necesitan verificar pantallas generadas por IA antes de cada entrega.
+            </p>
+          </a>
+
+          <a href="#ingenieria" class="group rounded-xl border border-zk-dark-rule bg-zk-dark-panel p-6 transition-colors hover:border-zk-dark-control">
+            <div class="flex items-center justify-between gap-4">
+              <span class="zk-label text-zk-dark-link">02 · División empresarial</span>
+              <span class="font-mono text-xs text-zk-dark-secondary transition-colors group-hover:text-zk-dark-ink">Ver alcance ↓</span>
+            </div>
+            <h2 class="mt-3 font-title text-2xl font-bold tracking-[-0.025em] text-zk-dark-ink">Zekrost Engineering</h2>
+            <p class="mt-2 text-sm leading-[1.6] text-zk-dark-secondary">
+              Para empresas que necesitan diseñar y construir sistemas operativos propios, aplicaciones web/móviles, integraciones o IA aplicada con alcance cerrado.
+            </p>
+          </a>
         </div>
       </div>
     </header>

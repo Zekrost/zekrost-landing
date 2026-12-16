@@ -1,7 +1,7 @@
 {
   "name": "zekrost",
   "version": "1.0.0",
-  "description": "Zekrost — Software & Inteligencia Artificial para tu negocio",
+  "description": "Zekrost — Construye el software. Comprueba lo que hace.",
   "type": "module",
   "scripts": {
     "dev": "npm run build:css && concurrently -k \"npm:watch:css\" \"vite\"",
@@ -30,11 +30,11 @@
   },
   "homepage": "https://github.com/Zekrost/zekrost-landing#readme",
   "dependencies": {
-    "@elurjs/core": "^3.6.2",
-    "@elurjs/kit": "^2.4.10"
+    "@elurjs/core": "^4.1.0",
+    "@elurjs/kit": "^2.7.0"
   },
   "devDependencies": {
-    "@elurjs/vite-plugin-elur": "^2.1.0",
+    "@elurjs/vite-plugin-elur": "^2.2.1",
     "concurrently": "^9.2.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^7.0.2",

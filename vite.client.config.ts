@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: ".elur/entry-client.ts",
       output: {
-        entryFileNames: "entry-client.js",
+        entryFileNames: "entry-client.[hash].js",
         format: "es",
       },
     },

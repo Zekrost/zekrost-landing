@@ -1,7 +1,7 @@
 import type { PageDataLoad } from "@elurjs/kit";
 
 const FONT_CSS_URL =
-  "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap";
+  "https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap";
 
 const APPLE_ICON_SIZES = [57, 60, 72, 76, 114, 120, 144, 152, 180];
 
@@ -17,9 +17,9 @@ export const load: PageDataLoad = () => ({
     '<link rel="icon" type="image/png" sizes="96x96" href="/images/ico/favicon-96x96.png">',
     '<link rel="icon" type="image/png" sizes="16x16" href="/images/ico/favicon-16x16.png">',
     '<link rel="manifest" href="/images/ico/manifest.json">',
-    '<meta name="msapplication-TileColor" content="#ffffff">',
+    '<meta name="msapplication-TileColor" content="#171715">',
     '<meta name="msapplication-TileImage" content="/images/ico/ms-icon-144x144.png">',
-    '<meta name="theme-color" content="#ffffff">',
+    '<meta name="theme-color" content="#171715">',
     '<link rel="preconnect" href="https://fonts.googleapis.com">',
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     `<link rel="preload" as="style" href="${FONT_CSS_URL}">`,

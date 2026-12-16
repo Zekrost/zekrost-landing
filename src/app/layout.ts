@@ -5,8 +5,10 @@ import { Footer } from "./components/Footer.ts";
 
 export default function RootLayout({ children }: LayoutProps) {
   return html`
-    ${island("Nav", Nav, {}, "load")}
-    <main>${children}</main>
-    ${Footer()}
+    <div class="zk">
+      ${island("Nav", Nav, {}, "load")}
+      <main>${children}</main>
+      ${Footer()}
+    </div>
   `;
 }
