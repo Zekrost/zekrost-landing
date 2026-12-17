@@ -56,7 +56,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     studio: {
       title: "Elur Studio",
       body: "Para equipos que necesitan convertir una idea en una aplicación mantenible y trabajar sobre una base técnica comprensible. Studio combina creación asistida, edición visual, componentes reutilizables, verificación y exportación.",
-      status: "En desarrollo · primer alcance comercial previsto para Web y Android",
+      status: "En desarrollo · Web, Android, iOS, Windows, macOS y Linux",
       link: "Ver Studio en detalle",
       interest: "Registrar interés",
       caption: "Ilustración conceptual de composición y exportación. No es una captura de Studio.",
@@ -122,7 +122,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     studio: {
       title: "Elur Studio",
       body: "For teams that need to turn an idea into a maintainable application on a technical foundation they understand. Studio combines assisted creation, visual editing, reusable components, verification, and export.",
-      status: "In development · initial commercial scope planned for Web and Android",
+      status: "In development · Web, Android, iOS, Windows, macOS, and Linux",
       link: "View Studio in detail",
       interest: "Register interest",
       caption: "Conceptual illustration of composition and export. It is not a Studio screenshot.",
@@ -192,14 +192,14 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     meta: {
       title: "Elur Studio — Crear aplicaciones con código propio",
       description:
-        "Elur Studio es el entorno de Zekrost para crear, revisar y exportar aplicaciones con una base mantenible. Primer alcance comercial previsto para Web y Android.",
-      keywords: "Elur Studio, crear aplicaciones, exportar código, aplicaciones Web y Android",
+        "Elur Studio es el entorno de Zekrost para crear, revisar y exportar aplicaciones con una base mantenible y cobertura para Web, Android, iOS, Windows, macOS y Linux.",
+      keywords: "Elur Studio, crear aplicaciones, exportar código, aplicaciones multiplataforma",
     },
     hero: {
       eyebrow: "Elur Studio",
       title: "Crear una aplicación y conservar el control de su código",
       lead: "Studio está concebido para que desarrolladores, fundadores y equipos de producto diseñen una solución, revisen su comportamiento y continúen su desarrollo con herramientas convencionales cuando lo necesiten.",
-      status: "En desarrollo · primer alcance comercial previsto para Web y Android",
+      status: "En desarrollo · Web, Android, iOS, Windows, macOS y Linux",
       primary: "Registrar interés en acceso anticipado",
       secondary: "Ver base tecnológica",
       caption: "Ilustración conceptual del trabajo modular en Studio. No es una captura del producto.",
@@ -208,7 +208,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     ownership: {
       title: "Un resultado que el equipo puede conservar",
       body: "La inteligencia artificial facilita parte del trabajo inicial, pero Studio se define por lo que el usuario puede conservar: una aplicación revisada, código exportable y una base que el equipo puede mantener también fuera del editor.",
-      scope: "El primer alcance comercial contempla aplicaciones operativas para Web y Android, como catálogos, inventarios, paneles y portales. iOS y escritorio corresponden a fases posteriores.",
+      scope: "La cobertura contempla aplicaciones operativas para Web, Android, iOS, Windows, macOS y Linux: catálogos, inventarios, paneles y portales que el equipo puede ejecutar y mantener en la plataforma que necesite.",
     },
     capabilities: {
       title: "Capacidades organizadas por tarea",
@@ -264,23 +264,25 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       ],
     },
     platforms: {
-      title: "Plataformas iniciales y planificadas",
-      lead: "El alcance comercial se separa de la matriz del motor abierto. Studio empieza donde puede sostener una experiencia completa de creación, verificación y exportación.",
+      title: "Seis plataformas, una misma base",
+      lead: "Studio se desarrolla para que una misma aplicación llegue a web, móvil y escritorio sin convertir la portabilidad en un proyecto aparte. Los seis destinos comparten el mismo modelo de interfaz, componentes y verificación.",
       rows: [
-        { platform: "Web", status: "Primer alcance", description: "Aplicaciones operativas con SSR/SSG y despliegue controlado por el equipo." },
-        { platform: "Android", status: "Primer alcance", description: "Aplicaciones nativas compatibles dentro del flujo de referencia; publicación en tienda fuera del MVP." },
-        { platform: "iOS", status: "Planificado", description: "La infraestructura avanza, pero no forma parte de la disponibilidad comercial inicial." },
-        { platform: "Escritorio", status: "Planificado", description: "Windows, macOS y Linux se evaluarán después del primer ciclo comercial." },
+        { platform: "Web", status: "En el alcance", description: "Aplicaciones operativas con SSR/SSG, ejecución en navegador y despliegue controlado por el equipo." },
+        { platform: "Android", status: "En el alcance", description: "Aplicaciones nativas sobre el host Kotlin/JNI de la infraestructura abierta, la línea con mayor evidencia en dispositivo físico." },
+        { platform: "iOS", status: "En el alcance", description: "Aplicaciones nativas sobre el host SwiftPM/UIKit, dentro del mismo modelo de interfaz y comportamiento." },
+        { platform: "Windows", status: "En el alcance", description: "Aplicaciones de escritorio sobre el host WinUI 3/Win32 de la infraestructura abierta." },
+        { platform: "macOS", status: "En el alcance", description: "Aplicaciones de escritorio sobre el host AppKit/Swift, con paquetes precompilados publicados." },
+        { platform: "Linux", status: "En el alcance", description: "Aplicaciones de escritorio sobre el host GTK4 con Taffy, host de referencia de la verificación multiplataforma." },
       ],
-      note: "Que Elur Universal documente hosts adicionales no significa que Studio los ofrezca comercialmente desde el primer lanzamiento.",
+      note: "La cobertura se apoya en los hosts publicados y verificables de Elur Universal. Studio sigue en desarrollo; la disponibilidad comercial se comunicará por separado.",
     },
     scope: {
       title: "Alcance claro desde el principio",
       lead: "Studio concentra su primera etapa en aplicaciones operativas. La prioridad es que puedan crearse, revisarse y exportarse con un nivel de calidad comprobable.",
       suitableTitle: "Adecuado para",
       suitable: "Catálogos, inventarios, pedidos, paneles internos, portales de clientes y primeras versiones de productos operativos.",
-      outsideTitle: "Fuera del primer alcance",
-      outside: "Juegos, editores visuales de propósito general, sitios puramente decorativos y disponibilidad comercial de iOS o escritorio.",
+      outsideTitle: "Fuera del alcance",
+      outside: "Juegos, editores visuales de propósito general y sitios puramente decorativos.",
     },
     relation: {
       title: "Una base abierta, una operación posterior",
@@ -300,14 +302,14 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     meta: {
       title: "Elur Studio — Create applications with code you control",
       description:
-        "Elur Studio is Zekrost's environment for creating, reviewing, and exporting applications on a maintainable foundation. Initial commercial scope planned for Web and Android.",
-      keywords: "Elur Studio, create applications, export code, Web and Android applications",
+        "Elur Studio is Zekrost's environment for creating, reviewing, and exporting applications on a maintainable foundation, with coverage for Web, Android, iOS, Windows, macOS, and Linux.",
+      keywords: "Elur Studio, create applications, export code, cross-platform applications",
     },
     hero: {
       eyebrow: "Elur Studio",
       title: "Create an application and keep control of its code",
       lead: "Studio is designed so developers, founders, and product teams can design a solution, review its behavior, and continue its development with conventional tools when needed.",
-      status: "In development · initial commercial scope planned for Web and Android",
+      status: "In development · Web, Android, iOS, Windows, macOS, and Linux",
       primary: "Register interest in early access",
       secondary: "View technical foundation",
       caption: "Conceptual illustration of modular work in Studio. It is not a product screenshot.",
@@ -316,7 +318,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     ownership: {
       title: "A result the team can keep",
       body: "Artificial intelligence facilitates part of the initial work, but Studio is defined by what the user can keep: a reviewed application, exportable code, and a foundation the team can continue to maintain outside the editor.",
-      scope: "The initial commercial scope covers operational applications for Web and Android, such as catalogs, inventories, dashboards, and portals. iOS and desktop correspond to later phases.",
+      scope: "The coverage includes operational applications for Web, Android, iOS, Windows, macOS, and Linux: catalogs, inventories, dashboards, and portals that the team can run and maintain on the platform it needs.",
     },
     capabilities: {
       title: "Capabilities organized by task",
@@ -372,23 +374,25 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       ],
     },
     platforms: {
-      title: "Initial and planned platforms",
-      lead: "Commercial scope is separate from the open engine matrix. Studio starts where it can sustain a complete creation, verification, and export experience.",
+      title: "Six platforms, one foundation",
+      lead: "Studio is being developed so the same application reaches web, mobile, and desktop without turning portability into a separate project. All six targets share the same interface, component, and verification model.",
       rows: [
-        { platform: "Web", status: "Initial scope", description: "Operational applications with SSR/SSG and deployment controlled by the team." },
-        { platform: "Android", status: "Initial scope", description: "Compatible native applications within the reference flow; store publishing is outside the MVP." },
-        { platform: "iOS", status: "Planned", description: "The infrastructure is advancing, but it is not part of the initial commercial availability." },
-        { platform: "Desktop", status: "Planned", description: "Windows, macOS, and Linux will be evaluated after the first commercial cycle." },
+        { platform: "Web", status: "In scope", description: "Operational applications with SSR/SSG, browser execution, and deployment controlled by the team." },
+        { platform: "Android", status: "In scope", description: "Native applications on the open infrastructure's Kotlin/JNI host, the lane with the most physical-device evidence." },
+        { platform: "iOS", status: "In scope", description: "Native applications on the SwiftPM/UIKit host, within the same interface and behavior model." },
+        { platform: "Windows", status: "In scope", description: "Desktop applications on the open infrastructure's WinUI 3/Win32 host." },
+        { platform: "macOS", status: "In scope", description: "Desktop applications on the AppKit/Swift host, with published prebuilt packages." },
+        { platform: "Linux", status: "In scope", description: "Desktop applications on the GTK4 host with Taffy, the reference host for cross-platform verification." },
       ],
-      note: "The fact that Elur Universal documents additional hosts does not mean Studio offers them commercially from the first launch.",
+      note: "Studio is still in development; coverage rests on Elur Universal's published, verifiable hosts, and commercial availability will be communicated separately.",
     },
     scope: {
       title: "Clear scope from the start",
       lead: "Studio concentrates its first stage on operational applications. The priority is that they can be created, reviewed, and exported with a verifiable level of quality.",
       suitableTitle: "Suitable for",
       suitable: "Catalogs, inventories, orders, internal dashboards, customer portals, and first versions of operational products.",
-      outsideTitle: "Outside the initial scope",
-      outside: "Games, general-purpose visual editors, purely decorative sites, and commercial availability of iOS or desktop.",
+      outsideTitle: "Outside the scope",
+      outside: "Games, general-purpose visual editors, and purely decorative sites.",
     },
     relation: {
       title: "An open foundation, a later operation",

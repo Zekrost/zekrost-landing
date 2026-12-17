@@ -85,7 +85,7 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
           <h2 class="zk-h2 text-zk-ink">${copy.platforms.title}</h2>
           <p class="mt-5 text-lg leading-[1.65] text-zk-secondary">${copy.platforms.lead}</p>
         </div>
-        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           ${copy.platforms.rows.map((row) => html`
             <article class="zk-surface flex min-h-[15rem] flex-col p-5">
               <h3 class="font-title text-xl font-bold text-zk-ink">${row.platform}</h3>

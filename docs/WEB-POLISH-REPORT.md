@@ -52,7 +52,7 @@ Las cinco páginas de producto conservan una identidad editorial común con mens
 
 | Producto | Estado comunicado | Acción principal |
 | --- | --- | --- |
-| Elur Studio | En desarrollo; alcance inicial Web + Android | Solicitar acceso anticipado (preselecciona el formulario) |
+| Elur Studio | En desarrollo; cobertura para Web, Android, iOS, Windows, macOS y Linux | Solicitar acceso anticipado (preselecciona el formulario) |
 | Elur Cloud | Planificado | Registrar interés |
 | Elur Universal | Infraestructura abierta con evidencia pública | Consultar documentación/artefactos verificados |
 | Elur Forma | Paquete público real (`@elurjs/universal-ui`) | Explorar catálogo / inspeccionar el paquete |
@@ -61,7 +61,7 @@ Las cinco páginas de producto conservan una identidad editorial común con mens
 Cambios destacados de esta iteración:
 
 - **Forma**: la composición de tema pasó de mock estático a una **isla interactiva real** (`FormaThemeDemo`) con cambio claro/oscuro operable por teclado, `aria-pressed`, copy localizado y estados visibles; se verificó contraste y se mide latencia de interacción en QA. Sigue rotulada como interpretación conceptual, no como captura del catálogo nativo.
-- **Studio**: recorrido de creación (describe → construye → verifica → exporta) presentado como capacidades del primer alcance, sin prometer editor disponible.
+- **Studio**: recorrido de creación (describe → construye → verifica → exporta) y cobertura completa de seis plataformas (Web, Android, iOS, Windows, macOS y Linux) sustentada en los hosts publicados de Elur Universal, manteniendo visible el estado "en desarrollo" y sin prometer editor disponible.
 - **Cloud**: ciclo de vida (publica → distribuye → supervisa → actualiza) comunicado como capacidades planificadas cerca del CTA, sin ofrecer despliegue instantáneo.
 - **Preflight**: antes/después de desbordamiento con alcance honesto de base local.
 - **Universal**: enlaces verificados a artefactos npm/unpkg inspeccionables; el repositorio público del núcleo `github.com/elurjs/elur` se enlaza tras comprobación HTTP 200. No se afirma soporte uniforme de hosts.

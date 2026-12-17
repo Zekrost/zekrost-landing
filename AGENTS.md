@@ -136,7 +136,7 @@ scripts/
 ## Posicionamiento editorial v7.2
 
 - Zekrost es la marca corporativa. Elur es una familia de productos, no toda la identidad de la empresa.
-- Prioridad comercial: **Elur Studio** (en desarrollo; primer alcance Web + Android) y después **Elur Cloud** (planificado). No publicar precios, cronogramas internos ni disponibilidad no confirmada.
+- Prioridad comercial: **Elur Studio** (en desarrollo; cobertura para las seis plataformas Web, Android, iOS, Windows, macOS y Linux) y después **Elur Cloud** (planificado). No publicar precios, cronogramas internos ni disponibilidad no confirmada; el estado "en desarrollo" debe permanecer visible junto a Studio.
 - Tecnología abierta: **Universal, Forma y Preflight** sustentan la infraestructura. Los seis destinos documentados del motor no equivalen a seis builds comerciales activos de Studio.
 - **Zekrost Engineering** es una división empresarial para sistemas de negocio, aplicaciones, integraciones y modernización. No presentarla como laboratorio ni exponer cupos, caja o financiación interna.
 - Enterprise y Trust permanecen en reserva: no promocionar como ofertas activas.
