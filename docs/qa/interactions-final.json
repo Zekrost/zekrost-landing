@@ -1,0 +1,167 @@
+{
+  "baseUrl": "http://127.0.0.1:3001",
+  "startedAt": "2026-12-17T04:50:01.532Z",
+  "mode": "interactions",
+  "responsive": [],
+  "interactions": [
+    {
+      "name": "desktop product dropdown",
+      "pass": true,
+      "detail": "Forma visible after Products hover"
+    },
+    {
+      "name": "language switch ES to EN route",
+      "pass": true,
+      "detail": "http://127.0.0.1:3001/en/products/universal/"
+    },
+    {
+      "name": "english html lang after switch",
+      "pass": true,
+      "detail": "en"
+    },
+    {
+      "name": "mobile menu opens",
+      "pass": true,
+      "detail": "visible"
+    },
+    {
+      "name": "mobile menu includes Universal",
+      "pass": true,
+      "detail": "visible"
+    },
+    {
+      "name": "mobile menu includes WhatsApp",
+      "pass": true,
+      "detail": "visible"
+    },
+    {
+      "name": "mobile menu closes with Escape",
+      "pass": true,
+      "detail": "hidden"
+    },
+    {
+      "name": "focus returns to menu button",
+      "pass": true,
+      "detail": "activeElement"
+    },
+    {
+      "name": "contact placeholder selected by default",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contact interest preselected",
+      "pass": true,
+      "detail": "studio"
+    },
+    {
+      "name": "client validation blocks empty form",
+      "pass": true,
+      "detail": "errors: 4"
+    },
+    {
+      "name": "spanish contact form submits successfully",
+      "pass": true,
+      "detail": "success status visible"
+    },
+    {
+      "name": "english contact interest preselected",
+      "pass": true,
+      "detail": "cloud"
+    },
+    {
+      "name": "english contact form submits successfully",
+      "pass": true,
+      "detail": "success status visible"
+    },
+    {
+      "name": "english privacy link localized",
+      "pass": true,
+      "detail": "matches: 1"
+    },
+    {
+      "name": "API invalid payload returns 422",
+      "pass": true,
+      "detail": "status 422"
+    },
+    {
+      "name": "honeypot accepted as spam without error",
+      "pass": true,
+      "detail": "status 202"
+    },
+    {
+      "name": "idempotency duplicate detected",
+      "pass": true,
+      "detail": "200/200 duplicate=true"
+    },
+    {
+      "name": "rate limit returns 429",
+      "pass": true,
+      "detail": "sixth status 429"
+    },
+    {
+      "name": "no-JS form post redirects",
+      "pass": true,
+      "detail": "303 http://127.0.0.1:3001/contacto/?contact=received"
+    },
+    {
+      "name": "analytics event accepted without PII response",
+      "pass": true,
+      "detail": "status 204"
+    },
+    {
+      "name": "reduced motion disables transitions",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "zoom simulation width has no horizontal overflow",
+      "pass": true,
+      "detail": "720px layout check"
+    },
+    {
+      "name": "unknown route returns 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "404 page is bilingual",
+      "pass": true,
+      "detail": "bilingual copy present"
+    }
+  ],
+  "links": null,
+  "summary": {
+    "pageViewportChecks": 0,
+    "routes": 28,
+    "viewports": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "errorIssueCount": 0,
+    "warningIssueCount": 0,
+    "interactionChecks": 25,
+    "failedInteractions": 0,
+    "internalLinksChecked": 0,
+    "badInternalLinks": 0,
+    "externalLinksChecked": 0,
+    "badExternalLinks": 0,
+    "whatsappLinksChecked": 0,
+    "badWhatsappLinks": 0,
+    "approximateLcpP75Ms": 0,
+    "maxCls": 0,
+    "maxTransferBytes": 0
+  },
+  "errorIssues": [],
+  "warningIssues": [],
+  "failedInteractionDetails": [],
+  "badInternalLinkDetails": [],
+  "badExternalLinkDetails": [],
+  "badWhatsappLinkDetails": [],
+  "completedAt": "2026-12-17T04:50:19.193Z"
+}

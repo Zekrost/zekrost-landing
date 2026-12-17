@@ -1,13 +1,14 @@
 import { html } from "@elurjs/core";
 import type { GenerateMetadata } from "@elurjs/kit";
 import { pageMetadata } from "../../data/seo.ts";
-import { MAILTOS, ROUTES } from "../../data/content.ts";
+import { ROUTES } from "../../data/content.ts";
 import { ENGINEERING_PAGE_COPY, type EngineeringPageCopy } from "../../data/page-copy.ts";
 import { PageHero, PrimaryLink, SecondaryLink, SectionHeading } from "../../components/ui.ts";
 import { BorderFeatureList, PageClosing } from "../../components/page-sections.ts";
 import { EngineeringVisual } from "../../components/visuals.ts";
 import { SiteShell } from "../../components/site-shell.ts";
 import { alternateForKey } from "../../data/locale.ts";
+import { contactHrefWithArea, whatsappUrl } from "../../data/contact.ts";
 
 export const generateMetadata: GenerateMetadata = () => {
   const meta = ENGINEERING_PAGE_COPY.es.meta;
@@ -21,14 +22,15 @@ export const generateMetadata: GenerateMetadata = () => {
 };
 
 export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<string, string>, locale: "es" | "en" = "es") {
-  const mailto = MAILTOS[locale].engineering;
+  const contactHref = contactHrefWithArea(routes.contact, "engineering");
+  const whatsappHref = whatsappUrl("engineering", locale);
   return html`
     ${PageHero({
       eyebrow: copy.hero.eyebrow,
       title: copy.hero.title,
       lead: copy.hero.lead,
       children: html`
-        ${PrimaryLink(mailto, copy.hero.primary)}
+        ${PrimaryLink(contactHref, copy.hero.primary, false, "engineering_inquiry_click", "engineering", "engineering-hero")}
         ${SecondaryLink(routes.contact, copy.hero.secondary)}
       `,
     })}
@@ -56,7 +58,7 @@ export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<st
           title: copy.needs.title,
           lead: copy.needs.lead,
         })}
-        <div class="mt-10">${BorderFeatureList(copy.needs.items)}</div>
+        <div class="mt-10">${BorderFeatureList(copy.needs.items, 4)}</div>
       </div>
     </section>
 
@@ -71,9 +73,8 @@ export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<st
 
         <div class="mt-12 grid gap-8 lg:grid-cols-4">
           ${copy.approach.items.map(
-            (step, index) => html`
+            (step) => html`
               <article class="border-t border-zk-dark-rule pt-5">
-                <p class="zk-mono text-zk-dark-secondary">0${index + 1}</p>
                 <h3 class="mt-3 font-title text-xl font-bold leading-[1.3] text-zk-dark-ink">${step.title}</h3>
                 <p class="mt-3 text-base leading-[1.65] text-zk-dark-secondary">${step.description}</p>
               </article>
@@ -100,10 +101,14 @@ export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<st
     ${PageClosing({
       title: copy.closing.title,
       lead: copy.closing.lead,
-      primaryHref: mailto,
+      primaryHref: contactHref,
       primaryLabel: copy.closing.primary,
       secondaryHref: routes.contact,
       secondaryLabel: copy.closing.secondary,
+      tertiaryHref: whatsappHref,
+      tertiaryLabel: copy.closing.whatsapp,
+      tertiaryExternal: true,
+      tertiaryTrackArea: "engineering",
     })}
   `;
 }

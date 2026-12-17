@@ -1,7 +1,8 @@
 import { html } from "@elurjs/core";
-import { ELUR_DOCS_URL, ELUR_EVIDENCE_URL, ELUR_REPO_URL, EMAIL } from "../data/content.ts";
+import { ELUR_DOCS_URL, ELUR_EVIDENCE_URL, ELUR_PACKAGE_URL, EMAIL } from "../data/content.ts";
 import { routesFor, type Locale } from "../data/locale.ts";
-import { ArrowUpRightIcon, GitHubIcon, MailIcon } from "./icons.ts";
+import { whatsappUrl, WHATSAPP_DISPLAY } from "../data/contact.ts";
+import { ArrowUpRightIcon, MailIcon } from "./icons.ts";
 
 const FOOTER_COPY = {
   es: {
@@ -16,9 +17,13 @@ const FOOTER_COPY = {
     companyPage: "Empresa",
     resources: "Recursos",
     contact: "Contacto",
-    github: "Elur Universal en GitHub",
+    github: "Paquete de Elur Universal",
     docs: "Documentación de Elur",
     evidence: "Evidencia técnica",
+    whatsapp: "WhatsApp",
+    whatsappAria: "Abrir una conversación de WhatsApp con Zekrost",
+    privacy: "Privacidad",
+    terms: "Términos",
     rights: "© 2026 Zekrost S.A.S. Todos los derechos reservados.",
     operation: "Cartagena, Colombia · Operación en español e inglés.",
   },
@@ -34,9 +39,13 @@ const FOOTER_COPY = {
     companyPage: "Company",
     resources: "Resources",
     contact: "Contact",
-    github: "Elur Universal on GitHub",
+    github: "Elur Universal package",
     docs: "Elur documentation",
     evidence: "Technical evidence",
+    whatsapp: "WhatsApp",
+    whatsappAria: "Open a WhatsApp conversation with Zekrost",
+    privacy: "Privacy",
+    terms: "Terms",
     rights: "© 2026 Zekrost S.A.S. All rights reserved.",
     operation: "Cartagena, Colombia · Operating in Spanish and English.",
   },
@@ -71,6 +80,9 @@ export function Footer(locale: Locale = "es") {
               ${FooterLink(routes.products, "Elur")}
               ${FooterLink(routes.studio, "Studio")}
               ${FooterLink(routes.cloud, "Cloud")}
+              ${FooterLink(routes.universal, "Universal")}
+              ${FooterLink(routes.forma, "Forma")}
+              ${FooterLink(routes.preflight, "Preflight")}
               ${FooterLink(routes.technology, copy.technology)}
             </div>
           </nav>
@@ -91,8 +103,13 @@ export function Footer(locale: Locale = "es") {
               <a href=${`mailto:${EMAIL}`} class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
                 ${MailIcon("h-4 w-4")} ${EMAIL}
               </a>
-              <a href=${ELUR_REPO_URL} target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
-                ${GitHubIcon("h-4 w-4")} ${copy.github}
+              <a href=${whatsappUrl("other", locale)} target="_blank" rel="noopener" aria-label=${copy.whatsappAria}
+                data-track-event="whatsapp_click" data-track-area="other" data-track-placement="footer"
+                class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
+                ${copy.whatsapp} · ${WHATSAPP_DISPLAY}
+              </a>
+              <a href=${ELUR_PACKAGE_URL} target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
+                ${ArrowUpRightIcon("h-4 w-4")} ${copy.github}
               </a>
               ${FooterLink(ELUR_DOCS_URL, copy.docs, true)}
               ${FooterLink(ELUR_EVIDENCE_URL, copy.evidence, true)}
@@ -100,8 +117,12 @@ export function Footer(locale: Locale = "es") {
           </div>
         </div>
 
-        <div class="mt-12 flex flex-col gap-2 border-t border-zk-rule pt-6 text-sm leading-[1.5] text-zk-secondary sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-12 flex flex-col gap-4 border-t border-zk-rule pt-6 text-sm leading-[1.5] text-zk-secondary lg:flex-row lg:items-center lg:justify-between">
           <p>${copy.rights}</p>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            <a href=${routes.privacy} class="zk-inline-link">${copy.privacy}</a>
+            <a href=${routes.terms} class="zk-inline-link">${copy.terms}</a>
+          </div>
           <p>${copy.operation}</p>
         </div>
       </div>

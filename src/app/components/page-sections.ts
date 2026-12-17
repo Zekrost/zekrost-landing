@@ -12,6 +12,10 @@ export function PageClosing(input: {
   secondaryHref?: string;
   secondaryLabel?: string;
   secondaryExternal?: boolean;
+  tertiaryHref?: string;
+  tertiaryLabel?: string;
+  tertiaryExternal?: boolean;
+  tertiaryTrackArea?: string;
 }) {
   return html`
     <section class="zk-section-compact border-t border-zk-rule">
@@ -22,6 +26,7 @@ export function PageClosing(input: {
           <div class="mt-8 flex flex-wrap gap-3">
             ${PrimaryLink(input.primaryHref, input.primaryLabel, input.primaryExternal)}
             ${input.secondaryHref && input.secondaryLabel ? SecondaryLink(input.secondaryHref, input.secondaryLabel, input.secondaryExternal) : null}
+            ${input.tertiaryHref && input.tertiaryLabel ? html`<a href=${input.tertiaryHref} target=${input.tertiaryExternal ? "_blank" : null} rel=${input.tertiaryExternal ? "noopener" : null} data-track-event="whatsapp_click" data-track-area=${input.tertiaryTrackArea ?? null} data-track-placement="page-closing" class="zk-inline-link">${input.tertiaryLabel}</a>` : null}
           </div>
         </div>
       </div>

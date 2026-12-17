@@ -16,5 +16,5 @@ export const generateMetadata: GenerateMetadata = () =>
   });
 
 export default function EnglishHomePage() {
-  return SiteShell("en", HomePageView(HOME_COPY.en, EN_ROUTES), alternateForKey("en", "home"));
+  return SiteShell("en", HomePageView(HOME_COPY.en, EN_ROUTES, "en"), alternateForKey("en", "home"));
 }

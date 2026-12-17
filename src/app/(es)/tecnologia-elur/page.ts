@@ -1,7 +1,7 @@
 import { html } from "@elurjs/core";
 import type { GenerateMetadata } from "@elurjs/kit";
 import { pageMetadata } from "../../data/seo.ts";
-import { ELUR_EVIDENCE_URL, ELUR_REPO_URL, ROUTES } from "../../data/content.ts";
+import { ELUR_EVIDENCE_URL, ELUR_PACKAGE_URL, ROUTES } from "../../data/content.ts";
 import { TECHNOLOGY_PAGE_COPY, type TechnologyPageCopy } from "../../data/page-copy.ts";
 import { PageHero, SectionHeading, StatusLine, TextLink } from "../../components/ui.ts";
 import { PageClosing, ResourceCards } from "../../components/page-sections.ts";
@@ -42,8 +42,8 @@ export function TechnologyPageView(copy: TechnologyPageCopy, routes: Record<stri
             ${copy.open.detail}
           </p>
           <div class="mt-6 flex flex-wrap gap-x-6">
-            ${TextLink(ELUR_REPO_URL, copy.open.repository, true)}
-            ${TextLink(ELUR_EVIDENCE_URL, copy.open.evidence, true)}
+            ${TextLink(ELUR_PACKAGE_URL, copy.open.repository, true, false, "repository_click", "universal", "technology-open")}
+            ${TextLink(ELUR_EVIDENCE_URL, copy.open.evidence, true, false, "docs_click", "evidence", "technology-open")}
           </div>
         </div>
       </div>
@@ -58,11 +58,10 @@ export function TechnologyPageView(copy: TechnologyPageCopy, routes: Record<stri
 
         <div class="mt-12 grid gap-12">
           ${copy.pieces.items.map(
-            (item, index) => html`
+            (item) => html`
               <article class="grid gap-6 border-t border-zk-rule pt-8 lg:grid-cols-12">
                 <div class="lg:col-span-4">
-                  <p class="zk-mono text-zk-secondary">0${index + 1}</p>
-                  <h3 class="zk-h3 mt-2 text-zk-ink">${item.name}</h3>
+                  <h3 class="zk-h3 text-zk-ink">${item.name}</h3>
                   <div class="mt-4">${StatusLine(item.status)}</div>
                 </div>
                 <div class="lg:col-span-4">
@@ -70,6 +69,7 @@ export function TechnologyPageView(copy: TechnologyPageCopy, routes: Record<stri
                 </div>
                 <div class="lg:col-span-4">
                   <p class="text-base leading-[1.65] text-zk-secondary">${item.detail}</p>
+                  <div class="mt-5">${TextLink(routes[item.key], item.name, false, false, "product_explore", item.key, "technology-pieces")}</div>
                 </div>
               </article>
             `,
@@ -95,7 +95,7 @@ export function TechnologyPageView(copy: TechnologyPageCopy, routes: Record<stri
     ${PageClosing({
       title: copy.closing.title,
       lead: copy.closing.lead,
-      primaryHref: ELUR_REPO_URL,
+      primaryHref: ELUR_PACKAGE_URL,
       primaryLabel: copy.closing.primary,
       primaryExternal: true,
       secondaryHref: routes.contact,

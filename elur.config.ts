@@ -1,8 +1,34 @@
 import { defineConfig } from "@elurjs/kit/config";
 import { generateRobots, generateSitemap } from "@elurjs/kit/seo";
 import type { ElurKitIntegration } from "@elurjs/kit/integrations";
+import { ROUTES_BY_LOCALE, type RouteKey } from "./src/app/data/locale.ts";
 
 const SITE_URL = "https://zekrost.com";
+
+const PRIORITIES: Record<RouteKey, { priority: number; changefreq: "weekly" | "monthly" | "yearly" }> = {
+  home: { priority: 1.0, changefreq: "weekly" },
+  products: { priority: 0.9, changefreq: "monthly" },
+  studio: { priority: 0.9, changefreq: "monthly" },
+  cloud: { priority: 0.8, changefreq: "monthly" },
+  universal: { priority: 0.85, changefreq: "monthly" },
+  forma: { priority: 0.85, changefreq: "monthly" },
+  preflight: { priority: 0.85, changefreq: "monthly" },
+  technology: { priority: 0.8, changefreq: "monthly" },
+  engineering: { priority: 0.8, changefreq: "monthly" },
+  company: { priority: 0.6, changefreq: "monthly" },
+  resources: { priority: 0.7, changefreq: "monthly" },
+  contact: { priority: 0.7, changefreq: "yearly" },
+  privacy: { priority: 0.3, changefreq: "yearly" },
+  terms: { priority: 0.3, changefreq: "yearly" },
+};
+
+const SITEMAP_URLS = (Object.keys(ROUTES_BY_LOCALE.es) as RouteKey[]).flatMap((key) =>
+  (["es", "en"] as const).map((locale) => ({
+    url: ROUTES_BY_LOCALE[locale][key],
+    priority: PRIORITIES[key].priority,
+    changefreq: PRIORITIES[key].changefreq,
+  })),
+);
 
 const seoIntegration: ElurKitIntegration = {
   name: "zekrost-seo",
@@ -11,28 +37,9 @@ const seoIntegration: ElurKitIntegration = {
     await generateSitemap({
       siteUrl: SITE_URL,
       outDir,
-      urls: [
-        { url: "/", priority: 1.0, changefreq: "weekly" },
-        { url: "/productos/", priority: 0.9, changefreq: "monthly" },
-        { url: "/productos/studio/", priority: 0.9, changefreq: "monthly" },
-        { url: "/productos/cloud/", priority: 0.8, changefreq: "monthly" },
-        { url: "/tecnologia-elur/", priority: 0.8, changefreq: "monthly" },
-        { url: "/engineering/", priority: 0.8, changefreq: "monthly" },
-        { url: "/empresa/", priority: 0.6, changefreq: "monthly" },
-        { url: "/recursos/", priority: 0.7, changefreq: "monthly" },
-        { url: "/contacto/", priority: 0.7, changefreq: "yearly" },
-        { url: "/en/", priority: 1.0, changefreq: "weekly" },
-        { url: "/en/products/", priority: 0.9, changefreq: "monthly" },
-        { url: "/en/products/studio/", priority: 0.9, changefreq: "monthly" },
-        { url: "/en/products/cloud/", priority: 0.8, changefreq: "monthly" },
-        { url: "/en/elur-technology/", priority: 0.8, changefreq: "monthly" },
-        { url: "/en/engineering/", priority: 0.8, changefreq: "monthly" },
-        { url: "/en/company/", priority: 0.6, changefreq: "monthly" },
-        { url: "/en/resources/", priority: 0.7, changefreq: "monthly" },
-        { url: "/en/contact/", priority: 0.7, changefreq: "yearly" },
-      ],
+      urls: SITEMAP_URLS,
     });
-    await generateRobots({ siteUrl: SITE_URL, outDir });
+    await generateRobots({ siteUrl: SITE_URL, outDir, disallow: ["/api/"] });
   },
 };
 

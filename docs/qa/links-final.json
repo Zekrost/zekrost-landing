@@ -1,0 +1,288 @@
+{
+  "baseUrl": "http://127.0.0.1:3001",
+  "startedAt": "2026-12-17T04:50:51.914Z",
+  "mode": "links",
+  "responsive": [],
+  "interactions": [],
+  "links": {
+    "internal": [
+      {
+        "url": "/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/contacto/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/empresa/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/company/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/contact/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/elur-technology/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/privacy/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/resources/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/terms/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/privacidad/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/recursos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/tecnologia-elur/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/terminos/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "external": [
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/README.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/src",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/README.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/DISENO-UNIVERSAL-UI-Y-ORACULO-TAFFY.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/ESTADO.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/MUELLE-VERIFICACION.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/PERFORMANCE-SUITE.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/doc-data.json",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/docs/getting-started/introduction/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "whatsapp": [
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Zekrost%20y%20sus%20soluciones%20tecnol%C3%B3gicas.",
+        "valid": true,
+        "message": "Hola, me gustaría conocer más sobre Zekrost y sus soluciones tecnológicas."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20Elur%20Studio%20y%20su%20acceso%20anticipado.",
+        "valid": true,
+        "message": "Hola, me gustaría recibir información sobre Elur Studio y su acceso anticipado."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20estoy%20interesado%20en%20conocer%20m%C3%A1s%20sobre%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hola, estoy interesado en conocer más sobre Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20estoy%20interesado%20en%20conocer%20las%20soluciones%20de%20ingenier%C3%ADa%20empresarial%20de%20Zekrost.",
+        "valid": true,
+        "message": "Hola, estoy interesado en conocer las soluciones de ingeniería empresarial de Zekrost."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20Zekrost%20and%20its%20technology%20solutions.",
+        "valid": true,
+        "message": "Hello, I would like to learn more about Zekrost and its technology solutions."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20receive%20information%20about%20Elur%20Studio%20and%20early%20access.",
+        "valid": true,
+        "message": "Hello, I would like to receive information about Elur Studio and early access."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20am%20interested%20in%20learning%20more%20about%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hello, I am interested in learning more about Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20am%20interested%20in%20learning%20about%20Zekrost's%20enterprise%20engineering%20solutions.",
+        "valid": true,
+        "message": "Hello, I am interested in learning about Zekrost's enterprise engineering solutions."
+      }
+    ]
+  },
+  "summary": {
+    "pageViewportChecks": 0,
+    "routes": 28,
+    "viewports": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "errorIssueCount": 0,
+    "warningIssueCount": 0,
+    "interactionChecks": 0,
+    "failedInteractions": 0,
+    "internalLinksChecked": 28,
+    "badInternalLinks": 0,
+    "externalLinksChecked": 12,
+    "badExternalLinks": 0,
+    "whatsappLinksChecked": 8,
+    "badWhatsappLinks": 0,
+    "approximateLcpP75Ms": 0,
+    "maxCls": 0,
+    "maxTransferBytes": 0
+  },
+  "errorIssues": [],
+  "warningIssues": [],
+  "failedInteractionDetails": [],
+  "badInternalLinkDetails": [],
+  "badExternalLinkDetails": [],
+  "badWhatsappLinkDetails": [],
+  "completedAt": "2026-12-17T04:50:57.344Z"
+}

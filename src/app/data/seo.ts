@@ -8,11 +8,14 @@ import {
   type Locale,
 } from "./locale.ts";
 
-const OG_IMAGE = `${SITE_URL}/images/brand/zekrost-avatar.png`;
+const OG_IMAGE: Record<Locale, string> = {
+  es: `${SITE_URL}/images/brand/zekrost-og-es.png`,
+  en: `${SITE_URL}/images/brand/zekrost-og-en.png`,
+};
 
 const OG_IMAGE_ALT: Record<Locale, string> = {
-  es: "Isotipo de Zekrost sobre fondo grafito",
-  en: "Zekrost isotype on a graphite background",
+  es: "Composición corporativa de Zekrost con el lema Engineering what comes next",
+  en: "Zekrost corporate composition with the Engineering what comes next tagline",
 };
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -34,6 +37,7 @@ export function pageMetadata(input: {
   const locale = input.locale ?? "es";
   const url = absoluteSiteUrl(input.path);
   const imageAlt = OG_IMAGE_ALT[locale];
+  const image = OG_IMAGE[locale];
   return {
     title: input.title,
     description: input.description,
@@ -44,10 +48,10 @@ export function pageMetadata(input: {
       url,
       title: input.title,
       description: input.description,
-      image: OG_IMAGE,
+      image,
       imageAlt,
-      imageWidth: 1024,
-      imageHeight: 1024,
+      imageWidth: 1200,
+      imageHeight: 630,
       imageType: "image/png",
       siteName: "Zekrost",
       locale: OG_LOCALE[locale],
@@ -56,7 +60,7 @@ export function pageMetadata(input: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      image: OG_IMAGE,
+      image,
       imageAlt,
     },
     other: {

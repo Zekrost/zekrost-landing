@@ -5,11 +5,16 @@ export type RouteKey =
   | "products"
   | "studio"
   | "cloud"
+  | "universal"
+  | "forma"
+  | "preflight"
   | "technology"
   | "engineering"
   | "company"
   | "resources"
-  | "contact";
+  | "contact"
+  | "privacy"
+  | "terms";
 
 export const ROUTES_BY_LOCALE: Record<Locale, Record<RouteKey, string>> = {
   es: {
@@ -17,22 +22,32 @@ export const ROUTES_BY_LOCALE: Record<Locale, Record<RouteKey, string>> = {
     products: "/productos/",
     studio: "/productos/studio/",
     cloud: "/productos/cloud/",
+    universal: "/productos/universal/",
+    forma: "/productos/forma/",
+    preflight: "/productos/preflight/",
     technology: "/tecnologia-elur/",
     engineering: "/engineering/",
     company: "/empresa/",
     resources: "/recursos/",
     contact: "/contacto/",
+    privacy: "/privacidad/",
+    terms: "/terminos/",
   },
   en: {
     home: "/en/",
     products: "/en/products/",
     studio: "/en/products/studio/",
     cloud: "/en/products/cloud/",
+    universal: "/en/products/universal/",
+    forma: "/en/products/forma/",
+    preflight: "/en/products/preflight/",
     technology: "/en/elur-technology/",
     engineering: "/en/engineering/",
     company: "/en/company/",
     resources: "/en/resources/",
     contact: "/en/contact/",
+    privacy: "/en/privacy/",
+    terms: "/en/terms/",
   },
 };
 

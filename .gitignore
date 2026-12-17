@@ -5,3 +5,5 @@ dist/
 .windsurf
 public/css/
 .vercel/
+
+.data/

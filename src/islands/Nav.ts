@@ -9,6 +9,8 @@ import {
   type Locale,
 } from "../app/data/locale.ts";
 import { SITE_URL } from "../app/data/content.ts";
+import { installDelegatedLinkTracking } from "../app/data/analytics-client.ts";
+import { whatsappUrl } from "../app/data/contact.ts";
 
 const NAV_BASE_CLASS =
   "sticky top-0 z-50 border-b border-zk-rule bg-zk-paper text-zk-ink transition-colors duration-200";
@@ -25,6 +27,9 @@ const NAV_COPY = {
     closeMenu: "Cerrar menú de navegación",
     language: "EN",
     languageAria: "Ver esta página en inglés",
+    whatsapp: "WhatsApp",
+    whatsappAria: "Abrir una conversación de WhatsApp con Zekrost",
+    productsMenuAria: "Productos de Elur",
     links: [
       ["products", "Productos"],
       ["engineering", "Engineering"],
@@ -40,6 +45,9 @@ const NAV_COPY = {
     closeMenu: "Close navigation menu",
     language: "ES",
     languageAria: "View this page in Spanish",
+    whatsapp: "WhatsApp",
+    whatsappAria: "Open a WhatsApp conversation with Zekrost",
+    productsMenuAria: "Elur products",
     links: [
       ["products", "Products"],
       ["engineering", "Engineering"],
@@ -134,6 +142,7 @@ class NavView extends ElurComponent {
     this.currentPath.value = normalizePath(window.location.pathname);
     this.alternateHref.value = alternatePathFor(window.location.pathname, this.locale);
     synchronizeLocaleHead();
+    const removeTracking = installDelegatedLinkTracking();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKeydown);
     onScroll();
@@ -141,6 +150,7 @@ class NavView extends ElurComponent {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeydown);
+      removeTracking();
     };
   }
 
@@ -168,6 +178,16 @@ class NavView extends ElurComponent {
     }));
     const targetLocale = otherLocale(this.locale);
     const targetHreflang = targetLocale === "es" ? "es-CO" : "en";
+    const productLinks = [
+      { href: routes.studio, label: "Elur Studio", primary: true },
+      { href: routes.cloud, label: "Elur Cloud", primary: true },
+      { href: routes.universal, label: "Elur Universal", primary: false },
+      { href: routes.forma, label: "Elur Forma", primary: false },
+      { href: routes.preflight, label: "Elur Preflight", primary: false },
+    ];
+    const desktopLinks = links.filter((link) => link.href !== routes.products);
+    const productsLink = links.find((link) => link.href === routes.products);
+    const whatsappHref = whatsappUrl("other", this.locale);
 
     return html`
     <nav id="nav" aria-label=${copy.navAria} class=${() =>
@@ -176,7 +196,28 @@ class NavView extends ElurComponent {
         ${BrandMark(routes.home, copy.homeAria)}
 
         <div class="hidden items-center gap-7 lg:flex">
-          ${links.map(
+          ${productsLink ? html`
+            <div class="group relative">
+              <a href=${productsLink.href}
+                aria-current=${() => this.ariaCurrent(productsLink.href)}
+                aria-label=${copy.productsMenuAria}
+                class=${() =>
+                  `flex min-h-[44px] items-center gap-1.5 text-sm font-bold transition-colors duration-150 hover:text-zk-ink ${
+                    this.isActive(productsLink.href) ? "text-zk-ink underline decoration-zk-ink-orange decoration-2 underline-offset-8" : "text-zk-secondary"
+                  }`}>${productsLink.label}</a>
+              <div class="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div class="overflow-hidden rounded-xl border border-zk-rule bg-zk-panel shadow-[0_18px_44px_rgba(25,25,22,0.12)]">
+                  ${productLinks.map((item) => html`
+                    <a href=${item.href}
+                      class=${item.primary
+                        ? "block px-4 py-3 text-sm font-bold text-zk-ink transition-colors hover:bg-zk-paper"
+                        : "block border-t border-zk-rule px-4 py-3 text-sm text-zk-secondary transition-colors hover:bg-zk-paper hover:text-zk-ink"}>${item.label}</a>
+                  `)}
+                </div>
+              </div>
+            </div>
+          ` : null}
+          ${desktopLinks.map(
             (link) => html`
               <a href=${link.href}
                 aria-current=${() => this.ariaCurrent(link.href)}
@@ -211,7 +252,7 @@ class NavView extends ElurComponent {
       </div>
 
       <div id="mobileMenu" hidden=${() => !this.menuOpen.value}
-        class="border-t border-zk-rule bg-zk-paper lg:hidden">
+        class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-zk-rule bg-zk-paper lg:hidden">
         <div class="zk-wrap flex flex-col gap-1 py-4">
           ${links.map(
             (link) => html`
@@ -219,6 +260,15 @@ class NavView extends ElurComponent {
                 aria-current=${() => this.ariaCurrent(link.href)}
                 @click=${() => (this.menuOpen.value = false)}
                 class="flex min-h-[48px] items-center gap-1.5 rounded-lg px-3 text-base font-bold text-zk-secondary transition-colors duration-150 hover:bg-zk-panel hover:text-zk-ink">${link.label}</a>
+              ${link.href === routes.products ? html`
+                <div class="ml-4 border-l border-zk-rule pl-3">
+                  ${productLinks.map((item) => html`
+                    <a href=${item.href}
+                      @click=${() => (this.menuOpen.value = false)}
+                      class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-bold text-zk-secondary transition-colors hover:bg-zk-panel hover:text-zk-ink">${item.label}</a>
+                  `)}
+                </div>
+              ` : null}
             `,
           )}
           <a href=${() => this.alternateHref.value} hreflang=${targetHreflang} data-no-router data-no-prefetch
@@ -226,8 +276,13 @@ class NavView extends ElurComponent {
             class="flex min-h-[48px] items-center rounded-lg px-3 text-base font-bold text-zk-ink-orange transition-colors hover:bg-zk-panel hover:text-zk-ink">
             ${copy.languageAria}
           </a>
-          <a href=${routes.contact} @click=${() => (this.menuOpen.value = false)}
-            class="zk-button zk-button-primary mx-3 mt-2">${copy.contact}</a>
+          <div class="mx-3 mt-2 flex flex-wrap gap-2">
+            <a href=${routes.contact} @click=${() => (this.menuOpen.value = false)}
+              class="zk-button zk-button-primary flex-1">${copy.contact}</a>
+            <a href=${whatsappHref} target="_blank" rel="noopener" aria-label=${copy.whatsappAria}
+              data-track-event="whatsapp_click" data-track-area="other" data-track-placement="mobile-nav"
+              class="zk-button zk-button-secondary flex-1">${copy.whatsapp}</a>
+          </div>
         </div>
       </div>
     </nav>`;

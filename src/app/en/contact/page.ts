@@ -1,13 +1,12 @@
 import type { GenerateMetadata } from "@elurjs/kit";
 import { ContactPageView } from "../../(es)/contacto/page.ts";
 import { pageMetadata } from "../../data/seo.ts";
-import { EN_ROUTES } from "../../data/locale.ts";
-import { CONTACT_PAGE_COPY } from "../../data/page-copy.ts";
+import { EN_ROUTES, alternateForKey } from "../../data/locale.ts";
+import { CONTACT_PAGE } from "../../data/contact-copy.ts";
 import { SiteShell } from "../../components/site-shell.ts";
-import { alternateForKey } from "../../data/locale.ts";
 
 export const generateMetadata: GenerateMetadata = () => {
-  const meta = CONTACT_PAGE_COPY.en.meta;
+  const meta = CONTACT_PAGE.en.meta;
   return pageMetadata({
     title: meta.title,
     description: meta.description,
@@ -18,5 +17,5 @@ export const generateMetadata: GenerateMetadata = () => {
 };
 
 export default function EnglishContactPage() {
-  return SiteShell("en", ContactPageView(CONTACT_PAGE_COPY.en, EN_ROUTES, "en"), alternateForKey("en", "contact"));
+  return SiteShell("en", ContactPageView(CONTACT_PAGE.en, EN_ROUTES, "en"), alternateForKey("en", "contact"));
 }

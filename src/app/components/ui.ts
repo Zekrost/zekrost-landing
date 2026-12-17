@@ -1,16 +1,21 @@
 import { html } from "@elurjs/core";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./icons.ts";
 
-export function PrimaryLink(href: string, label: string, external = false) {
-  return html`<a href=${href} target=${external ? "_blank" : null} rel=${external ? "noopener" : null} class="zk-button zk-button-primary">${label}</a>`;
-}
-
-export function SecondaryLink(href: string, label: string, external = false) {
-  return html`<a href=${href} target=${external ? "_blank" : null} rel=${external ? "noopener" : null} class="zk-button zk-button-secondary">${label}</a>`;
-}
-
-export function TextLink(href: string, label: string, external = false, inverted = false) {
+export function PrimaryLink(href: string, label: string, external = false, trackEvent?: string, trackArea?: string, trackPlacement?: string) {
   return html`<a href=${href} target=${external ? "_blank" : null} rel=${external ? "noopener" : null}
+    data-track-event=${trackEvent ?? null} data-track-area=${trackArea ?? null} data-track-placement=${trackPlacement ?? null}
+    class="zk-button zk-button-primary">${label}</a>`;
+}
+
+export function SecondaryLink(href: string, label: string, external = false, trackEvent?: string, trackArea?: string, trackPlacement?: string) {
+  return html`<a href=${href} target=${external ? "_blank" : null} rel=${external ? "noopener" : null}
+    data-track-event=${trackEvent ?? null} data-track-area=${trackArea ?? null} data-track-placement=${trackPlacement ?? null}
+    class="zk-button zk-button-secondary">${label}</a>`;
+}
+
+export function TextLink(href: string, label: string, external = false, inverted = false, trackEvent?: string, trackArea?: string, trackPlacement?: string) {
+  return html`<a href=${href} target=${external ? "_blank" : null} rel=${external ? "noopener" : null}
+    data-track-event=${trackEvent ?? null} data-track-area=${trackArea ?? null} data-track-placement=${trackPlacement ?? null}
     class=${inverted ? "zk-inline-link zk-inline-link-inverted" : "zk-inline-link"}>${label}${external ? ArrowUpRightIcon("h-4 w-4") : ArrowRightIcon("h-4 w-4")}</a>`;
 }
 

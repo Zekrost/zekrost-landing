@@ -1,13 +1,14 @@
 import { html } from "@elurjs/core";
 import type { GenerateMetadata } from "@elurjs/kit";
 import { pageMetadata } from "../../../data/seo.ts";
-import { MAILTOS, ROUTES } from "../../../data/content.ts";
+import { ROUTES } from "../../../data/content.ts";
 import { CLOUD_PAGE_COPY, type CloudPageCopy } from "../../../data/page-copy.ts";
 import { PrimaryLink, ProductHero, SecondaryLink, SectionHeading, TextLink } from "../../../components/ui.ts";
 import { BorderFeatureList, PageClosing } from "../../../components/page-sections.ts";
 import { CloudVisual } from "../../../components/visuals.ts";
 import { SiteShell } from "../../../components/site-shell.ts";
 import { alternateForKey } from "../../../data/locale.ts";
+import { contactHrefWithArea, whatsappUrl } from "../../../data/contact.ts";
 
 export const generateMetadata: GenerateMetadata = () => {
   const meta = CLOUD_PAGE_COPY.es.meta;
@@ -21,7 +22,8 @@ export const generateMetadata: GenerateMetadata = () => {
 };
 
 export function CloudPageView(copy: CloudPageCopy, routes: Record<string, string>, locale: "es" | "en" = "es") {
-  const mailto = MAILTOS[locale].cloud;
+  const interestHref = contactHrefWithArea(routes.contact, "cloud");
+  const whatsappHref = whatsappUrl("cloud", locale);
   return html`
     ${ProductHero({
       eyebrow: copy.hero.eyebrow,
@@ -32,7 +34,7 @@ export function CloudPageView(copy: CloudPageCopy, routes: Record<string, string
       caption: copy.hero.caption,
       darkVisual: true,
       children: html`
-        ${PrimaryLink(mailto, copy.hero.primary)}
+        ${PrimaryLink(interestHref, copy.hero.primary, false, "early_interest_click", "cloud", "cloud-hero")}
         ${SecondaryLink(routes.studio, copy.hero.secondary)}
       `,
     })}
@@ -61,6 +63,29 @@ export function CloudPageView(copy: CloudPageCopy, routes: Record<string, string
         })}
         <div class="mt-10">
           ${BorderFeatureList(copy.capabilities.items, 4)}
+        </div>
+      </div>
+    </section>
+
+    <section class="zk-section-compact border-t border-zk-rule">
+      <div class="zk-wrap">
+        <div class="max-w-[54rem]">
+          <h2 class="zk-h2 text-zk-ink">${copy.readiness.title}</h2>
+          <p class="mt-5 text-lg leading-[1.65] text-zk-secondary">${copy.readiness.lead}</p>
+        </div>
+        <div class="mt-10 grid gap-8 lg:grid-cols-2">
+          <article class="border-t-2 border-zk-ink pt-5">
+            <h3 class="font-title text-xl font-bold text-zk-ink">${copy.readiness.existingTitle}</h3>
+            <ul class="mt-4 space-y-3">
+              ${copy.readiness.existing.map((item) => html`<li class="flex gap-3 text-base leading-[1.6] text-zk-secondary"><span class="mt-[0.65rem] h-2 w-2 shrink-0 rounded-[2px] bg-zk-ink"></span><span>${item}</span></li>`)}
+            </ul>
+          </article>
+          <article class="border-t-2 border-zk-signal pt-5">
+            <h3 class="font-title text-xl font-bold text-zk-ink">${copy.readiness.plannedTitle}</h3>
+            <ul class="mt-4 space-y-3">
+              ${copy.readiness.planned.map((item) => html`<li class="flex gap-3 text-base leading-[1.6] text-zk-secondary"><span class="mt-[0.65rem] h-2 w-2 shrink-0 rounded-[2px] bg-zk-signal"></span><span>${item}</span></li>`)}
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -100,10 +125,14 @@ export function CloudPageView(copy: CloudPageCopy, routes: Record<string, string
     ${PageClosing({
       title: copy.closing.title,
       lead: copy.closing.lead,
-      primaryHref: mailto,
+      primaryHref: interestHref,
       primaryLabel: copy.closing.primary,
       secondaryHref: routes.contact,
       secondaryLabel: copy.closing.secondary,
+      tertiaryHref: whatsappHref,
+      tertiaryLabel: copy.closing.whatsapp,
+      tertiaryExternal: true,
+      tertiaryTrackArea: "cloud",
     })}
   `;
 }

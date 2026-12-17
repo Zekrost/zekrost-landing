@@ -1,13 +1,14 @@
 import { html } from "@elurjs/core";
 import type { GenerateMetadata } from "@elurjs/kit";
 import { pageMetadata } from "../../../data/seo.ts";
-import { MAILTOS, ROUTES } from "../../../data/content.ts";
+import { ROUTES } from "../../../data/content.ts";
 import { STUDIO_PAGE_COPY, type StudioPageCopy } from "../../../data/page-copy.ts";
 import { PrimaryLink, ProductHero, SecondaryLink, SectionHeading, TextLink } from "../../../components/ui.ts";
 import { BorderFeatureList, PageClosing } from "../../../components/page-sections.ts";
 import { StudioVisual } from "../../../components/visuals.ts";
 import { SiteShell } from "../../../components/site-shell.ts";
 import { alternateForKey } from "../../../data/locale.ts";
+import { contactHrefWithArea, whatsappUrl } from "../../../data/contact.ts";
 
 export const generateMetadata: GenerateMetadata = () => {
   const meta = STUDIO_PAGE_COPY.es.meta;
@@ -21,7 +22,8 @@ export const generateMetadata: GenerateMetadata = () => {
 };
 
 export function StudioPageView(copy: StudioPageCopy, routes: Record<string, string>, locale: "es" | "en" = "es") {
-  const mailto = MAILTOS[locale].studio;
+  const interestHref = contactHrefWithArea(routes.contact, "studio");
+  const whatsappHref = whatsappUrl("studio", locale);
   return html`
     ${ProductHero({
       eyebrow: copy.hero.eyebrow,
@@ -31,7 +33,7 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
       visual: StudioVisual("block h-auto w-full", copy.hero.visualLabel),
       caption: copy.hero.caption,
       children: html`
-        ${PrimaryLink(mailto, copy.hero.primary)}
+        ${PrimaryLink(interestHref, copy.hero.primary, false, "early_interest_click", "studio", "studio-hero")}
         ${SecondaryLink(routes.technology, copy.hero.secondary)}
       `,
     })}
@@ -61,6 +63,25 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
         <div class="mt-10">
           ${BorderFeatureList(copy.capabilities.items, 4)}
         </div>
+      </div>
+    </section>
+
+    <section class="zk-section-compact border-t border-zk-rule">
+      <div class="zk-wrap">
+        <div class="max-w-[54rem]">
+          <h2 class="zk-h2 text-zk-ink">${copy.platforms.title}</h2>
+          <p class="mt-5 text-lg leading-[1.65] text-zk-secondary">${copy.platforms.lead}</p>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          ${copy.platforms.rows.map((row) => html`
+            <article class="zk-surface flex min-h-[15rem] flex-col p-5">
+              <h3 class="font-title text-xl font-bold text-zk-ink">${row.platform}</h3>
+              <p class="mt-3 inline-flex w-fit rounded-full border border-zk-rule px-3 py-1 text-sm font-bold text-zk-ink-orange">${row.status}</p>
+              <p class="mt-4 text-base leading-[1.6] text-zk-secondary">${row.description}</p>
+            </article>
+          `)}
+        </div>
+        <p class="mt-6 max-w-[58rem] text-sm leading-[1.6] text-zk-secondary">${copy.platforms.note}</p>
       </div>
     </section>
 
@@ -98,7 +119,9 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-x-6 lg:mt-0">
-          ${TextLink(routes.technology, copy.relation.technologyLink)}
+          ${TextLink(routes.universal, "Universal")}
+          ${TextLink(routes.forma, "Forma")}
+          ${TextLink(routes.preflight, "Preflight")}
           ${TextLink(routes.cloud, copy.relation.cloudLink)}
         </div>
       </div>
@@ -107,10 +130,14 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
     ${PageClosing({
       title: copy.closing.title,
       lead: copy.closing.lead,
-      primaryHref: mailto,
+      primaryHref: interestHref,
       primaryLabel: copy.closing.primary,
       secondaryHref: routes.contact,
       secondaryLabel: copy.closing.secondary,
+      tertiaryHref: whatsappHref,
+      tertiaryLabel: copy.closing.whatsapp,
+      tertiaryExternal: true,
+      tertiaryTrackArea: "studio",
     })}
   `;
 }

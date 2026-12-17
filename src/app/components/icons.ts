@@ -15,6 +15,14 @@ export function ArrowUpRightIcon(cls = "w-4 h-4") {
   </svg>`;
 }
 
+export function WhatsAppIcon(cls = "w-5 h-5") {
+  return html`<svg class=${cls} fill="none" stroke="currentColor" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.6Z" />
+    <path d="M9.2 8.8c.2-.5.7-.6 1-.3l.9 1.1c.2.3.2.7-.1 1l-.5.5c.6 1.1 1.5 2 2.6 2.6l.5-.5c.3-.3.7-.3 1-.1l1.1.9c.3.3.2.8-.3 1-1 .5-2.3.3-3.7-.6-1.7-1-3-2.5-3.4-4.1-.2-.8-.2-1.4-.1-1.5Z" />
+  </svg>`;
+}
+
 export function MailIcon(cls = "w-5 h-5") {
   return html`<svg class=${cls} fill="none" stroke="currentColor" stroke-width="1.8"
     stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">

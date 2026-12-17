@@ -12,8 +12,13 @@ Sitio corporativo multipágina y bilingüe de Zekrost construido con **@elurjs/k
 | `npm run check` | Typecheck + validación de rutas del kit |
 | `npm run routes` | Lista las rutas detectadas |
 | `npm run typecheck` | Solo `tsc --noEmit` |
+| `npm run build:vercel` | Build + salida serverless/estática de Vercel en `.vercel/output` |
+| `npm run audit:responsive` | Auditoría Playwright/axe de 28 rutas × 7 viewports contra `AUDIT_BASE_URL` |
+| `npm run audit:interactions` | Auditoría funcional de navegación, i18n, formulario, API, WhatsApp y reduced motion |
+| `npm run audit:links` | Verificación de enlaces internos, externos y URLs de WhatsApp |
+| `npm run capture:screenshots` | Capturas representativas en `docs/screenshots/` desde `CAPTURE_BASE_URL` |
 
-No existe script `lint` ni suite de tests propia; la verificación actual es `check` + `build` + auditoría en navegador.
+No existe script `lint` ni suite de tests unitarios propia; la verificación actual es `check` + `build` + auditorías en navegador. `bun.lock` es el lockfile canónico; no generar `package-lock.json`.
 
 ## Estructura
 
@@ -34,27 +39,40 @@ src/
       page.ts               # wrappers EN que reutilizan las vistas con copy EN
       products/, elur-technology/, engineering/, company/, resources/, contact/
     404.page.ts             # 404 bilingüe, noindex
+    api/contact/route.ts    # POST real del formulario
+    api/analytics/route.ts  # POST de eventos sin PII
+    server/                 # validación, rate limit, idempotencia, storage y notificación
     components/
       site-shell.ts         # skip link + Nav island + <main> + Footer por locale
       sections/             # secciones SSR parametrizadas de la home
       ui.ts                 # botones, headings, PageHero/ProductHero, status
       page-sections.ts      # cierres, tarjetas de recursos, listas editoriales
+      open-product-*.ts     # composición y detalles de Universal/Forma/Preflight
+      legal-page.ts         # avisos legales
       visuals.ts            # composiciones SVG geométricas originales
       Footer.ts             # footer localizado
       icons.ts
     data/locale.ts          # Locale, RouteKey, mapas de rutas ES/EN y equivalencias
-    data/content.ts         # URLs, correo y mailtos localizados
+    data/content.ts         # URLs públicas y correo
+    data/contact.ts         # correo, WhatsApp, mailtos y mensajes contextuales
+    data/contact-copy.ts    # copy bilingüe de contacto/formulario
     data/home-copy.ts       # copy ES/EN de la home
     data/page-copy.ts       # copy ES/EN de páginas internas
+    data/open-products-copy.ts # copy ES/EN de Universal/Forma/Preflight
+    data/legal-copy.ts      # privacidad y términos ES/EN
+    data/analytics-client.ts # eventos permitidos y tracking sin PII
     data/seo.ts             # metadata/canonical/OG/hreflang por locale
   islands/
-    Nav.ts                  # único island: menú móvil, scroll, selector ES/EN y sync de alternates
+    Nav.ts                  # menú móvil, scroll, selector ES/EN y sync de alternates
+    ContactForm.ts          # formulario con validación cliente y envío real a /api/contact
   styles.css                # tokens v7.2, fuentes locales y componentes .zk
 public/
-  images/brand/             # logos e iconos autorizados del kit de marca
+  images/brand/             # logos, iconos autorizados e imágenes OG generadas
   fonts/                    # Montserrat, Lato y DejaVu Sans Mono woff2 + licencias
 scripts/
   postbuild-i18n.mjs        # reemplaza lang="es" por lang="en" en dist/en/**/*.html
+  qa-browser.mjs            # auditoría responsive/enlaces/interacciones/accesibilidad
+  capture-screenshots.mjs   # capturas representativas de verificación visual
 ```
 
 ## Arquitectura bilingüe
@@ -77,7 +95,8 @@ scripts/
 - El Nav island usa `ElurComponent` para scroll, menú móvil, Escape y retorno de foco.
 - Mantener `entryFileNames: "entry-client.[hash].js"` en `vite.client.config.ts`; evita doble evaluación del entry de hydration.
 - Mantener `interpolation: "off"` y `resolve.dedupe: ["@elurjs/core"]` en `vite.config.ts`; evita el fallback legacy y la segunda instancia de `@elurjs/core` en dev.
-- Deploy Vercel: `vercel.json` apunta a `dist/` (output estático). Sitemap/robots se generan en la integración de `elur.config.ts`; el web manifest vive en `public/manifest.json` y se enlaza como `/manifest.json`.
+- Deploy Vercel: `npm run build:vercel` genera `.vercel/output` con páginas estáticas y la función `__elur-js-kit` para SSR/API. `vercel.json` usa ese build; sitemap/robots se generan en la integración de `elur.config.ts`; el web manifest vive en `public/manifest.json` y se enlaza como `/manifest.json`. No desplegar sin autorización.
+- Contacto producción: configurar `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` y `CONTACT_HASH_SECRET` para persistencia/rate limit/idempotencia compartidos; `RESEND_API_KEY` y `CONTACT_NOTIFICATION_FROM` son necesarios si se quiere notificación por correo. Ver `.env.example`. Sin storage compatible el endpoint devuelve 503 en serverless en lugar de simular recepción.
 - Si se añaden rutas mientras `elur-kit preview` está abierto, reiniciar preview antes de probar navegación SPA/prefetch: el endpoint `__elur-js/render` usa el manifiesto cargado al arrancar y puede responder 404 con un proceso viejo.
 
 ## Sistema visual vigente v7.2
@@ -98,4 +117,5 @@ scripts/
 - **Zekrost Engineering** es una división empresarial para sistemas de negocio, aplicaciones, integraciones y modernización. No presentarla como laboratorio ni exponer cupos, caja o financiación interna.
 - Enterprise y Trust permanecen en reserva: no promocionar como ofertas activas.
 - La evidencia pública debe identificarse como resultado reportado de infraestructura Elur/motor abierto, con enlace a metodología, y nunca como rendimiento de Studio o Cloud en producción.
-- Contacto real: `contacto@zekrost.com` mediante mailtos temáticos localizados. No simular formularios, checkout ni lista de espera sin backend verificado.
+- Contacto real: `contacto@zekrost.com`, WhatsApp corporativo `+57 304 670 1922` mediante URLs contextuales generadas con `encodeURIComponent`, y formulario serverless verificado en `/api/contact`. No simular formularios, checkout ni lista de espera; si faltan credenciales de producción hay que documentarlas y el endpoint no debe fingir persistencia.
+- Los enlaces públicos de tecnología apuntan actualmente a artefactos npm/unpkg inspeccionables porque el repositorio GitHub de Elur Universal está privado. No restaurar enlaces GitHub hasta confirmar que el repositorio y las rutas de especificación son públicos.
