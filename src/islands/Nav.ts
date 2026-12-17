@@ -1,7 +1,6 @@
 import { ElurComponent, html, ref, signal } from "@elurjs/core";
 import { ArrowUpRightIcon } from "../app/components/icons.ts";
 import {
-  alternatePathFor,
   otherLocale,
   routeKeyForAnyPath,
   ROUTES_BY_LOCALE,
@@ -11,6 +10,7 @@ import {
 import { SITE_URL } from "../app/data/content.ts";
 import { installDelegatedLinkTracking } from "../app/data/analytics-client.ts";
 import { whatsappUrl } from "../app/data/contact.ts";
+import { solutionIdentityForPath, solutionPathForId } from "../app/data/solution-routing.ts";
 
 const NAV_BASE_CLASS =
   "sticky top-0 z-50 border-b border-zk-rule bg-zk-paper text-zk-ink transition-colors duration-200";
@@ -91,10 +91,28 @@ function upsertOgLocaleAlternate(content: string) {
   for (const duplicate of nodes.slice(1)) duplicate.remove();
 }
 
+function localizedPathsFor(pathname: string) {
+  const solution = solutionIdentityForPath(pathname);
+  if (solution) {
+    return {
+      esPath: solutionPathForId("es", solution.id) ?? ROUTES_BY_LOCALE.es.home,
+      enPath: solutionPathForId("en", solution.id) ?? ROUTES_BY_LOCALE.en.home,
+    };
+  }
+  const key = routeKeyForAnyPath(pathname);
+  return {
+    esPath: key ? ROUTES_BY_LOCALE.es[key] : ROUTES_BY_LOCALE.es.home,
+    enPath: key ? ROUTES_BY_LOCALE.en[key] : ROUTES_BY_LOCALE.en.home,
+  };
+}
+
+function alternateHrefFor(pathname: string, locale: Locale) {
+  const paths = localizedPathsFor(pathname);
+  return locale === "es" ? paths.enPath : paths.esPath;
+}
+
 function synchronizeLocaleHead() {
-  const key = routeKeyForAnyPath(window.location.pathname);
-  const esPath = key ? ROUTES_BY_LOCALE.es[key] : ROUTES_BY_LOCALE.es.home;
-  const enPath = key ? ROUTES_BY_LOCALE.en[key] : ROUTES_BY_LOCALE.en.home;
+  const { esPath, enPath } = localizedPathsFor(window.location.pathname);
   upsertAlternateLink("es-CO", absoluteSiteUrl(esPath));
   upsertAlternateLink("en", absoluteSiteUrl(enPath));
   upsertAlternateLink("x-default", absoluteSiteUrl(enPath));
@@ -139,15 +157,20 @@ class NavView extends ElurComponent {
       queueMicrotask(() => this.menuButton.el?.focus());
     };
 
-    this.currentPath.value = normalizePath(window.location.pathname);
-    this.alternateHref.value = alternatePathFor(window.location.pathname, this.locale);
-    synchronizeLocaleHead();
+    const syncRouteState = () => {
+      this.currentPath.value = normalizePath(window.location.pathname);
+      this.alternateHref.value = alternateHrefFor(window.location.pathname, this.locale);
+      synchronizeLocaleHead();
+    };
+    syncRouteState();
     const removeTracking = installDelegatedLinkTracking();
+    document.addEventListener("elur:rendered", syncRouteState);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKeydown);
     onScroll();
 
     return () => {
+      document.removeEventListener("elur:rendered", syncRouteState);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeydown);
       removeTracking();

@@ -6,6 +6,7 @@ export interface ContactFormCopy {
   interestLabel: string;
   interestHint: string;
   interestPlaceholder: string;
+  contextLabel: string;
   interests: Record<"engineering" | "studio" | "cloud" | "open-technology" | "partnerships" | "other", string>;
   nameLabel: string;
   companyLabel: string;
@@ -72,6 +73,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
       interestLabel: "Motivo de contacto",
       interestHint: "Selecciona la opción más cercana; podrás precisarla en el mensaje.",
       interestPlaceholder: "Selecciona un motivo",
+      contextLabel: "Contexto de la consulta",
       interests: {
         engineering: "Zekrost Engineering",
         studio: "Elur Studio",
@@ -143,6 +145,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
       interestLabel: "Reason for contact",
       interestHint: "Choose the closest option; you can add detail in the message.",
       interestPlaceholder: "Select a reason",
+      contextLabel: "Inquiry context",
       interests: {
         engineering: "Zekrost Engineering",
         studio: "Elur Studio",

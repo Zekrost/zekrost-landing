@@ -33,8 +33,8 @@ export function SectionHeading(input: {
   return html`
     <div class=${input.narrow ? "max-w-[44rem]" : "max-w-[54rem]"}>
       ${input.eyebrow ? Eyebrow(input.eyebrow, input.inverted) : null}
-      <h2 class="zk-h2 ${input.inverted ? "text-zk-dark-ink" : "text-zk-ink"}">${input.title}</h2>
-      ${input.lead ? html`<p class="zk-lead mt-5 ${input.inverted ? "text-zk-dark-secondary" : "text-zk-secondary"}">${input.lead}</p>` : null}
+      <h2 class=${input.inverted ? "zk-h2 text-zk-dark-ink" : "zk-h2 text-zk-ink"}>${input.title}</h2>
+      ${input.lead ? html`<p class=${input.inverted ? "zk-lead mt-5 text-zk-dark-secondary" : "zk-lead mt-5 text-zk-secondary"}>${input.lead}</p>` : null}
     </div>
   `;
 }

@@ -43,7 +43,7 @@ export function HomePageView(copy: typeof HOME_COPY.es, routes: Record<string, s
     ${Hero(copy.hero, routes)}
     ${Company(copy.lines, routes)}
     ${Studio(copy.products, routes)}
-    ${Engineering(copy.engineering, routes)}
+    ${Engineering(copy.engineering, routes, locale)}
     ${Evidence(copy.evidence, routes)}
     ${Identity(copy.identity, routes)}
     ${Closing(copy.closing, routes, locale)}

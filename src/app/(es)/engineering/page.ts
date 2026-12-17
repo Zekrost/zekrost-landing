@@ -5,6 +5,7 @@ import { ROUTES } from "../../data/content.ts";
 import { ENGINEERING_PAGE_COPY, type EngineeringPageCopy } from "../../data/page-copy.ts";
 import { PageHero, PrimaryLink, SecondaryLink, SectionHeading } from "../../components/ui.ts";
 import { BorderFeatureList, PageClosing } from "../../components/page-sections.ts";
+import { SolutionCatalog } from "../../components/solutions.ts";
 import { EngineeringVisual } from "../../components/visuals.ts";
 import { SiteShell } from "../../components/site-shell.ts";
 import { alternateForKey } from "../../data/locale.ts";
@@ -31,7 +32,7 @@ export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<st
       lead: copy.hero.lead,
       children: html`
         ${PrimaryLink(contactHref, copy.hero.primary, false, "engineering_inquiry_click", "engineering", "engineering-hero")}
-        ${SecondaryLink(routes.contact, copy.hero.secondary)}
+        ${SecondaryLink(`${routes.engineering}#solutions`, copy.hero.secondary)}
       `,
     })}
 
@@ -51,6 +52,8 @@ export function EngineeringPageView(copy: EngineeringPageCopy, routes: Record<st
         </div>
       </div>
     </section>
+
+    ${SolutionCatalog(locale, routes)}
 
     <section class="zk-section-compact border-t border-zk-rule">
       <div class="zk-wrap">

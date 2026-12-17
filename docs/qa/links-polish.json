@@ -1,0 +1,433 @@
+{
+  "baseUrl": "http://127.0.0.1:3001",
+  "startedAt": "2026-12-17T17:28:47.587Z",
+  "mode": "links",
+  "responsive": [],
+  "interactions": [],
+  "links": {
+    "internal": [
+      {
+        "url": "/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/contacto/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/empresa/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/company/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/contact/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/elur-technology/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/b2b-portal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/document-intelligence/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/field-operations/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/integration-and-modernization/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/inventory-and-warehouses/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/workflow-automation/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/privacy/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/resources/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/terms/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/automatizacion-de-procesos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/integracion-y-modernizacion/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/inteligencia-documental/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/inventario-y-almacenes/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/operaciones-en-campo/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/portal-b2b/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/privacidad/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/recursos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/tecnologia-elur/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/terminos/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "external": [
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/README.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/src",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/README.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/DEMO-DEVFEST.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/DISENO-UNIVERSAL-UI-Y-ORACULO-TAFFY.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/ESTADO.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/MUELLE-VERIFICACION.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/PERFORMANCE-SUITE.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/doc-data.json",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://github.com/elurjs/elur",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/docs/getting-started/introduction/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/color-picker/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/markdown-previewer/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/todo-app/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "whatsapp": [
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Zekrost%20y%20sus%20soluciones%20tecnol%C3%B3gicas.",
+        "valid": true,
+        "message": "Hola, me gustaría conocer más sobre Zekrost y sus soluciones tecnológicas."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20Elur%20Studio%20y%20su%20acceso%20anticipado.",
+        "valid": true,
+        "message": "Hola, me gustaría recibir información sobre Elur Studio y su acceso anticipado."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20estoy%20interesado%20en%20conocer%20m%C3%A1s%20sobre%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hola, estoy interesado en conocer más sobre Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20estoy%20interesado%20en%20conocer%20las%20soluciones%20de%20ingenier%C3%ADa%20empresarial%20de%20Zekrost.",
+        "valid": true,
+        "message": "Hola, estoy interesado en conocer las soluciones de ingeniería empresarial de Zekrost."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9CInventario%20y%20almacenes%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Inventario y almacenes”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9COperaciones%20en%20campo%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Operaciones en campo”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9CPortal%20B2B%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Portal B2B”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9CAutomatizaci%C3%B3n%20de%20procesos%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Automatización de procesos”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9CIntegraci%C3%B3n%20y%20modernizaci%C3%B3n%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Integración y modernización”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20Zekrost%20Engineering%20sobre%20la%20soluci%C3%B3n%20de%20referencia%20%E2%80%9CInteligencia%20documental%E2%80%9D.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “Inteligencia documental”."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20Zekrost%20and%20its%20technology%20solutions.",
+        "valid": true,
+        "message": "Hello, I would like to learn more about Zekrost and its technology solutions."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20receive%20information%20about%20Elur%20Studio%20and%20early%20access.",
+        "valid": true,
+        "message": "Hello, I would like to receive information about Elur Studio and early access."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20am%20interested%20in%20learning%20more%20about%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hello, I am interested in learning more about Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20am%20interested%20in%20learning%20about%20Zekrost's%20enterprise%20engineering%20solutions.",
+        "valid": true,
+        "message": "Hello, I am interested in learning about Zekrost's enterprise engineering solutions."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CInventory%20and%20warehouses%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “Inventory and warehouses” reference solution with Zekrost Engineering."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CField%20operations%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “Field operations” reference solution with Zekrost Engineering."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CB2B%20portal%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “B2B portal” reference solution with Zekrost Engineering."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CWorkflow%20automation%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “Workflow automation” reference solution with Zekrost Engineering."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CIntegration%20and%20modernization%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “Integration and modernization” reference solution with Zekrost Engineering."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hello%2C%20I%20would%20like%20to%20discuss%20the%20%E2%80%9CDocument%20intelligence%E2%80%9D%20reference%20solution%20with%20Zekrost%20Engineering.",
+        "valid": true,
+        "message": "Hello, I would like to discuss the “Document intelligence” reference solution with Zekrost Engineering."
+      }
+    ]
+  },
+  "summary": {
+    "pageViewportChecks": 0,
+    "routes": 40,
+    "viewports": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "errorIssueCount": 0,
+    "warningIssueCount": 0,
+    "interactionChecks": 0,
+    "failedInteractions": 0,
+    "internalLinksChecked": 40,
+    "badInternalLinks": 0,
+    "externalLinksChecked": 17,
+    "badExternalLinks": 0,
+    "whatsappLinksChecked": 20,
+    "badWhatsappLinks": 0,
+    "approximateLcpP75Ms": 0,
+    "maxCls": 0,
+    "maxTransferBytes": 0
+  },
+  "errorIssues": [],
+  "warningIssues": [],
+  "failedInteractionDetails": [],
+  "badInternalLinkDetails": [],
+  "badExternalLinkDetails": [],
+  "badWhatsappLinkDetails": [],
+  "completedAt": "2026-12-17T17:28:55.377Z"
+}

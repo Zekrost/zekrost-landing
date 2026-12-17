@@ -3,8 +3,10 @@ import { contactHrefWithArea } from "../../data/contact.ts";
 import type { HomeCopy } from "../../data/home-copy.ts";
 import { PrimaryLink, SecondaryLink } from "../ui.ts";
 import { EngineeringSystemsVisual } from "../visuals.ts";
+import { HomeSolutionSample } from "../solutions.ts";
+import type { Locale } from "../../data/locale.ts";
 
-export function Engineering(copy: HomeCopy["engineering"], routes: Record<string, string>) {
+export function Engineering(copy: HomeCopy["engineering"], routes: Record<string, string>, locale: Locale = "es") {
   return html`
     <section data-theme="dark" class="zk-section">
       <div class="zk-wrap">
@@ -26,6 +28,8 @@ export function Engineering(copy: HomeCopy["engineering"], routes: Record<string
             </article>
           `)}
         </div>
+
+        ${HomeSolutionSample(locale, routes)}
 
         <div class="mt-10 flex flex-wrap gap-3">
           ${PrimaryLink(routes.engineering, copy.primary, false, "engineering_inquiry_click", "engineering", "home-engineering")}

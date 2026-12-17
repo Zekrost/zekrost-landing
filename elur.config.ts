@@ -2,6 +2,7 @@ import { defineConfig } from "@elurjs/kit/config";
 import { generateRobots, generateSitemap } from "@elurjs/kit/seo";
 import type { ElurKitIntegration } from "@elurjs/kit/integrations";
 import { ROUTES_BY_LOCALE, type RouteKey } from "./src/app/data/locale.ts";
+import { PUBLIC_SOLUTIONS, solutionPath } from "./src/app/data/solutions.ts";
 
 const SITE_URL = "https://zekrost.com";
 
@@ -22,13 +23,23 @@ const PRIORITIES: Record<RouteKey, { priority: number; changefreq: "weekly" | "m
   terms: { priority: 0.3, changefreq: "yearly" },
 };
 
-const SITEMAP_URLS = (Object.keys(ROUTES_BY_LOCALE.es) as RouteKey[]).flatMap((key) =>
+const STATIC_SITEMAP_URLS = (Object.keys(ROUTES_BY_LOCALE.es) as RouteKey[]).flatMap((key) =>
   (["es", "en"] as const).map((locale) => ({
     url: ROUTES_BY_LOCALE[locale][key],
     priority: PRIORITIES[key].priority,
     changefreq: PRIORITIES[key].changefreq,
   })),
 );
+
+const SOLUTION_SITEMAP_URLS = PUBLIC_SOLUTIONS.flatMap((solution) =>
+  (["es", "en"] as const).map((locale) => ({
+    url: solutionPath(locale, solution),
+    priority: 0.72,
+    changefreq: "monthly" as const,
+  })),
+);
+
+const SITEMAP_URLS = [...STATIC_SITEMAP_URLS, ...SOLUTION_SITEMAP_URLS];
 
 const seoIntegration: ElurKitIntegration = {
   name: "zekrost-seo",

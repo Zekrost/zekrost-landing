@@ -301,6 +301,11 @@
     color: var(--zk-light-orange);
   }
 
+  .zk-light-context {
+    --zk-link: #A3320C;
+    --zk-focus: #A3320C;
+  }
+
   .zk-statusline {
     display: flex;
     align-items: center;
@@ -505,4 +510,34 @@
     background: #FFF0ED;
     color: #701E1E;
   }
+}
+
+.zk-forma-theme-demo {
+  border: 1px solid var(--zk-rule);
+  background: var(--zk-panel);
+  color: var(--zk-ink);
+  transition: background-color var(--zk-motion) ease, border-color var(--zk-motion) ease, color var(--zk-motion) ease;
+}
+
+.zk-forma-theme-demo .zk-forma-demo-icon {
+  border-color: var(--zk-rule);
+  background: var(--zk-bg);
+  color: var(--zk-link);
+}
+
+.zk-forma-theme-demo .zk-forma-demo-switch {
+  border-color: var(--zk-rule);
+  background: var(--zk-panel);
+}
+
+.zk-forma-theme-demo .zk-forma-demo-ink {
+  background: var(--zk-ink);
+}
+
+.zk-forma-theme-demo .zk-forma-demo-muted {
+  background: var(--zk-rule);
+}
+
+.zk-forma-theme-demo .zk-forma-demo-accent {
+  border-color: var(--zk-signal);
 }

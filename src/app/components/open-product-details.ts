@@ -1,10 +1,12 @@
 import { html } from "@elurjs/core";
+import { island } from "@elurjs/kit";
 import type { Locale } from "../data/locale.ts";
 import {
   FORMA_GALLERY_COPY,
   PREFLIGHT_FLOW_COPY,
   UNIVERSAL_MATRIX_COPY,
 } from "../data/open-products-copy.ts";
+import FormaThemeDemoIsland from "../../islands/FormaThemeDemo.ts";
 
 export function UniversalMatrix(locale: Locale) {
   const copy = UNIVERSAL_MATRIX_COPY[locale];
@@ -159,41 +161,9 @@ function FormaNavigationDemo() {
   `;
 }
 
-function FormaThemeDemo() {
-  const check = html`<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="m5 12.5 4.5 4.5L19 7" /></svg>`;
-  return html`
-    <div class="grid grid-cols-2 gap-3" aria-hidden="true">
-      <div class="rounded-xl border border-zk-rule bg-zk-panel p-4 text-zk-ink">
-        <div class="flex items-center justify-between">
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zk-rule bg-zk-paper text-zk-ink-orange">${check}</span>
-          <span class="h-5 w-8 rounded-full border border-zk-rule bg-zk-panel p-0.5"><span class="block h-3.5 w-3.5 rounded-full bg-zk-ink"></span></span>
-        </div>
-        <span class="mt-4 block h-3 w-16 rounded bg-zk-ink"></span>
-        <span class="mt-2 block h-2 w-4/5 rounded bg-zk-rule"></span>
-        <div class="mt-4 flex gap-2">
-          <span class="h-8 w-14 rounded-md bg-zk-ink"></span>
-          <span class="h-8 w-14 rounded-md border border-zk-signal"></span>
-        </div>
-      </div>
-      <div data-theme="dark" class="rounded-xl p-4 text-zk-dark-ink">
-        <div class="flex items-center justify-between">
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zk-dark-rule bg-zk-dark-control text-zk-signal-light">${check}</span>
-          <span class="flex h-5 w-8 justify-end rounded-full border border-zk-dark-rule bg-zk-dark-panel p-0.5"><span class="block h-3.5 w-3.5 rounded-full bg-zk-dark-ink"></span></span>
-        </div>
-        <span class="mt-4 block h-3 w-16 rounded bg-zk-dark-ink"></span>
-        <span class="mt-2 block h-2 w-4/5 rounded bg-zk-dark-control"></span>
-        <div class="mt-4 flex gap-2">
-          <span class="h-8 w-14 rounded-md bg-zk-dark-action"></span>
-          <span class="h-8 w-14 rounded-md border border-zk-signal-light"></span>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
 export function FormaGallery(locale: Locale) {
   const copy = FORMA_GALLERY_COPY[locale];
-  const demos = [FormaStructureDemo(), FormaDataDemo(), FormaNavigationDemo(), FormaThemeDemo()];
+  const demos = [FormaStructureDemo(), FormaDataDemo(), FormaNavigationDemo()];
   return html`
     <section class="zk-section-compact border-t border-zk-rule">
       <div class="zk-wrap">
@@ -204,7 +174,9 @@ export function FormaGallery(locale: Locale) {
         <div class="mt-10 grid gap-6 md:grid-cols-2">
           ${copy.groups.map((group, index) => html`
             <article class="zk-surface p-5 lg:p-6">
-              ${demos[index]}
+              ${index === 3
+                ? island("FormaThemeDemo", FormaThemeDemoIsland, { copy: copy.themeToggle }, "load")
+                : demos[index]}
               <h3 class="mt-5 font-title text-xl font-bold text-zk-ink">${group.title}</h3>
               <p class="mt-2 text-base leading-[1.6] text-zk-secondary">${group.description}</p>
               <ul class="zk-mono mt-4 flex flex-wrap gap-2 text-zk-secondary" aria-label=${group.title}>

@@ -3,6 +3,7 @@ import { CONTACT_AREAS, isContactArea, type ContactArea } from "../app/data/cont
 import type { ContactFormCopy } from "../app/data/contact-copy.ts";
 import { trackEvent } from "../app/data/analytics-client.ts";
 import type { Locale } from "../app/data/locale.ts";
+import { solutionRouteEntry } from "../app/data/solution-routing.ts";
 
 type FieldKey = "interest" | "name" | "company" | "email" | "phone" | "message" | "consent";
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -20,6 +21,8 @@ class ContactFormView extends ElurComponent {
   email = signal("");
   phone = signal("");
   message = signal("");
+  topic = signal("");
+  solution = signal("");
   consent = signal(false);
   website = signal("");
   formStartedAt = signal(0);
@@ -48,6 +51,9 @@ class ContactFormView extends ElurComponent {
         if (select) select.value = requested;
       });
     }
+    this.topic.value = (params.get("topic") || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
+    const requestedSolution = (params.get("solution") || "").trim().toLowerCase();
+    if (solutionRouteEntry(requestedSolution)) this.solution.value = requestedSolution;
     this.form.el?.setAttribute("novalidate", "");
     this.formStartedAt.value = Date.now();
     this.idempotencyKey.value = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -56,7 +62,7 @@ class ContactFormView extends ElurComponent {
   markStarted() {
     if (this.startedTracked) return;
     this.startedTracked = true;
-    trackEvent("contact_form_start", { area: this.interest.value || undefined });
+    trackEvent("contact_start", { area: this.interest.value || undefined });
   }
 
   clearError(key: FieldKey) {
@@ -86,6 +92,8 @@ class ContactFormView extends ElurComponent {
 
   resetAfterSuccess() {
     const interest = this.interest.value;
+    const topic = this.topic.value;
+    const solution = this.solution.value;
     this.name.value = "";
     this.company.value = "";
     this.email.value = "";
@@ -94,6 +102,8 @@ class ContactFormView extends ElurComponent {
     this.consent.value = false;
     this.website.value = "";
     this.interest.value = interest;
+    this.topic.value = topic;
+    this.solution.value = solution;
     this.errors.value = {};
     this.formStartedAt.value = Date.now();
     this.idempotencyKey.value = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -123,6 +133,8 @@ class ContactFormView extends ElurComponent {
           email: this.email.value.trim(),
           phone: this.phone.value.trim() || undefined,
           message: this.message.value,
+          topic: this.topic.value || undefined,
+          solution: this.solution.value || undefined,
           consent: this.consent.value,
           website: this.website.value,
           formStartedAt: this.formStartedAt.value,
@@ -202,6 +214,8 @@ class ContactFormView extends ElurComponent {
         <input type="hidden" name="formStartedAt" value=${() => String(this.formStartedAt.value)} />
         <input type="hidden" name="idempotencyKey" value=${() => this.idempotencyKey.value} />
         <input type="hidden" name="locale" value=${this.locale} />
+        <input type="hidden" name="topic" value=${() => this.topic.value} />
+        <input type="hidden" name="solution" value=${() => this.solution.value} />
         <div class="zk-honeypot" aria-hidden="true">
           <label for="contact-website">${copy.honeypotLabel}</label>
           <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"
@@ -226,6 +240,7 @@ class ContactFormView extends ElurComponent {
               ${interestOptions}
             </select>
             <p id="interest-hint" class="zk-field-hint">${copy.interestHint}</p>
+            ${() => this.topic.value ? html`<p class="mt-2 text-sm font-bold text-zk-ink-orange">${copy.contextLabel}: ${this.topic.value}</p>` : null}
             ${this.errorFor("interest")}
           </div>
 

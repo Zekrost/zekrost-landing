@@ -4,7 +4,7 @@ import { pageMetadata } from "../../../data/seo.ts";
 import { ROUTES } from "../../../data/content.ts";
 import { STUDIO_PAGE_COPY, type StudioPageCopy } from "../../../data/page-copy.ts";
 import { PrimaryLink, ProductHero, SecondaryLink, SectionHeading, TextLink } from "../../../components/ui.ts";
-import { BorderFeatureList, PageClosing } from "../../../components/page-sections.ts";
+import { BorderFeatureList, PageClosing, ResourceCards } from "../../../components/page-sections.ts";
 import { StudioVisual } from "../../../components/visuals.ts";
 import { SiteShell } from "../../../components/site-shell.ts";
 import { alternateForKey } from "../../../data/locale.ts";
@@ -62,6 +62,19 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
         })}
         <div class="mt-10">
           ${BorderFeatureList(copy.capabilities.items, 4)}
+        </div>
+      </div>
+    </section>
+
+    <section class="zk-section-compact border-t border-zk-rule">
+      <div class="zk-wrap grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h2 class="zk-h2 text-zk-ink">${copy.demonstrations.title}</h2>
+          <p class="mt-5 text-lg leading-[1.65] text-zk-secondary">${copy.demonstrations.lead}</p>
+          <p class="mt-5 border-l-2 border-zk-signal pl-4 text-sm leading-[1.6] text-zk-secondary">${copy.demonstrations.note}</p>
+        </div>
+        <div class="lg:col-span-8">
+          ${ResourceCards(copy.demonstrations.resources)}
         </div>
       </div>
     </section>

@@ -43,10 +43,23 @@ export function whatsappUrl(area: ContactArea = "other", locale: Locale = "es") 
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(WHATSAPP_MESSAGES[locale][area])}`;
 }
 
+export function whatsappSolutionUrl(solutionTitle: string, locale: Locale = "es") {
+  const message = locale === "en"
+    ? `Hello, I would like to discuss the “${solutionTitle}” reference solution with Zekrost Engineering.`
+    : `Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “${solutionTitle}”.`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+}
+
 export function contactHrefWithArea(basePath: string, area?: ContactArea) {
   if (!area) return basePath;
   const separator = basePath.includes("?") ? "&" : "?";
   return `${basePath}${separator}interest=${encodeURIComponent(area)}`;
+}
+
+export function contactHrefForSolution(basePath: string, solutionId: string, solutionTitle?: string) {
+  const withArea = contactHrefWithArea(basePath, "engineering");
+  const topic = solutionTitle ? `&topic=${encodeURIComponent(solutionTitle)}` : "";
+  return `${withArea}&solution=${encodeURIComponent(solutionId)}${topic}`;
 }
 
 export function mailtoFor(area: ContactArea, locale: Locale = "es") {

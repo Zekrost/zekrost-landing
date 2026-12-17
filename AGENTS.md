@@ -10,12 +10,14 @@ Sitio corporativo multipágina y bilingüe de Zekrost construido con **@elurjs/k
 | `npm run build` | Tailwind (min) → `public/css/` + `elur-kit build` → `dist/` + ajuste `lang` de `/en/` |
 | `npm run preview` | Sirve `dist/` localmente |
 | `npm run check` | Typecheck + validación de rutas del kit |
+| `npm run check:content` | Validación del modelo de soluciones/editorial y rutas localizadas de contenido |
 | `npm run routes` | Lista las rutas detectadas |
 | `npm run typecheck` | Solo `tsc --noEmit` |
 | `npm run build:vercel` | Build + salida serverless/estática de Vercel en `.vercel/output` |
-| `npm run audit:responsive` | Auditoría Playwright/axe de 28 rutas × 7 viewports contra `AUDIT_BASE_URL` |
+| `npm run audit:responsive` | Auditoría Playwright/axe de 40 rutas × 7 viewports contra `AUDIT_BASE_URL` |
 | `npm run audit:interactions` | Auditoría funcional de navegación, i18n, formulario, API, WhatsApp y reduced motion |
 | `npm run audit:links` | Verificación de enlaces internos, externos y URLs de WhatsApp |
+| `npm run audit:lighthouse` | Lighthouse 13.7.0 (npx temporal) sobre 5 páginas clave → `docs/qa/lighthouse-polish.json` |
 | `npm run capture:screenshots` | Capturas representativas en `docs/screenshots/` desde `CAPTURE_BASE_URL` |
 
 No existe script `lint` ni suite de tests unitarios propia; la verificación actual es `check` + `build` + auditorías en navegador. `bun.lock` es el lockfile canónico; no generar `package-lock.json`.
@@ -33,11 +35,13 @@ src/
       page.ts               # home ES; también exporta HomePageView reutilizable
       page.data.ts          # alternates hreflang estáticos de la home ES
       productos/, tecnologia-elur/, engineering/, empresa/, recursos/, contacto/
+      engineering/soluciones/[slug]/ # detalle ES de soluciones generadas desde data
     en/                     # rutas públicas en inglés bajo /en/
       layout.ts             # passthrough + script de lang en dev
       layout.data.ts        # data-locale=en + alternates dinámicos en dev
       page.ts               # wrappers EN que reutilizan las vistas con copy EN
       products/, elur-technology/, engineering/, company/, resources/, contact/
+      engineering/solutions/[slug]/  # detalle EN de soluciones generadas desde data
     404.page.ts             # 404 bilingüe, noindex
     api/contact/route.ts    # POST real del formulario
     api/analytics/route.ts  # POST de eventos sin PII
@@ -48,6 +52,8 @@ src/
       ui.ts                 # botones, headings, PageHero/ProductHero, status
       page-sections.ts      # cierres, tarjetas de recursos, listas editoriales
       open-product-*.ts     # composición y detalles de Universal/Forma/Preflight
+      solutions.ts          # catálogo/detalle/arquitectura/visuales del modelo reusable de soluciones
+      solution-visuals.ts   # seis composiciones SVG originales de soluciones
       legal-page.ts         # avisos legales
       visuals.ts            # composiciones SVG geométricas originales
       Footer.ts             # footer localizado
@@ -59,12 +65,16 @@ src/
     data/home-copy.ts       # copy ES/EN de la home
     data/page-copy.ts       # copy ES/EN de páginas internas
     data/open-products-copy.ts # copy ES/EN de Universal/Forma/Preflight
+    data/solutions.ts       # contenido editorial/rutas/evidencia de soluciones de referencia, demos y casos
     data/legal-copy.ts      # privacidad y términos ES/EN
     data/analytics-client.ts # eventos permitidos y tracking sin PII
     data/seo.ts             # metadata/canonical/OG/hreflang por locale
+    data/solution-routing.ts # ids, bases y slugs localizados de soluciones
+    data/editorial.ts       # modelo validado para futuros artículos/casos/demos
   islands/
     Nav.ts                  # menú móvil, scroll, selector ES/EN y sync de alternates
     ContactForm.ts          # formulario con validación cliente y envío real a /api/contact
+    FormaThemeDemo.ts       # cambio light/dark accesible de la composición conceptual de Forma
   styles.css                # tokens v7.2, fuentes locales y componentes .zk
 public/
   images/brand/             # logos, iconos autorizados e imágenes OG generadas
@@ -73,18 +83,32 @@ scripts/
   postbuild-i18n.mjs        # reemplaza lang="es" por lang="en" en dist/en/**/*.html
   qa-browser.mjs            # auditoría responsive/enlaces/interacciones/accesibilidad
   capture-screenshots.mjs   # capturas representativas de verificación visual
+  validate-content.mjs      # validación de soluciones, rutas y modelo editorial
+  qa-lighthouse.mjs         # medición Lighthouse reproducible de páginas clave
 ```
 
 ## Arquitectura bilingüe
 
 - Español permanece en las rutas públicas originales (`/`, `/productos/`, `/contacto/`, etc.). Inglés usa rutas localizadas bajo `/en/` (`/en/products/`, `/en/contact/`, etc.); no usar prefijo `/es/`.
-- `src/app/data/locale.ts` es la fuente de verdad de equivalencias entre rutas. Al añadir una página, hay que añadir `RouteKey`, ambas rutas, sitemap, copy y wrappers de los dos idiomas.
+- `src/app/data/locale.ts` es la fuente de verdad de equivalencias entre rutas estáticas. Al añadir una página estática, hay que añadir `RouteKey`, ambas rutas, sitemap, copy y wrappers de los dos idiomas. Las soluciones de Engineering usan `src/app/data/solution-routing.ts` como fuente de ids/slugs dinámicos y `src/app/data/solutions.ts` como contenido validado.
 - El shell visual se invoca desde cada página con `SiteShell(locale, view, alternateForKey(...))` para que el selector de idioma salga correcto ya en el HTML estático. Los layouts de `(es)` y `en` son passthrough; no devolver allí otro `SiteShell` o se duplicarán nav/footer.
 - `Nav` recibe `locale` y `alternateHref` serializados como props. Los enlaces de idioma usan `data-no-router` para forzar documento completo y preservar `lang`, metadata y shell correctos.
 - `page.data.ts` de cada ruta devuelve `headLinks` con `rel="alternate"` porque el build no pasa `request` a los loaders. Los `layout.data.ts` también los generan en dev cuando `request` existe; la deduplicación del shell evita repetirlos.
 - Limitación del kit: el router SPA solo repone tags generados por `generateMetadata`; no repone `headLinks` personalizados. `Nav` adopta esos tags alternates en cliente y los actualiza tras navegaciones SPA. No quitar esa lógica sin cambiar el mecanismo de hreflang.
 - Limitación del kit: `documentShell` usa un `lang` global y no puede variarlo por ruta. `scripts/postbuild-i18n.mjs` corrige el HTML estático de `/en/`; el script inline de `en/layout.data.ts` cubre dev/SSR.
 - Si se mueven o renombran rutas y aparece un conflicto imposible en `.elur/transformed`, la caché está stale. Apartar o regenerar `.elur/` y reconstruir.
+
+## Modelo reusable de soluciones Engineering
+
+- `src/app/data/solution-routing.ts` define ids y slugs localizados; `src/app/data/solutions.ts` es la fuente editorial/de evidencia para las soluciones publicadas en `/engineering/soluciones/[slug]/` y `/en/engineering/solutions/[slug]/`.
+- Los slugs son estables por idioma y se validan con `npm run check:content`. Para una solución existente no cambies slugs salvo que sea imprescindible: actualiza ambos idiomas, sitemap/enlaces y añade redirecciones 301 permanentes antes de publicar.
+- `kind` gobierna la evidencia permitida:
+  - `reference_solution`: composición conceptual, sin cliente/resultados reales y sin evidencia empírica; es el estado actual de las seis soluciones.
+  - `demonstration`: sistema reproducible controlado; exige `media.kind="demo"`, `evidence.repositoryUrl` y `evidence.version`.
+  - `case_study`: implementación real autorizada; exige `media.kind="actual"`, `evidence.sourceUrl`, `evidence.clientPermission` y `evidence.publishedAt`.
+- `media.kind` debe ser `concept`, `demo` o `actual` según el tipo de evidencia. `media.src` es opcional y solo puede apuntar a un recurso local `/...` o HTTPS; si existe debe incluir `width`/`height` intrínsecos. Si no existe, el detalle usa el SVG conceptual original de la solución.
+- `PUBLIC_SOLUTIONS` excluye `publication:"draft"`. No uses `SOLUTION_ENTRIES` para renderizar páginas públicas, sitemap o catálogos.
+- El catálogo, CTAs, hreflang, sitemap, validación de atribución del formulario y mensajes de WhatsApp derivan de este modelo. Añadir una solución nueva normalmente solo requiere editar `solutions.ts`; ejecutar `npm run check:content`, `npm run typecheck`, build y auditorías antes de considerarla terminada.
 
 ## Reglas importantes de Elur/kit
 
@@ -118,4 +142,4 @@ scripts/
 - Enterprise y Trust permanecen en reserva: no promocionar como ofertas activas.
 - La evidencia pública debe identificarse como resultado reportado de infraestructura Elur/motor abierto, con enlace a metodología, y nunca como rendimiento de Studio o Cloud en producción.
 - Contacto real: `contacto@zekrost.com`, WhatsApp corporativo `+57 304 670 1922` mediante URLs contextuales generadas con `encodeURIComponent`, y formulario serverless verificado en `/api/contact`. No simular formularios, checkout ni lista de espera; si faltan credenciales de producción hay que documentarlas y el endpoint no debe fingir persistencia.
-- Los enlaces públicos de tecnología apuntan actualmente a artefactos npm/unpkg inspeccionables porque el repositorio GitHub de Elur Universal está privado. No restaurar enlaces GitHub hasta confirmar que el repositorio y las rutas de especificación son públicos.
+- Los enlaces públicos de tecnología apuntan a artefactos npm/unpkg inspeccionables porque el repositorio GitHub de Elur Universal está privado. El repositorio público del núcleo `https://github.com/elurjs/elur` sí está enlazado tras verificación HTTP 200; no enlazar rutas de especificación o repos de Universal hasta confirmar que son públicos.

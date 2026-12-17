@@ -30,7 +30,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       {
         title: "Datos que podemos recibir",
         body: [
-          "Cuando usas el formulario o escribes por correo podemos recibir tu nombre, empresa, correo electrónico, teléfono si lo proporcionas, motivo de contacto y contenido del mensaje.",
+          "Cuando usas el formulario o escribes por correo podemos recibir tu nombre, empresa, correo electrónico, teléfono si lo proporcionas, motivo de contacto, contexto de consulta si llegas desde una solución de referencia y contenido del mensaje.",
           "Los registros técnicos de eventos del sitio están diseñados para no incluir nombres, correos, teléfonos ni el contenido de los mensajes.",
         ],
       },
@@ -88,7 +88,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       {
         title: "Data we may receive",
         body: [
-          "When you use the form or write by email we may receive your name, company, email address, phone number if you provide it, reason for contact, and message content.",
+          "When you use the form or write by email we may receive your name, company, email address, phone number if you provide it, reason for contact, inquiry context if you arrive from a reference solution, and message content.",
           "Technical site event records are designed not to include names, email addresses, phone numbers, or message contents.",
         ],
       },
@@ -144,7 +144,7 @@ export const TERMS_COPY: Record<Locale, LegalCopy> = {
         title: "Información corporativa y de producto",
         body: [
           "El contenido del sitio describe la actividad, productos e infraestructura de Zekrost con fines informativos. Las capacidades identificadas como planificadas o en desarrollo no constituyen una oferta de disponibilidad inmediata.",
-          "Las condiciones comerciales, plazos, alcance y soporte de un proyecto o producto solo se establecen mediante acuerdos específicos.",
+          "Las soluciones de referencia publicadas en Engineering describen tipos de sistemas que Zekrost puede diseñar; no representan casos entregados a clientes ni productos empaquetados. Las condiciones comerciales, plazos, alcance y soporte de un proyecto o producto solo se establecen mediante acuerdos específicos.",
         ],
       },
       {
@@ -195,7 +195,7 @@ export const TERMS_COPY: Record<Locale, LegalCopy> = {
         title: "Corporate and product information",
         body: [
           "The site's content describes Zekrost's activity, products, and infrastructure for informational purposes. Capabilities identified as planned or in development do not constitute an offer of immediate availability.",
-          "Commercial terms, timelines, scope, and support for a project or product are established only through specific agreements.",
+          "The reference solutions published in Engineering describe types of systems Zekrost can design; they do not represent customer-delivered cases or packaged products. Commercial terms, timelines, scope, and support for a project or product are established only through specific agreements.",
         ],
       },
       {

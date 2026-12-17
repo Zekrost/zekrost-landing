@@ -14,6 +14,7 @@ const FOOTER_COPY = {
     channels: "Canales y tecnología",
     technology: "Tecnología Elur",
     engineering: "Engineering",
+    solutions: "Soluciones de referencia",
     companyPage: "Empresa",
     resources: "Recursos",
     contact: "Contacto",
@@ -36,6 +37,7 @@ const FOOTER_COPY = {
     channels: "Channels and technology",
     technology: "Elur technology",
     engineering: "Engineering",
+    solutions: "Reference solutions",
     companyPage: "Company",
     resources: "Resources",
     contact: "Contact",
@@ -91,6 +93,7 @@ export function Footer(locale: Locale = "es") {
             <p class="text-sm font-bold text-zk-ink">${copy.company}</p>
             <div class="mt-3 grid">
               ${FooterLink(routes.engineering, copy.engineering)}
+              ${FooterLink(`${routes.engineering}#solutions`, copy.solutions)}
               ${FooterLink(routes.company, copy.companyPage)}
               ${FooterLink(routes.resources, copy.resources)}
               ${FooterLink(routes.contact, copy.contact)}

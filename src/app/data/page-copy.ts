@@ -1,9 +1,13 @@
 import {
   ELUR_ARCHITECTURE_URL,
   ELUR_CONFORMANCE_URL,
+  ELUR_COLOR_EXAMPLE_URL,
+  ELUR_CORE_REPOSITORY_URL,
   ELUR_DOCS_URL,
   ELUR_EVIDENCE_URL,
   ELUR_EXAMPLES_URL,
+  ELUR_MARKDOWN_EXAMPLE_URL,
+  ELUR_TODO_EXAMPLE_URL,
   ELUR_METHODOLOGY_URL,
   ELUR_PACKAGE_URL,
 } from "./content.ts";
@@ -46,8 +50,8 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     hero: {
       eyebrow: "Productos",
-      title: "Una familia para crear y operar aplicaciones",
-      lead: "Elur reúne los productos de Zekrost para pasar de una idea a una aplicación mantenible y acompañar su publicación cuando la operación lo requiera.",
+      title: "Un ecosistema para construir y operar aplicaciones",
+      lead: "Desde el diseño hasta la publicación, Studio y Cloud comparten una misma dirección: crear aplicaciones mantenibles y operarlas con control.",
     },
     studio: {
       title: "Elur Studio",
@@ -60,7 +64,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     cloud: {
       title: "Elur Cloud",
-      body: "Para aplicaciones que necesitan continuidad después de su creación. Cloud está concebido para publicar, distribuir revisiones, controlar versiones y revertir dentro de las superficies compatibles.",
+      body: "Para aplicaciones que necesitan continuidad después de su creación. Cloud está concebido para publicar, distribuir revisiones, controlar versiones y revertir dentro de los canales compatibles.",
       status: "Planificado · fase posterior al lanzamiento inicial de Studio",
       link: "Ver Cloud en detalle",
       interest: "Registrar interés",
@@ -73,7 +77,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
       items: [
         {
           title: "Crear una aplicación",
-          description: "Studio está orientado a idear, ajustar, revisar y exportar una base que el equipo pueda continuar.",
+          description: "Studio ayuda a idear, ajustar, revisar y exportar una base que el equipo pueda continuar.",
         },
         {
           title: "Operar con continuidad",
@@ -112,12 +116,12 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     hero: {
       eyebrow: "Products",
-      title: "A family for creating and operating applications",
-      lead: "Elur brings together Zekrost's products to move from an idea to a maintainable application and support its publication when operations require it.",
+      title: "An ecosystem for building and operating applications",
+      lead: "From design to publication, Studio and Cloud share the same direction: maintainable applications and controlled operations.",
     },
     studio: {
       title: "Elur Studio",
-      body: "For teams that need to turn an idea into a maintainable application and work on a technical foundation they can understand. Studio combines assisted creation, visual editing, reusable components, verification, and export.",
+      body: "For teams that need to turn an idea into a maintainable application on a technical foundation they understand. Studio combines assisted creation, visual editing, reusable components, verification, and export.",
       status: "In development · initial commercial scope planned for Web and Android",
       link: "View Studio in detail",
       interest: "Register interest",
@@ -126,7 +130,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     cloud: {
       title: "Elur Cloud",
-      body: "For applications that need continuity after they are created. Cloud is conceived to publish, distribute revisions, control versions, and roll back within compatible surfaces.",
+      body: "For applications that need continuity after they are created. Cloud is conceived to publish, distribute revisions, control versions, and roll back within compatible channels.",
       status: "Planned · phase following the initial Studio launch",
       link: "View Cloud in detail",
       interest: "Register interest",
@@ -135,11 +139,11 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     chooser: {
       title: "What do you need to solve?",
-      lead: "The choice depends on the stage your application is at and the level of technical control you want to assume.",
+      lead: "The choice depends on your application's stage and how much technical control you want to keep.",
       items: [
         {
           title: "Create an application",
-          description: "Studio is oriented toward ideating, adjusting, reviewing, and exporting a foundation the team can build on.",
+          description: "Studio helps teams ideate, adjust, review, and export a foundation they can build on.",
         },
         {
           title: "Operate with continuity",
@@ -163,7 +167,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
       ],
     },
     closing: {
-      title: "Let's talk about where your product is",
+      title: "Let's talk about your product's next step",
       lead: "If you are evaluating Studio, Cloud, or Elur's open technology, we can guide you through the appropriate channel.",
       primary: "Contact Zekrost",
       secondary: "Review open technology",
@@ -176,6 +180,7 @@ export interface StudioPageCopy {
   hero: { eyebrow: string; title: string; lead: string; status: string; primary: string; secondary: string; caption: string; visualLabel: string };
   ownership: { title: string; body: string; scope: string };
   capabilities: { title: string; lead: string; items: FeatureCopy[] };
+  demonstrations: { title: string; lead: string; resources: ResourceCopy[]; note: string };
   platforms: { title: string; lead: string; rows: Array<{ platform: string; status: string; description: string }>; note: string };
   scope: { title: string; lead: string; suitableTitle: string; suitable: string; outsideTitle: string; outside: string };
   relation: { title: string; body: string; technologyLink: string; cloudLink: string };
@@ -224,6 +229,37 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
         {
           title: "Continuar",
           description: "Exportar hacia TypeScript o compilar para los destinos contemplados, conservando la capacidad de mantenimiento.",
+        },
+      ],
+    },
+    demonstrations: {
+      title: "Lo que ya puede explorarse públicamente",
+      lead: "Studio todavía no tiene una demo comercial. Estos recursos muestran la base pública de Elur —reactividad, composición de interfaces y código— sin representar la interfaz ni el alcance final de Studio.",
+      note: "Las demos son ejemplos públicos del núcleo Elur. La disponibilidad de Studio se comunica por separado porque el producto sigue en desarrollo.",
+      resources: [
+        {
+          title: "Todo App ejecutable",
+          description: "Ejemplo público de estado, listas, filtros y acciones sobre una interfaz interactiva.",
+          href: ELUR_TODO_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Color Picker ejecutable",
+          description: "Demostración de interacción visual y actualización reactiva en el navegador.",
+          href: ELUR_COLOR_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Markdown Previewer",
+          description: "Ejemplo avanzado de edición y vista previa en tiempo real con el núcleo Elur.",
+          href: ELUR_MARKDOWN_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Código público del núcleo Elur",
+          description: "Repositorio público del framework base utilizado por la documentación y los ejemplos.",
+          href: ELUR_CORE_REPOSITORY_URL,
+          external: true,
         },
       ],
     },
@@ -304,6 +340,37 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
         },
       ],
     },
+    demonstrations: {
+      title: "What can already be explored publicly",
+      lead: "Studio does not have a commercial demo yet. These resources show Elur's public foundation—reactivity, interface composition, and code—without representing Studio's final interface or scope.",
+      note: "The demos are public examples of the Elur core. Studio availability is communicated separately because the product is still in development.",
+      resources: [
+        {
+          title: "Executable Todo App",
+          description: "Public example of state, lists, filters, and actions on an interactive interface.",
+          href: ELUR_TODO_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Executable Color Picker",
+          description: "Demonstration of visual interaction and reactive updates in the browser.",
+          href: ELUR_COLOR_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Markdown Previewer",
+          description: "Advanced example of real-time editing and preview with the Elur core.",
+          href: ELUR_MARKDOWN_EXAMPLE_URL,
+          external: true,
+        },
+        {
+          title: "Public Elur core code",
+          description: "Public repository of the base framework used by the documentation and examples.",
+          href: ELUR_CORE_REPOSITORY_URL,
+          external: true,
+        },
+      ],
+    },
     platforms: {
       title: "Initial and planned platforms",
       lead: "Commercial scope is separate from the open engine matrix. Studio starts where it can sustain a complete creation, verification, and export experience.",
@@ -361,7 +428,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     hero: {
       eyebrow: "Elur Cloud",
       title: "Operar cada versión con evidencia y reversibilidad",
-      lead: "Cloud está concebido para acompañar la aplicación después de su creación: publicar, distribuir revisiones, seguir versiones y revertir dentro de las superficies compatibles.",
+      lead: "Cloud está concebido para acompañar la aplicación después de su creación: publicar, distribuir revisiones, seguir versiones y revertir dentro de los canales compatibles.",
       status: "Planificado · fase posterior al lanzamiento inicial de Studio",
       primary: "Registrar interés en Cloud",
       secondary: "Conocer Studio",
@@ -378,7 +445,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
       lead: "La primera fase se concentra en continuidad operativa para aplicaciones compatibles, con alcance explícito y criterios verificables.",
       items: [
         { title: "Publicación", description: "Entrega administrada de builds Web SSR compatibles y releases declarativos." },
-        { title: "Distribución", description: "Canales de actualización para superficies compatibles, sin eludir revisiones de tiendas." },
+        { title: "Distribución", description: "Canales de actualización compatibles, sin eludir revisiones de tiendas." },
         { title: "Versionamiento", description: "Registro comprensible de qué versión está activa, qué cambió y qué la originó." },
         { title: "Actualizaciones", description: "Revisiones SDUI firmadas y compatibles dentro del vocabulario permitido por la arquitectura." },
         { title: "Operación", description: "Configuración de entornos, variables operativas y procedimientos de publicación repetibles." },
@@ -406,7 +473,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     limits: {
       title: "Límites que también forman parte del diseño",
       lead: "Una operación creíble empieza por decir qué no debe asumirse. Cloud no sustituye las revisiones de las tiendas cuando son necesarias ni habilita ejecución arbitraria de código remoto.",
-      first: "Las actualizaciones se limitan a superficies compatibles y a las políticas de distribución aplicables.",
+      first: "Las actualizaciones se limitan a los canales y políticas de distribución compatibles.",
       second: "No existe disponibilidad pública, planes activos ni compromiso de SLA mientras el servicio permanezca en fase planificada.",
     },
     continuity: {
@@ -433,7 +500,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     hero: {
       eyebrow: "Elur Cloud",
       title: "Operate an application with control over every version",
-      lead: "Cloud is designed to support the application after it is created: publishing, distributing revisions, tracking versions, and rolling back within compatible surfaces.",
+      lead: "Cloud is designed to support the application after it is created: publishing, distributing revisions, tracking versions, and rolling back within compatible channels.",
       status: "Planned · phase following the initial Studio launch",
       primary: "Register interest in Cloud",
       secondary: "Learn about Studio",
@@ -450,7 +517,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
       lead: "The first phase concentrates on operational continuity for compatible applications, with explicit scope and verifiable criteria.",
       items: [
         { title: "Publication", description: "Managed delivery of compatible SSR Web builds and declarative releases." },
-        { title: "Distribution", description: "Update channels for compatible surfaces without bypassing store reviews." },
+        { title: "Distribution", description: "Compatible update channels without bypassing store reviews." },
         { title: "Versioning", description: "A clear record of which version is active, what changed, and what caused it." },
         { title: "Updates", description: "Signed, compatible SDUI revisions within the vocabulary allowed by the architecture." },
         { title: "Operations", description: "Environment configuration, operational variables, and repeatable publication procedures." },
@@ -478,7 +545,7 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     limits: {
       title: "Limits that are also part of the design",
       lead: "Credible operations begin by stating what should not be assumed. Cloud does not replace store reviews when they are required and does not enable arbitrary remote code execution.",
-      first: "Updates are limited to compatible surfaces and applicable distribution policies.",
+      first: "Updates are limited to compatible channels and applicable distribution policies.",
       second: "There is no public availability, active plans, or SLA commitment while the service remains in the planned phase.",
     },
     continuity: {
@@ -517,10 +584,10 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
     },
     hero: {
       eyebrow: "Zekrost Engineering",
-      title: "Ingeniería de software para sistemas que la operación no puede improvisar",
-      lead: "Ayudamos a organizaciones a convertir procesos críticos en sistemas mantenibles: software empresarial, productos digitales, integraciones e inteligencia aplicada con alcance y criterios de entrega definidos.",
+      title: "Sistemas que responden a las necesidades de tu organización",
+      lead: "Diseñamos, construimos e integramos software empresarial con alcance definido, responsabilidad técnica y transferencia de conocimiento.",
       primary: "Hablar con Engineering",
-      secondary: "Ver canales de contacto",
+      secondary: "Explorar soluciones de referencia",
       visualLabel: "Composición editorial abstracta de arquitectura empresarial",
     },
     operation: {
@@ -607,10 +674,10 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
     },
     hero: {
       eyebrow: "Zekrost Engineering",
-      title: "Software engineering for systems your operation cannot improvise",
-      lead: "We help organizations turn critical processes into maintainable systems: enterprise software, digital products, integrations, and applied intelligence with defined scope and delivery criteria.",
+      title: "Systems that respond to your organization’s needs",
+      lead: "We design, build, and integrate enterprise software with defined scope, technical accountability, and knowledge transfer.",
       primary: "Talk to Engineering",
-      secondary: "View contact channels",
+      secondary: "Explore reference solutions",
       visualLabel: "Abstract editorial composition of enterprise architecture",
     },
     operation: {
@@ -729,7 +796,7 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
       body: "El ecosistema Elur concentra el desarrollo de productos e infraestructura abierta. Zekrost Engineering atiende necesidades empresariales concretas mediante proyectos de alcance acordado.",
       detail: "Esta combinación nos permite construir propiedad intelectual de largo plazo y mantener contacto directo con los problemas reales de las organizaciones.",
       missionTitle: "Misión",
-      mission: "Desarrollar tecnología que permita a personas y organizaciones construir, mantener y hacer crecer software útil con mayor independencia y calidad.",
+      mission: "Desarrollar tecnología que permita a personas y organizaciones construir y operar software con mayor autonomía, calidad y capacidad de evolución.",
       visionTitle: "Visión",
       vision: "Ser una compañía tecnológica reconocida por sus productos de infraestructura multiplataforma y por convertir problemas complejos en soluciones sostenibles.",
     },
@@ -772,7 +839,7 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
       businessLabel: "Negocios:",
       business: "ecosistema Elur y Zekrost Engineering",
       contactLabel: "Contacto:",
-      contactLink: "Ver canales de contacto",
+      contactLink: "Explorar soluciones de referencia",
     },
     closing: {
       title: "Conoce lo que estamos construyendo",
@@ -843,7 +910,7 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
       businessLabel: "Businesses:",
       business: "the Elur ecosystem and Zekrost Engineering",
       contactLabel: "Contact:",
-      contactLink: "View contact channels",
+      contactLink: "Explore reference solutions",
     },
     closing: {
       title: "See what we are building",
@@ -1094,6 +1161,12 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
           href: ELUR_EXAMPLES_URL,
           external: true,
         },
+        {
+          title: "Repositorio público del núcleo Elur",
+          description: "Código abierto del framework base verificado durante esta iteración; no confundir con el repositorio privado de Universal.",
+          href: ELUR_CORE_REPOSITORY_URL,
+          external: true,
+        },
       ],
     },
     specification: {
@@ -1142,6 +1215,12 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
           title: "Executable examples",
           description: "Public demonstrations of the framework and its usage patterns.",
           href: ELUR_EXAMPLES_URL,
+          external: true,
+        },
+        {
+          title: "Public Elur core repository",
+          description: "Open code for the base framework verified during this iteration; the Universal repository remains private.",
+          href: ELUR_CORE_REPOSITORY_URL,
           external: true,
         },
       ],

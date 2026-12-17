@@ -1,4 +1,5 @@
 import type { Locale } from "./locale.ts";
+import { ELUR_CORE_REPOSITORY_URL, ELUR_DOCS_URL, ELUR_EXAMPLES_URL } from "./content.ts";
 
 export interface OpenProductLink {
   title: string;
@@ -82,7 +83,11 @@ export const UNIVERSAL_PAGE_COPY: Record<Locale, OpenProductCopy> = {
       links: [
         { title: "Paquete publicado de Universal", description: "Distribución npm inspeccionable con runtime, documentación, licencias y artefactos.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1", external: true },
         { title: "README y arquitectura", description: "Descripción técnica pública del IR, reconciliación, hosts, SDUI y herramientas.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/README.md", external: true },
+        { title: "Documentación pública de Elur", description: "Guías verificables del núcleo JavaScript, templates, reactividad y ecosistema publicado.", href: ELUR_DOCS_URL, external: true },
+        { title: "Ejemplos ejecutables", description: "Demostraciones públicas del modelo de interfaces y la reactividad del núcleo Elur.", href: ELUR_EXAMPLES_URL, external: true },
+        { title: "Repositorio público del núcleo Elur", description: "Código abierto del framework base usado en la documentación y los ejemplos; no sustituye la distribución de Universal.", href: ELUR_CORE_REPOSITORY_URL, external: true },
         { title: "Datos de contratos y pruebas", description: "Versiones ABI, conteos de corpus, carriles de paridad y capacidades generadas desde la fuente.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/doc-data.json", external: true },
+        { title: "Demostración reproducible", description: "Guía pública para crear el scaffold SDUI, levantar el gateway y publicar una interfaz validada; los requisitos dependen del host evaluado.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/DEMO-DEVFEST.md", external: true },
         { title: "Registro de verificación", description: "Resultados TCK, paridad de motores, controles visuales y deuda técnica fechada.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/MUELLE-VERIFICACION.md", external: true },
       ],
     },
@@ -137,7 +142,11 @@ export const UNIVERSAL_PAGE_COPY: Record<Locale, OpenProductCopy> = {
       links: [
         { title: "Published Universal package", description: "Inspectable npm distribution with runtime, documentation, licenses, and artifacts.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1", external: true },
         { title: "README and architecture", description: "Public technical description of the IR, reconciler, hosts, SDUI, and tooling.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/README.md", external: true },
+        { title: "Public Elur documentation", description: "Verifiable guides for the JavaScript core, templates, reactivity, and published ecosystem.", href: ELUR_DOCS_URL, external: true },
+        { title: "Executable examples", description: "Public demonstrations of the interface model and reactivity of the Elur core.", href: ELUR_EXAMPLES_URL, external: true },
+        { title: "Public Elur core repository", description: "Open code for the base framework used in the documentation and examples; it does not replace the Universal distribution.", href: ELUR_CORE_REPOSITORY_URL, external: true },
         { title: "Contract and test data", description: "ABI versions, corpus counts, parity lanes, and generated capability data from the source.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/doc-data.json", external: true },
+        { title: "Reproducible demonstration", description: "Public guide — currently in Spanish — for creating the SDUI scaffold, running the gateway, and publishing a validated interface; requirements depend on the host being evaluated.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/DEMO-DEVFEST.md", external: true },
         { title: "Verification record", description: "TCK results, engine parity, visual controls, and dated technical debt.", href: "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/MUELLE-VERIFICACION.md", external: true },
       ],
     },
@@ -160,7 +169,7 @@ export const FORMA_PAGE_COPY: Record<Locale, OpenProductCopy> = {
     hero: {
       eyebrow: "Elur Forma",
       title: "Un sistema visual que no se rehace en cada plataforma",
-      lead: "Forma reúne tokens semánticos, componentes estructurales e iconografía vectorial para construir interfaces coherentes sobre Elur Universal. No es una librería CSS ni una colección de capturas: es un catálogo portable orientado a hosts reales.",
+      lead: "Forma reúne tokens semánticos, componentes estructurales e iconografía vectorial para construir interfaces coherentes sobre Elur Universal. No es una librería CSS ni una colección de capturas: es un catálogo portable diseñado para hosts reales.",
       status: "Base abierta publicada · paquete @elurjs/universal-ui en evolución",
       primary: "Ver paquete",
       secondary: "Revisar catálogo fuente",
@@ -215,7 +224,7 @@ export const FORMA_PAGE_COPY: Record<Locale, OpenProductCopy> = {
     hero: {
       eyebrow: "Elur Forma",
       title: "A visual system that does not have to be rebuilt on every platform",
-      lead: "Forma brings together semantic tokens, structural components, and vector iconography for building coherent interfaces on Elur Universal. It is not a CSS library or a collection of screenshots: it is a portable catalog oriented to real hosts.",
+      lead: "Forma brings together semantic tokens, structural components, and vector iconography for building coherent interfaces on Elur Universal. It is not a CSS library or a collection of screenshots: it is a portable catalog designed for real hosts.",
       status: "Published open foundation · @elurjs/universal-ui package in evolution",
       primary: "View package",
       secondary: "Review source catalog",
@@ -246,7 +255,7 @@ export const FORMA_PAGE_COPY: Record<Locale, OpenProductCopy> = {
     },
     resources: {
       title: "Inspect Forma as code",
-      body: "The public source is the valid reference. If a piece is not there, it should not be assumed to be available.",
+      body: "The public source is the authoritative reference. If a piece is not there, it should not be assumed to be available.",
       links: [
         { title: "@elurjs/universal-ui package", description: "Public, inspectable distribution of the design system.", href: "https://app.unpkg.com/@elurjs/universal-ui@0.7.1", external: true },
         { title: "Published source", description: "Tokens, components, icons, and adapters included in the package.", href: "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/src", external: true },
@@ -413,10 +422,19 @@ export const UNIVERSAL_MATRIX_COPY: Record<Locale, {
   },
 };
 
+export interface FormaThemeToggleCopy {
+  label: string;
+  light: string;
+  dark: string;
+  showDark: string;
+  showLight: string;
+}
+
 export const FORMA_GALLERY_COPY: Record<Locale, {
   title: string;
   lead: string;
   groups: Array<{ title: string; description: string; pieces: string[] }>;
+  themeToggle: FormaThemeToggleCopy;
   note: string;
 }> = {
   es: {
@@ -428,6 +446,13 @@ export const FORMA_GALLERY_COPY: Record<Locale, {
       { title: "Navegación", description: "Estructura persistente para moverse entre secciones sin reconstruir chrome en cada producto.", pieces: ["ElurNavigationShell"] },
       { title: "Tema e iconografía", description: "Tokens light/dark y pack vectorial geométrico de 24×24.", pieces: ["86 iconos", "light/dark", "acento semántico"] },
     ],
+    themeToggle: {
+      label: "Cambiar el tema de la composición conceptual",
+      light: "Tema claro activo",
+      dark: "Tema oscuro activo",
+      showDark: "Ver tema oscuro",
+      showLight: "Ver tema claro",
+    },
     note: "No todas las piezas visuales de esta página son componentes literales de Forma; son una representación conceptual accesible. El README y el código del paquete son la referencia válida.",
   },
   en: {
@@ -439,7 +464,14 @@ export const FORMA_GALLERY_COPY: Record<Locale, {
       { title: "Navigation", description: "Persistent structure for moving between sections without rebuilding chrome in every product.", pieces: ["ElurNavigationShell"] },
       { title: "Theme and iconography", description: "Light/dark tokens and a geometric 24×24 vector pack.", pieces: ["86 icons", "light/dark", "semantic accent"] },
     ],
-    note: "Not every visual piece on this page is a literal Forma component; they are an accessible conceptual representation. The package README and source are the valid reference.",
+    themeToggle: {
+      label: "Change the theme of the conceptual composition",
+      light: "Light theme active",
+      dark: "Dark theme active",
+      showDark: "View dark theme",
+      showLight: "View light theme",
+    },
+    note: "Not every visual piece on this page is a literal Forma component; they are an accessible conceptual representation. The package README and source are the authoritative reference.",
   },
 };
 

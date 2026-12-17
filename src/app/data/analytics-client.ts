@@ -4,7 +4,8 @@ const ANALYTICS_EVENTS = new Set([
   "early_interest_click",
   "whatsapp_click",
   "engineering_inquiry_click",
-  "contact_form_start",
+  "solution_view",
+  "contact_start",
   "contact_submit_success",
   "contact_submit_error",
   "docs_click",
@@ -18,7 +19,8 @@ export type AnalyticsEvent =
   | "early_interest_click"
   | "whatsapp_click"
   | "engineering_inquiry_click"
-  | "contact_form_start"
+  | "solution_view"
+  | "contact_start"
   | "contact_submit_success"
   | "contact_submit_error"
   | "docs_click"
@@ -76,6 +78,7 @@ export function inferLinkEvent(link: HTMLAnchorElement): { event: AnalyticsEvent
   if (link.href.includes("wa.me/")) return { event: "whatsapp_click", params: { area, placement: link.dataset.trackPlacement } };
   if (link.hasAttribute("hreflang")) return { event: "language_change", params: { target: link.getAttribute("hreflang") || undefined } };
   if (/^https:\/\/(www\.)?elur\.dev\//.test(link.href)) return { event: "docs_click", params: { target: "elur-docs" } };
+  if (link.href.startsWith("https://github.com/elurjs/")) return { event: "repository_click", params: { target: "elur-core" } };
   if (link.href.startsWith("https://app.unpkg.com/@elurjs/universal")) return { event: "repository_click", params: { target: "elur-universal" } };
   if (area === "engineering") return { event: "engineering_inquiry_click", params: { area, placement: link.dataset.trackPlacement } };
   if (area === "studio" || area === "cloud") return { event: "early_interest_click", params: { area, placement: link.dataset.trackPlacement } };
@@ -83,6 +86,30 @@ export function inferLinkEvent(link: HTMLAnchorElement): { event: AnalyticsEvent
     return { event: "product_explore", params: { target: link.pathname, placement: link.dataset.trackPlacement } };
   }
   return null;
+}
+
+function installSolutionViewTracking() {
+  let lastViewKey = "";
+  const trackCurrentSolution = () => {
+    const marker = document.querySelector<HTMLElement>("[data-solution-id]");
+    const solution = marker?.dataset.solutionId;
+    if (!solution) {
+      lastViewKey = "";
+      return;
+    }
+    const key = `${window.location.pathname}:${solution}`;
+    if (key === lastViewKey) return;
+    lastViewKey = key;
+    trackEvent("solution_view", {
+      solution,
+      kind: marker?.dataset.solutionKind,
+      placement: marker?.dataset.solutionPlacement || "detail",
+    });
+  };
+  trackCurrentSolution();
+  const onRendered = () => window.setTimeout(trackCurrentSolution, 0);
+  document.addEventListener("elur:rendered", onRendered);
+  return () => document.removeEventListener("elur:rendered", onRendered);
 }
 
 export function installDelegatedLinkTracking() {
@@ -93,6 +120,10 @@ export function installDelegatedLinkTracking() {
     const tracked = inferLinkEvent(target);
     if (tracked) trackEvent(tracked.event, tracked.params);
   };
+  const removeSolutionTracking = installSolutionViewTracking();
   document.addEventListener("click", onClick, true);
-  return () => document.removeEventListener("click", onClick, true);
+  return () => {
+    document.removeEventListener("click", onClick, true);
+    removeSolutionTracking();
+  };
 }

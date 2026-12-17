@@ -14,11 +14,13 @@
     "routes": "elur-kit routes",
     "typecheck": "tsc --noEmit",
     "build:vercel": "npm run build && elur-kit adapter vercel",
-    "audit:browser": "node scripts/qa-browser.mjs all",
-    "audit:responsive": "node scripts/qa-browser.mjs responsive",
-    "audit:interactions": "node scripts/qa-browser.mjs interactions",
-    "audit:links": "node scripts/qa-browser.mjs links",
-    "capture:screenshots": "node scripts/capture-screenshots.mjs"
+    "audit:browser": "node --no-warnings --experimental-strip-types scripts/qa-browser.mjs all",
+    "audit:responsive": "node --no-warnings --experimental-strip-types scripts/qa-browser.mjs responsive",
+    "audit:interactions": "node --no-warnings --experimental-strip-types scripts/qa-browser.mjs interactions",
+    "audit:links": "node --no-warnings --experimental-strip-types scripts/qa-browser.mjs links",
+    "audit:lighthouse": "node scripts/qa-lighthouse.mjs",
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
+    "check:content": "node --no-warnings --experimental-strip-types scripts/validate-content.mjs"
   },
   "repository": {
     "type": "git",

@@ -75,7 +75,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
   es: {
     hero: {
       eyebrow: "Software · Systems · Intelligence",
-      lead: "Desarrollamos productos tecnológicos e infraestructura de software para crear, distribuir y operar aplicaciones. También construimos soluciones empresariales que responden a necesidades complejas de ingeniería.",
+      lead: "Desarrollamos productos de software e infraestructura tecnológica. Construimos sistemas empresariales que simplifican operaciones y ayudan a las organizaciones a evolucionar.",
       primary: "Explorar productos",
       secondary: "Soluciones empresariales",
       visualLabel: "Composición original de planos tecnológicos superpuestos conectados por una ruta de construcción",
@@ -92,8 +92,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     products: {
       eyebrow: "Familia Elur",
-      title: "Del primer flujo de trabajo al ciclo completo de la aplicación",
-      lead: "Studio se centra en la creación. Cloud se centra en la operación. La tecnología abierta documenta y verifica la base sobre la que ambos avanzan.",
+      title: "Un ecosistema para construir y operar aplicaciones",
+      lead: "Desde el diseño hasta la publicación, Studio, Cloud y la infraestructura abierta de Elur comparten una misma dirección: crear aplicaciones que puedan mantenerse y evolucionar.",
       studioTitle: "Elur Studio",
       studioBody: "Un entorno de creación de aplicaciones que combina edición visual, asistencia inteligente, verificación y exportación de código. Su propósito es acelerar el inicio sin dejar al usuario atrapado en una herramienta cerrada.",
       studioStatus: "En desarrollo · primer alcance comercial previsto: Web y Android",
@@ -108,7 +108,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       cloudCaption: "Ilustración conceptual del ciclo operativo. No representa una consola disponible.",
       cloudVisualLabel: "Ilustración conceptual del ciclo de publicación, monitoreo y reversión de Elur Cloud",
       openTitle: "Infraestructura abierta",
-      openLead: "Los fundamentos se publican con documentación, pruebas y evidencia para que puedan evaluarse fuera de una narrativa comercial.",
+      openLead: "Los fundamentos se publican con documentación, pruebas y evidencia para que cualquier equipo pueda evaluarlos por sí mismo.",
       openItems: [
         {
           key: "universal",
@@ -131,8 +131,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       ],
     },
     engineering: {
-      title: "Ingeniería empresarial con responsabilidad técnica",
-      lead: "Zekrost Engineering diseña y construye sistemas para organizaciones que necesitan más que una entrega de código: comprensión del problema, arquitectura, implementación, evidencia y transferencia.",
+      title: "Sistemas que responden a las necesidades de tu organización",
+      lead: "Diseñamos, construimos e integramos software empresarial con alcance definido, responsabilidad técnica y transferencia de conocimiento.",
       capabilities: [
         { title: "Software empresarial", body: "Herramientas operativas, portales, flujos internos y sistemas de negocio adaptados a procesos reales." },
         { title: "Ingeniería de producto", body: "Aplicaciones web y móviles construidas desde el descubrimiento hasta una base mantenible." },
@@ -177,7 +177,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       ],
     },
     identity: {
-      title: "Tecnología construida desde Cartagena para conversaciones internacionales",
+      title: "Una compañía de Cartagena con alcance internacional",
       body: "Zekrost S.A.S. es una compañía tecnológica colombiana con una ambición clara: crear infraestructura útil, productos comprensibles y soluciones empresariales que resistan el paso del tiempo. La web en español e inglés es parte de esa dirección, no una traducción cosmética.",
       link: "Conocer Zekrost",
     },
@@ -193,7 +193,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
   en: {
     hero: {
       eyebrow: "Software · Systems · Intelligence",
-      lead: "We develop technology products and software infrastructure to create, distribute, and operate applications. We also build enterprise solutions for complex engineering needs.",
+      lead: "We develop software products and technology infrastructure. We build enterprise systems that simplify operations and help organizations evolve.",
       primary: "Explore products",
       secondary: "Enterprise solutions",
       visualLabel: "Original composition of overlapping technology planes connected by a construction path",
@@ -210,10 +210,10 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     products: {
       eyebrow: "Elur family",
-      title: "From the first workflow to the full application lifecycle",
-      lead: "Studio focuses on creation. Cloud focuses on operation. Open technology documents and verifies the foundation on which both are advancing.",
+      title: "An ecosystem for building and operating applications",
+      lead: "From design to publication, Studio, Cloud, and Elur’s open infrastructure share the same direction: applications that can be maintained and evolved.",
       studioTitle: "Elur Studio",
-      studioBody: "An application creation environment that combines visual editing, intelligent assistance, verification, and code export. Its purpose is to accelerate the start without trapping the user inside a closed tool.",
+      studioBody: "An application creation environment that combines visual editing, intelligent assistance, verification, and code export. Its purpose is to accelerate early development without trapping users in a closed tool.",
       studioStatus: "In development · initial commercial scope planned for Web and Android",
       studioLink: "Learn about Studio",
       studioInterest: "Register interest",
@@ -226,7 +226,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       cloudCaption: "Conceptual illustration of the operating cycle. It does not represent an available console.",
       cloudVisualLabel: "Conceptual illustration of Elur Cloud's publish, monitor, and rollback cycle",
       openTitle: "Open infrastructure",
-      openLead: "The foundations are published with documentation, tests, and evidence so they can be evaluated outside a commercial narrative.",
+      openLead: "The foundations are published with documentation, tests, and evidence so teams can evaluate the technology on proof, not positioning.",
       openItems: [
         {
           key: "universal",
@@ -249,8 +249,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       ],
     },
     engineering: {
-      title: "Enterprise engineering with technical responsibility",
-      lead: "Zekrost Engineering designs and builds systems for organizations that need more than a code delivery: problem understanding, architecture, implementation, evidence, and transfer.",
+      title: "Systems that respond to your organization’s needs",
+      lead: "We design, build, and integrate enterprise software with defined scope, technical accountability, and knowledge transfer.",
       capabilities: [
         { title: "Enterprise software", body: "Operational tools, portals, internal workflows, and business systems adapted to real processes." },
         { title: "Product engineering", body: "Web and mobile applications built from discovery through a maintainable foundation." },

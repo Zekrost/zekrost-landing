@@ -2,6 +2,7 @@ import { chromium } from "playwright-core";
 import { createRequire } from "node:module";
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
+import { SOLUTION_ROUTE_ENTRIES, solutionPathForId } from "../src/app/data/solution-routing.ts";
 
 const require = createRequire(import.meta.url);
 const axePath = require.resolve("axe-core/axe.min.js");
@@ -11,38 +12,29 @@ const OUT_FILE = process.env.AUDIT_OUT || "/tmp/zk-browser-report.json";
 const MODE = process.argv[2] || "all";
 const CHROME_BIN = process.env.CHROME_BIN || "/usr/bin/google-chrome";
 
-const ES_ROUTES = [
-  "/",
-  "/productos/",
-  "/productos/studio/",
-  "/productos/cloud/",
-  "/productos/universal/",
-  "/productos/forma/",
-  "/productos/preflight/",
-  "/tecnologia-elur/",
-  "/engineering/",
-  "/empresa/",
-  "/recursos/",
-  "/contacto/",
-  "/privacidad/",
-  "/terminos/",
+const STATIC_ROUTE_PAIRS = [
+  ["/", "/en/"],
+  ["/productos/", "/en/products/"],
+  ["/productos/studio/", "/en/products/studio/"],
+  ["/productos/cloud/", "/en/products/cloud/"],
+  ["/productos/universal/", "/en/products/universal/"],
+  ["/productos/forma/", "/en/products/forma/"],
+  ["/productos/preflight/", "/en/products/preflight/"],
+  ["/tecnologia-elur/", "/en/elur-technology/"],
+  ["/engineering/", "/en/engineering/"],
+  ["/empresa/", "/en/company/"],
+  ["/recursos/", "/en/resources/"],
+  ["/contacto/", "/en/contact/"],
+  ["/privacidad/", "/en/privacy/"],
+  ["/terminos/", "/en/terms/"],
 ];
-const EN_ROUTES = [
-  "/en/",
-  "/en/products/",
-  "/en/products/studio/",
-  "/en/products/cloud/",
-  "/en/products/universal/",
-  "/en/products/forma/",
-  "/en/products/preflight/",
-  "/en/elur-technology/",
-  "/en/engineering/",
-  "/en/company/",
-  "/en/resources/",
-  "/en/contact/",
-  "/en/privacy/",
-  "/en/terms/",
-];
+const SOLUTION_ROUTE_PAIRS = SOLUTION_ROUTE_ENTRIES.map((entry) => [
+  solutionPathForId("es", entry.id),
+  solutionPathForId("en", entry.id),
+]);
+const ROUTE_PAIRS = [...STATIC_ROUTE_PAIRS, ...SOLUTION_ROUTE_PAIRS];
+const ES_ROUTES = ROUTE_PAIRS.map(([es]) => es);
+const EN_ROUTES = ROUTE_PAIRS.map(([, en]) => en);
 const ROUTES = [...ES_ROUTES, ...EN_ROUTES];
 const VIEWPORTS = [320, 375, 390, 768, 1024, 1440, 1920];
 
@@ -55,10 +47,9 @@ function expectedLocale(path) {
 }
 
 function routeAlternate(path) {
-  const index = ES_ROUTES.indexOf(path);
-  if (index >= 0) return EN_ROUTES[index];
-  const enIndex = EN_ROUTES.indexOf(path);
-  return enIndex >= 0 ? ES_ROUTES[enIndex] : null;
+  const pair = ROUTE_PAIRS.find(([es, en]) => es === path || en === path);
+  if (!pair) return null;
+  return pair[0] === path ? pair[1] : pair[0];
 }
 
 async function pool(items, size, worker) {
@@ -305,6 +296,30 @@ async function runInteractionAudit(browser) {
   }
 
   {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/engineering/`, { waitUntil: "networkidle" });
+    const solutionLinks = await page.locator('main a[href^="/engineering/soluciones/"]').count();
+    interactionResult(results, "engineering catalog exposes six solution detail links", solutionLinks >= 6, `links: ${solutionLinks}`);
+    await page.locator('main a[href="/engineering/soluciones/inventario-y-almacenes/"]').first().click();
+    await page.waitForURL("**/engineering/soluciones/inventario-y-almacenes/", { timeout: 10000 });
+    interactionResult(results, "SPA navigation reaches solution detail", true, page.url());
+    interactionResult(results, "solution detail has localized h1", (await page.locator("h1").textContent())?.includes("Inventario y almacenes") === true, await page.locator("h1").textContent());
+    const enAlternate = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href");
+    interactionResult(results, "SPA navigation updates solution hreflang", enAlternate?.endsWith("/en/engineering/solutions/inventory-and-warehouses/") === true, enAlternate || "missing");
+    const detailCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    interactionResult(results, "SPA navigation updates solution canonical", detailCanonical?.endsWith("/engineering/soluciones/inventario-y-almacenes/") === true, detailCanonical || "missing");
+    const whatsappHref = await page.locator('main a[href*="wa.me/573046701922"]').first().getAttribute("href");
+    interactionResult(results, "solution WhatsApp link is contextual", Boolean(whatsappHref && decodeURIComponent(whatsappHref).includes("Inventario y almacenes")), whatsappHref || "missing");
+    await page.locator('nav a[hreflang="en"]').first().click();
+    await page.waitForURL("**/en/engineering/solutions/inventory-and-warehouses/", { timeout: 10000 });
+    interactionResult(results, "solution language switch reaches localized EN detail", page.url().includes("/en/engineering/solutions/inventory-and-warehouses/"), page.url());
+    interactionResult(results, "EN solution detail html lang", await page.evaluate(() => document.documentElement.lang) === "en", await page.evaluate(() => document.documentElement.lang));
+    interactionResult(results, "EN solution detail has localized h1", (await page.locator("h1").textContent())?.includes("Inventory and warehouses") === true, await page.locator("h1").textContent());
+    await context.close();
+  }
+
+  {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
     await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
@@ -316,6 +331,40 @@ async function runInteractionAudit(browser) {
     await page.keyboard.press("Escape");
     interactionResult(results, "mobile menu closes with Escape", !(await page.locator("#mobileMenu").isVisible()), "hidden");
     interactionResult(results, "focus returns to menu button", await page.evaluate(() => document.activeElement?.getAttribute("aria-controls") === "mobileMenu"), "activeElement");
+    await context.close();
+  }
+
+  {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/productos/forma/`, { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      window.__qaEventDurations = [];
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (["click", "keydown", "keypress", "pointerdown", "pointerup"].includes(entry.name)) {
+            window.__qaEventDurations.push({ name: entry.name, duration: entry.duration });
+          }
+        }
+      }).observe({ type: "event", durationThreshold: 0, buffered: true });
+    });
+    const toggle = page.locator("[data-forma-theme-toggle]").first();
+    await toggle.waitFor({ state: "visible", timeout: 10000 });
+    interactionResult(results, "Forma theme toggle is exposed", (await toggle.getAttribute("aria-pressed")) === "false", await toggle.getAttribute("aria-pressed") || "missing");
+    await toggle.click();
+    await page.waitForTimeout(250);
+    const pressedAfterClick = await toggle.getAttribute("aria-pressed");
+    const darkAfterClick = await page.locator(".zk-forma-theme-demo[data-theme='dark']").count();
+    interactionResult(results, "Forma theme toggle switches dark theme", pressedAfterClick === "true" && darkAfterClick === 1, `pressed=${pressedAfterClick} dark=${darkAfterClick}`);
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(250);
+    interactionResult(results, "Forma theme toggle is keyboard operable", (await toggle.getAttribute("aria-pressed")) === "false", await toggle.getAttribute("aria-pressed") || "missing");
+    const eventDurations = await page.evaluate(() => (window.__qaEventDurations || []).map((entry) => entry.duration));
+    const maxEventDuration = eventDurations.length ? Math.ceil(Math.max(...eventDurations)) : 0;
+    interactionResult(results, "approximate interaction latency stays within 200ms", maxEventDuration > 0 && maxEventDuration <= 200, `max event duration ${maxEventDuration}ms across ${eventDurations.length} keyboard/pointer events`);
+    await page.goto(`${BASE_URL}/en/products/forma/`, { waitUntil: "networkidle" });
+    interactionResult(results, "English Forma theme toggle localized", await page.locator("[data-forma-theme-toggle]", { hasText: "View dark theme" }).count() === 1, await page.locator("[data-forma-theme-toggle]").first().textContent());
     await context.close();
   }
 
@@ -334,6 +383,11 @@ async function runInteractionAudit(browser) {
     await page.goto(`${BASE_URL}/contacto/?interest=studio`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
     interactionResult(results, "contact interest preselected", await page.locator("#contact-interest").inputValue() === "studio", await page.locator("#contact-interest").inputValue());
+    await page.goto(`${BASE_URL}/contacto/?interest=engineering&solution=inventario&topic=Inventario%20y%20almacenes`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    interactionResult(results, "solution interest preselected", await page.locator("#contact-interest").inputValue() === "engineering", await page.locator("#contact-interest").inputValue());
+    interactionResult(results, "solution id preselected", await page.locator('input[name="solution"]').inputValue() === "inventario", await page.locator('input[name="solution"]').inputValue());
+    interactionResult(results, "solution topic preselected", await page.locator('input[name="topic"]').inputValue() === "Inventario y almacenes", await page.locator('input[name="topic"]').inputValue());
     await page.locator('button[type="submit"]').click();
     await page.waitForTimeout(300);
     interactionResult(results, "client validation blocks empty form", await page.locator(".zk-field-error").count() >= 4, `errors: ${await page.locator(".zk-field-error").count()}`);
@@ -345,6 +399,7 @@ async function runInteractionAudit(browser) {
     await page.locator('button[type="submit"]').click();
     await page.waitForSelector("[data-success-message]", { timeout: 10000 });
     interactionResult(results, "spanish contact form submits successfully", true, "success status visible");
+    interactionResult(results, "solution attribution survives successful reset", await page.locator('input[name="solution"]').inputValue() === "inventario", await page.locator('input[name="solution"]').inputValue());
     await context.close();
   }
 
@@ -369,6 +424,10 @@ async function runInteractionAudit(browser) {
   {
     const invalid = await postJson("/api/contact", { interest: "studio", name: "", email: "bad", message: "short", consent: false }, "198.51.100.40");
     interactionResult(results, "API invalid payload returns 422", invalid.status === 422 && Boolean(invalid.body?.fields), `status ${invalid.status}`);
+    const invalidSolution = await postJson("/api/contact", { ...validLead(`bad-solution-${stamp}`, `bad-solution-${stamp}@zekrost.test`), solution: "not-a-solution" }, "198.51.100.45");
+    interactionResult(results, "API rejects unknown solution attribution", invalidSolution.status === 422 && invalidSolution.body?.fields?.solution === "invalid_solution", `status ${invalidSolution.status}`);
+    const validSolution = await postJson("/api/contact", { ...validLead(`solution-${stamp}`, `solution-${stamp}@zekrost.test`), solution: "inventario", topic: "Inventario y almacenes" }, "198.51.100.46");
+    interactionResult(results, "API accepts valid solution attribution", validSolution.status === 200 && validSolution.body?.ok === true, `status ${validSolution.status}`);
     const honey = await postJson("/api/contact", { ...validLead(`honey-${stamp}`, `honey-${stamp}@zekrost.test`), website: "spam" }, "198.51.100.41");
     interactionResult(results, "honeypot accepted as spam without error", honey.status === 202, `status ${honey.status}`);
     const dupKey = `duplicate-${stamp}`;
@@ -391,6 +450,10 @@ async function runInteractionAudit(browser) {
     interactionResult(results, "no-JS form post redirects", classic.status === 303 && (classic.headers.get("location") || "").includes("contact=received"), `${classic.status} ${classic.headers.get("location")}`);
     const analytics = await postJson("/api/analytics", { event: "product_explore", page: "/productos/", locale: "es", params: { target: "studio" } }, "198.51.100.44");
     interactionResult(results, "analytics event accepted without PII response", analytics.status === 204, `status ${analytics.status}`);
+    const solutionAnalytics = await postJson("/api/analytics", { event: "solution_view", page: "/engineering/soluciones/inventario-y-almacenes/", locale: "es", params: { solution: "inventario", kind: "reference_solution", placement: "detail" } }, "198.51.100.45");
+    interactionResult(results, "solution analytics event accepted", solutionAnalytics.status === 204, `status ${solutionAnalytics.status}`);
+    const contactStartAnalytics = await postJson("/api/analytics", { event: "contact_start", page: "/contacto/", locale: "es", params: { area: "engineering" } }, "198.51.100.46");
+    interactionResult(results, "contact start analytics event accepted", contactStartAnalytics.status === 204, `status ${contactStartAnalytics.status}`);
   }
 
   {
@@ -407,7 +470,7 @@ async function runInteractionAudit(browser) {
     const page = await context.newPage();
     await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-    interactionResult(results, "zoom simulation width has no horizontal overflow", !overflow, "720px layout check");
+    interactionResult(results, "200% zoom approximation at 720px has no horizontal overflow", !overflow, "720px layout proxy for 200% zoom at 1440px");
     await context.close();
   }
 

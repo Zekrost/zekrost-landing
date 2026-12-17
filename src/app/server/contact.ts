@@ -1,4 +1,5 @@
 import { CONTACT_AREAS, CONTACT_EMAIL, type ContactArea } from "../data/contact.ts";
+import { solutionRouteEntry } from "../data/solution-routing.ts";
 import { hitCounter, newId, reserveIdempotencyKey, sha256, storageConfigurationState, storeRecord } from "./contact-store.ts";
 
 const MAX_NAME = 120;
@@ -6,6 +7,7 @@ const MAX_COMPANY = 160;
 const MAX_EMAIL = 254;
 const MAX_PHONE = 60;
 const MAX_MESSAGE = 4000;
+const MAX_TOPIC = 180;
 const MAX_PAGE = 180;
 const fallbackHashSecret = newId();
 
@@ -16,6 +18,8 @@ export interface ContactPayload {
   email: string;
   phone?: string;
   message: string;
+  topic?: string;
+  solution?: string;
   locale: "es" | "en";
   sourcePage: string;
   consent: true;
@@ -78,6 +82,8 @@ export function validateContactPayload(input: Record<string, unknown>) {
   const email = clean(input.email, MAX_EMAIL).toLowerCase();
   const phone = clean(input.phone, MAX_PHONE);
   const message = cleanMultiline(input.message, MAX_MESSAGE);
+  const topic = clean(input.topic, MAX_TOPIC);
+  const solution = clean(input.solution, 80).toLowerCase();
   const locale = clean(input.locale, 8) === "en" ? "en" : "es";
   const sourcePage = clean(input.sourcePage, MAX_PAGE) || "/";
   const consent = input.consent === true || input.consent === "true" || input.consent === "on" || input.consent === "1";
@@ -89,6 +95,7 @@ export function validateContactPayload(input: Record<string, unknown>) {
   if (phone && !/^[+()\-.\s\d]{5,60}$/.test(phone)) errors.phone = "invalid_phone";
   if (message.length < 20) errors.message = "too_short";
   if (!consent) errors.consent = "required";
+  if (solution && !solutionRouteEntry(solution)) errors.solution = "invalid_solution";
 
   if (Object.keys(errors).length) return { errors } as const;
   return {
@@ -99,6 +106,8 @@ export function validateContactPayload(input: Record<string, unknown>) {
       email,
       phone: phone || undefined,
       message,
+      topic: topic || undefined,
+      solution: solution || undefined,
       locale,
       sourcePage,
       consent: true,
@@ -109,6 +118,16 @@ export function validateContactPayload(input: Record<string, unknown>) {
 
 function requestlessDay() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function refererPath(request: Request) {
+  const referer = request.headers.get("referer");
+  if (!referer) return null;
+  try {
+    return new URL(referer).pathname || null;
+  } catch {
+    return null;
+  }
 }
 
 export function isSpamSubmission(input: Record<string, unknown>) {
@@ -157,6 +176,8 @@ async function notifyLead(id: string, payload: ContactPayload, receivedAt: strin
     `ID: ${id}`,
     `Received: ${receivedAt}`,
     `Interest: ${payload.interest}`,
+    `Topic: ${payload.topic || "—"}`,
+    `Solution: ${payload.solution || "—"}`,
     `Locale: ${payload.locale}`,
     `Page: ${payload.sourcePage}`,
     `Name: ${payload.name}`,
@@ -194,6 +215,10 @@ export async function processContactSubmission(request: Request) {
   const { body, json } = await readContactSubmission(request);
   if (!body) return { response: jsonResponse({ ok: false, error: "invalid_body" }, 400), json };
   if (isSpamSubmission(body)) return { response: jsonResponse({ ok: true, received: true }, 202), json };
+  if (!body.sourcePage) {
+    const fallbackPath = refererPath(request);
+    if (fallbackPath) body.sourcePage = fallbackPath;
+  }
   const validated = validateContactPayload(body);
   if ("errors" in validated) return { response: jsonResponse({ ok: false, error: "validation_failed", fields: validated.errors }, 422), json };
   const payload = validated.payload;

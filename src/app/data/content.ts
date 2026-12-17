@@ -4,6 +4,10 @@ export const SITE_URL = "https://zekrost.com";
 export const EMAIL = CONTACT_EMAIL;
 export const ELUR_DOCS_URL = "https://www.elur.dev/docs/getting-started/introduction/";
 export const ELUR_EXAMPLES_URL = "https://www.elur.dev/examples/";
+export const ELUR_CORE_REPOSITORY_URL = "https://github.com/elurjs/elur";
+export const ELUR_TODO_EXAMPLE_URL = "https://www.elur.dev/examples/todo-app/";
+export const ELUR_COLOR_EXAMPLE_URL = "https://www.elur.dev/examples/color-picker/";
+export const ELUR_MARKDOWN_EXAMPLE_URL = "https://www.elur.dev/examples/markdown-previewer/";
 export const ELUR_PACKAGE_URL = "https://app.unpkg.com/@elurjs/universal@0.7.1";
 export const ELUR_ARCHITECTURE_URL =
   "https://app.unpkg.com/@elurjs/universal@0.7.1/files/README.md";

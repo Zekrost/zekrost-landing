@@ -7,6 +7,7 @@ import {
   ROUTES_BY_LOCALE,
   type Locale,
 } from "./locale.ts";
+import { solutionIdentityForPath, solutionPathForId } from "./solution-routing.ts";
 
 const OG_IMAGE: Record<Locale, string> = {
   es: `${SITE_URL}/images/brand/zekrost-og-es.png`,
@@ -70,20 +71,27 @@ export function pageMetadata(input: {
   };
 }
 
-export function localeHeadLinks(locale: Locale, pathname?: string) {
-  if (!pathname) return [];
-  const current = normalizeRoutePath(pathname);
-  const key = routeKeyForAnyPath(current);
+export function localePairHeadLinks(locale: Locale, currentPath: string, esPath: string, enPath: string) {
+  const current = normalizeRoutePath(currentPath);
   const targetLocale = otherLocale(locale);
   const hreflang = locale === "es" ? "es-CO" : "en";
   const alternateHreflang = targetLocale === "es" ? "es-CO" : "en";
-  const alternate = key ? ROUTES_BY_LOCALE[targetLocale][key] : ROUTES_BY_LOCALE[targetLocale].home;
-  const xDefault = key ? ROUTES_BY_LOCALE.en[key] : ROUTES_BY_LOCALE.en.home;
+  const alternate = locale === "es" ? enPath : esPath;
 
   return [
     `<link data-elur-head rel="alternate" hreflang="${hreflang}" href="${absoluteSiteUrl(current)}">`,
     `<link data-elur-head rel="alternate" hreflang="${alternateHreflang}" href="${absoluteSiteUrl(alternate)}">`,
-    `<link data-elur-head rel="alternate" hreflang="x-default" href="${absoluteSiteUrl(xDefault)}">`,
+    `<link data-elur-head rel="alternate" hreflang="x-default" href="${absoluteSiteUrl(enPath)}">`,
     `<meta data-elur-head property="og:locale:alternate" content="${OG_LOCALE[targetLocale]}">`,
   ];
+}
+
+export function localeHeadLinks(locale: Locale, pathname?: string) {
+  if (!pathname) return [];
+  const current = normalizeRoutePath(pathname);
+  const solution = solutionIdentityForPath(current);
+  const key = solution ? null : routeKeyForAnyPath(current);
+  const esPath = solution ? solutionPathForId("es", solution.id) ?? ROUTES_BY_LOCALE.es.home : key ? ROUTES_BY_LOCALE.es[key] : ROUTES_BY_LOCALE.es.home;
+  const enPath = solution ? solutionPathForId("en", solution.id) ?? ROUTES_BY_LOCALE.en.home : key ? ROUTES_BY_LOCALE.en[key] : ROUTES_BY_LOCALE.en.home;
+  return localePairHeadLinks(locale, current, esPath, enPath);
 }
