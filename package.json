@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm run build:css && concurrently -k \"npm:watch:css\" \"vite\"",
     "watch:css": "tailwindcss -i src/styles.css -o public/css/style.css --watch",
-    "build": "npm run build:css && elur-kit build",
+    "build": "npm run build:css && elur-kit build && node scripts/postbuild-i18n.mjs",
     "build:css": "tailwindcss -i src/styles.css -o public/css/style.css --minify",
     "preview": "elur-kit preview",
     "start": "elur-kit start",

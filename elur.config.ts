@@ -21,6 +21,15 @@ const seoIntegration: ElurKitIntegration = {
         { url: "/empresa/", priority: 0.6, changefreq: "monthly" },
         { url: "/recursos/", priority: 0.7, changefreq: "monthly" },
         { url: "/contacto/", priority: 0.7, changefreq: "yearly" },
+        { url: "/en/", priority: 1.0, changefreq: "weekly" },
+        { url: "/en/products/", priority: 0.9, changefreq: "monthly" },
+        { url: "/en/products/studio/", priority: 0.9, changefreq: "monthly" },
+        { url: "/en/products/cloud/", priority: 0.8, changefreq: "monthly" },
+        { url: "/en/elur-technology/", priority: 0.8, changefreq: "monthly" },
+        { url: "/en/engineering/", priority: 0.8, changefreq: "monthly" },
+        { url: "/en/company/", priority: 0.6, changefreq: "monthly" },
+        { url: "/en/resources/", priority: 0.7, changefreq: "monthly" },
+        { url: "/en/contact/", priority: 0.7, changefreq: "yearly" },
       ],
     });
     await generateRobots({ siteUrl: SITE_URL, outDir });

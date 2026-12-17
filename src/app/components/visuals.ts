@@ -1,8 +1,8 @@
 import { html } from "@elurjs/core";
 
-export function HeroVisual(cls = "h-auto w-full") {
+export function HeroVisual(cls = "h-auto w-full", label = "Composición geométrica abstracta de planos en construcción") {
   return html`
-    <svg class=${cls} viewBox="0 0 720 640" role="img" aria-label="Composición geométrica abstracta de planos en construcción">
+    <svg class=${cls} viewBox="0 0 720 640" role="img" aria-label=${label}>
       <rect x="82" y="58" width="414" height="506" rx="24" fill="#191916" />
       <polygon points="176 118 555 176 503 544 124 486" fill="#F7F5EF" />
       <polygon points="238 164 594 216 548 502 192 450" fill="#FFFFFF" />
@@ -20,9 +20,9 @@ export function HeroVisual(cls = "h-auto w-full") {
   `;
 }
 
-export function StudioVisual(cls = "h-auto w-full") {
+export function StudioVisual(cls = "h-auto w-full", label = "Ilustración conceptual de composición modular de una aplicación") {
   return html`
-    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label="Ilustración conceptual de composición modular de una aplicación">
+    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label=${label}>
       <rect x="24" y="40" width="420" height="344" rx="18" fill="#191916" />
       <rect x="66" y="84" width="142" height="116" rx="8" fill="#F7F5EF" />
       <rect x="228" y="84" width="142" height="116" rx="8" fill="#242421" stroke="#585852" stroke-width="2" />
@@ -41,9 +41,9 @@ export function StudioVisual(cls = "h-auto w-full") {
   `;
 }
 
-export function CloudVisual(cls = "h-auto w-full") {
+export function CloudVisual(cls = "h-auto w-full", label = "Ilustración conceptual de publicación y continuidad operativa") {
   return html`
-    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label="Ilustración conceptual de publicación y continuidad operativa">
+    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label=${label}>
       <rect x="88" y="58" width="464" height="384" rx="20" fill="#242421" />
       <circle cx="320" cy="250" r="142" fill="none" stroke="#585852" stroke-width="2" />
       <circle cx="320" cy="250" r="96" fill="none" stroke="#91918A" stroke-width="2" />
@@ -60,9 +60,9 @@ export function CloudVisual(cls = "h-auto w-full") {
   `;
 }
 
-export function EngineeringVisual(cls = "h-auto w-full") {
+export function EngineeringVisual(cls = "h-auto w-full", label = "Composición editorial abstracta de arquitectura empresarial") {
   return html`
-    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label="Composición editorial abstracta de arquitectura empresarial">
+    <svg class=${cls} viewBox="0 0 640 500" role="img" aria-label=${label}>
       <rect x="36" y="64" width="260" height="330" rx="14" fill="#FFFFFF" />
       <rect x="82" y="112" width="168" height="34" rx="5" fill="#191916" />
       <rect x="82" y="178" width="118" height="18" rx="4" fill="#D6D3CA" />
@@ -79,9 +79,9 @@ export function EngineeringVisual(cls = "h-auto w-full") {
   `;
 }
 
-export function OpenTechnologyVisual(cls = "h-auto w-full") {
+export function OpenTechnologyVisual(cls = "h-auto w-full", label = "Composición geométrica de tecnología abierta") {
   return html`
-    <svg class=${cls} viewBox="0 0 640 420" role="img" aria-label="Composición geométrica de tecnología abierta">
+    <svg class=${cls} viewBox="0 0 640 420" role="img" aria-label=${label}>
       <rect x="42" y="48" width="556" height="322" rx="18" fill="#FFFFFF" />
       <rect x="92" y="102" width="132" height="132" rx="8" fill="#191916" />
       <rect x="254" y="102" width="132" height="132" rx="8" fill="#F7F5EF" stroke="#D6D3CA" stroke-width="2" />

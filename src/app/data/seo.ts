@@ -1,15 +1,39 @@
 import type { PageMetadata } from "@elurjs/kit";
 import { SITE_URL } from "./content.ts";
+import {
+  otherLocale,
+  normalizeRoutePath,
+  routeKeyForAnyPath,
+  ROUTES_BY_LOCALE,
+  type Locale,
+} from "./locale.ts";
 
 const OG_IMAGE = `${SITE_URL}/images/brand/zekrost-avatar.png`;
+
+const OG_IMAGE_ALT: Record<Locale, string> = {
+  es: "Isotipo de Zekrost sobre fondo grafito",
+  en: "Zekrost isotype on a graphite background",
+};
+
+const OG_LOCALE: Record<Locale, string> = {
+  es: "es_CO",
+  en: "en_US",
+};
+
+export function absoluteSiteUrl(path: string) {
+  return new URL(normalizeRoutePath(path), SITE_URL).toString();
+}
 
 export function pageMetadata(input: {
   title: string;
   description: string;
   path: string;
   keywords?: string;
+  locale?: Locale;
 }): PageMetadata {
-  const url = new URL(input.path, SITE_URL).toString();
+  const locale = input.locale ?? "es";
+  const url = absoluteSiteUrl(input.path);
+  const imageAlt = OG_IMAGE_ALT[locale];
   return {
     title: input.title,
     description: input.description,
@@ -21,23 +45,41 @@ export function pageMetadata(input: {
       title: input.title,
       description: input.description,
       image: OG_IMAGE,
-      imageAlt: "Isotipo de Zekrost sobre fondo grafito",
+      imageAlt,
       imageWidth: 1024,
       imageHeight: 1024,
       imageType: "image/png",
       siteName: "Zekrost",
-      locale: "es_CO",
+      locale: OG_LOCALE[locale],
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
       image: OG_IMAGE,
-      imageAlt: "Isotipo de Zekrost sobre fondo grafito",
+      imageAlt,
     },
     other: {
       author: "Zekrost S.A.S.",
       ...(input.keywords ? { keywords: input.keywords } : {}),
     },
   };
+}
+
+export function localeHeadLinks(locale: Locale, pathname?: string) {
+  if (!pathname) return [];
+  const current = normalizeRoutePath(pathname);
+  const key = routeKeyForAnyPath(current);
+  const targetLocale = otherLocale(locale);
+  const hreflang = locale === "es" ? "es-CO" : "en";
+  const alternateHreflang = targetLocale === "es" ? "es-CO" : "en";
+  const alternate = key ? ROUTES_BY_LOCALE[targetLocale][key] : ROUTES_BY_LOCALE[targetLocale].home;
+  const xDefault = key ? ROUTES_BY_LOCALE.en[key] : ROUTES_BY_LOCALE.en.home;
+
+  return [
+    `<link data-elur-head rel="alternate" hreflang="${hreflang}" href="${absoluteSiteUrl(current)}">`,
+    `<link data-elur-head rel="alternate" hreflang="${alternateHreflang}" href="${absoluteSiteUrl(alternate)}">`,
+    `<link data-elur-head rel="alternate" hreflang="x-default" href="${absoluteSiteUrl(xDefault)}">`,
+    `<meta data-elur-head property="og:locale:alternate" content="${OG_LOCALE[targetLocale]}">`,
+  ];
 }

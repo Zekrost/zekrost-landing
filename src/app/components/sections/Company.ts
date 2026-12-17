@@ -1,32 +1,32 @@
 import { html } from "@elurjs/core";
-import { ROUTES } from "../../data/content.ts";
+import type { HomeCopy } from "../../data/home-copy.ts";
 import { SectionHeading, TextLink } from "../ui.ts";
 
-export function Company() {
+export function Company(copy: HomeCopy["company"], routes: Record<string, string>) {
   return html`
     <section class="zk-section-compact">
       <div class="zk-wrap">
         ${SectionHeading({
-          title: "Dos caminos para construir software útil",
-          lead: "Zekrost desarrolla productos propios y aplica esa misma disciplina de ingeniería a sistemas empresariales con necesidades concretas.",
+          title: copy.title,
+          lead: copy.lead,
           narrow: true,
         })}
 
         <div class="zk-grid mt-10 lg:mt-14">
           <article class="zk-surface col-span-4 p-7 md:col-span-4 lg:col-span-6 lg:p-10">
-            <h3 class="zk-h3 text-zk-ink">Elur</h3>
+            <h3 class="zk-h3 text-zk-ink">${copy.elurTitle}</h3>
             <p class="mt-4 max-w-[34rem] text-lg leading-[1.6] text-zk-secondary">
-              Un ecosistema para construir y operar aplicaciones, desde el diseño hasta su publicación. Studio y Cloud concentran la experiencia de producto; Universal, Forma y Preflight sostienen su base abierta.
+              ${copy.elurBody}
             </p>
-            <div class="mt-6">${TextLink(ROUTES.products, "Explorar Elur")}</div>
+            <div class="mt-6">${TextLink(routes.products, copy.elurLink)}</div>
           </article>
 
           <article data-theme="dark" class="col-span-4 rounded-[0.625rem] p-7 md:col-span-4 lg:col-span-6 lg:p-10">
-            <h3 class="zk-h3 text-zk-dark-ink">Zekrost Engineering</h3>
+            <h3 class="zk-h3 text-zk-dark-ink">${copy.engineeringTitle}</h3>
             <p class="mt-4 max-w-[34rem] text-lg leading-[1.6] text-zk-dark-secondary">
-              Ingeniería empresarial para organizaciones que necesitan sistemas de negocio, integraciones y aplicaciones con alcance definido, responsabilidad técnica y transferencia de conocimiento.
+              ${copy.engineeringBody}
             </p>
-            <div class="mt-6">${TextLink(ROUTES.engineering, "Conocer Engineering", false, true)}</div>
+            <div class="mt-6">${TextLink(routes.engineering, copy.engineeringLink, false, true)}</div>
           </article>
         </div>
       </div>
