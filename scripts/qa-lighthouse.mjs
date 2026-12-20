@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const baseUrl = (process.env.AUDIT_BASE_URL || "http://127.0.0.1:3001").replace(/\/$/, "");
-const outPath = process.env.AUDIT_OUT || "docs/qa/lighthouse-polish.json";
+const outPath = process.env.AUDIT_OUT || "docs/qa/lighthouse-consolidation.json";
 const chromeBin = process.env.CHROME_BIN || "/usr/bin/google-chrome";
 const version = "13.7.0";
 
@@ -82,7 +82,7 @@ const output = {
   },
   limitations: [
     "INP is a field metric and is not reported by these lab Lighthouse runs.",
-    "A separate keyboard/pointer Event Timing approximation is recorded in docs/qa/interactions-polish.json; it is not a substitute for real-user INP.",
+    "A separate keyboard/pointer Event Timing approximation is recorded in docs/qa/interactions-consolidation.json; it is not a substitute for real-user INP.",
   ],
   summary: {
     pagesMeasured: results.length,

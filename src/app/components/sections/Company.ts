@@ -15,7 +15,7 @@ export function Company(copy: HomeCopy["lines"], routes: Record<string, string>)
           <article class="col-span-4 border-t-2 border-zk-signal pt-7 md:col-span-8 lg:col-span-7">
             <h3 class="zk-h3 max-w-[28rem] text-zk-ink">${copy.productTitle}</h3>
             <p class="mt-5 max-w-[42rem] text-lg leading-[1.65] text-zk-secondary">${copy.productBody}</p>
-            <div class="mt-6">${TextLink(routes.products, copy.productLink, false, false, "product_explore", "elur", "home-lines")}</div>
+            <div class="mt-6">${TextLink(routes.products, copy.productLink, false, false, "product_view", "elur", "home-lines")}</div>
           </article>
 
           <article data-theme="dark" class="col-span-4 mt-8 rounded-[0.625rem] p-7 md:col-span-6 md:col-start-3 lg:col-span-4 lg:col-start-9 lg:mt-24 lg:p-8">

@@ -65,7 +65,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
     hero: {
       eyebrow: "Contacto",
       title: "Hablemos de lo que quieres construir",
-      lead: "Cuéntanos si buscas una solución empresarial, quieres seguir el acceso anticipado de Elur Studio o necesitas conversar sobre tecnología abierta. El mensaje llega a Zekrost con contexto suficiente para orientar bien la respuesta.",
+      lead: "Cuéntanos qué necesitas o qué producto te interesa. Te orientaremos hacia la conversación adecuada.",
     },
     form: {
       title: "Enviar una consulta",
@@ -96,9 +96,9 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
       submit: "Enviar consulta",
       submitting: "Enviando…",
       successTitle: "Consulta recibida",
-      successBody: "Hemos registrado tu mensaje correctamente. Revisaremos el contexto y te responderemos por el canal indicado.",
+      successBody: "Recibimos tu consulta. Gracias por escribirnos. Revisaremos el contexto y te responderemos por el canal indicado.",
       errorTitle: "No se pudo enviar",
-      errorBody: "Revisa los campos marcados e inténtalo de nuevo.",
+      errorBody: "No pudimos enviar tu consulta. Inténtalo de nuevo o utiliza otro canal de contacto.",
       rateLimited: "Se alcanzó el límite temporal de envíos. Inténtalo más tarde o escribe por WhatsApp.",
       unavailable: "El servicio de contacto no está disponible en este momento. Puedes escribir directamente por correo o WhatsApp.",
       honeypotLabel: "No completar este campo",
@@ -117,7 +117,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
     emailBody: "Adecuado para propuestas, documentos, alianzas y conversaciones que requieran contexto detallado.",
     whatsappTitle: "WhatsApp",
     whatsappBody: "Canal corporativo para consultas iniciales y seguimiento ligero. No compartas credenciales ni información sensible por este medio.",
-    whatsappAction: "Abrir WhatsApp",
+    whatsappAction: "Escribir por WhatsApp",
     emailAction: "Escribir correo",
     expectationsTitle: "Qué ocurre después",
     expectations: [
@@ -137,7 +137,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
     hero: {
       eyebrow: "Contact",
       title: "Let's talk about what you want to build",
-      lead: "Tell us whether you are looking for an enterprise solution, want to follow Elur Studio early access, or need to discuss open technology. Your message reaches Zekrost with enough context to route the response properly.",
+      lead: "Tell us what you need or which product interests you. We'll help direct your inquiry to the right conversation.",
     },
     form: {
       title: "Send an inquiry",
@@ -168,9 +168,9 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
       submit: "Send inquiry",
       submitting: "Sending…",
       successTitle: "Inquiry received",
-      successBody: "Your message has been recorded correctly. We will review the context and reply through the channel you provided.",
+      successBody: "We've received your inquiry. Thank you for reaching out. We will review the context and reply through the channel you provided.",
       errorTitle: "Could not send",
-      errorBody: "Review the marked fields and try again.",
+      errorBody: "We couldn't send your inquiry. Please try again or use another contact channel.",
       rateLimited: "The temporary submission limit was reached. Try again later or write through WhatsApp.",
       unavailable: "The contact service is not available right now. You can write directly by email or WhatsApp.",
       honeypotLabel: "Do not complete this field",
@@ -189,7 +189,7 @@ export const CONTACT_PAGE: Record<Locale, ContactPageCopy> = {
     emailBody: "Suitable for proposals, documents, partnerships, and conversations that need detailed context.",
     whatsappTitle: "WhatsApp",
     whatsappBody: "Corporate channel for initial inquiries and lightweight follow-up. Do not share credentials or sensitive information through this channel.",
-    whatsappAction: "Open WhatsApp",
+    whatsappAction: "Contact us on WhatsApp",
     emailAction: "Write email",
     expectationsTitle: "What happens next",
     expectations: [

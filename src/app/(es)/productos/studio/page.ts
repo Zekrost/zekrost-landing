@@ -33,7 +33,7 @@ export function StudioPageView(copy: StudioPageCopy, routes: Record<string, stri
       visual: StudioVisual("block h-auto w-full", copy.hero.visualLabel),
       caption: copy.hero.caption,
       children: html`
-        ${PrimaryLink(interestHref, copy.hero.primary, false, "early_interest_click", "studio", "studio-hero")}
+        ${PrimaryLink(interestHref, copy.hero.primary, false, "interest_start", "studio", "studio-hero")}
         ${SecondaryLink(routes.technology, copy.hero.secondary)}
       `,
     })}

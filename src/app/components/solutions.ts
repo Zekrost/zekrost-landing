@@ -1,5 +1,5 @@
 import { html } from "@elurjs/core";
-import { contactHrefForSolution, whatsappSolutionUrl } from "../data/contact.ts";
+import { contactHrefForSolution } from "../data/contact.ts";
 import type { Locale } from "../data/locale.ts";
 import {
   PUBLIC_SOLUTIONS,
@@ -7,6 +7,7 @@ import {
   SOLUTION_DETAIL_COPY,
   SOLUTIONS_SECTION_COPY,
   solutionPath,
+  whatsappSolutionHref,
   type Solution,
 } from "../data/solutions.ts";
 import { SolutionVisual } from "./solution-visuals.ts";
@@ -54,7 +55,7 @@ function SolutionCard(item: Solution, locale: Locale, routes: Record<string, str
   const copy = SOLUTIONS_SECTION_COPY[locale];
   const wide = isWideCard(index);
   const detailHref = solutionPath(locale, item);
-  const contactHref = contactHrefForSolution(routes.contact, item.id, localized.title);
+  const contactHref = contactHrefForSolution(routes.contact, item.id);
 
   return html`
     <article class=${`zk-surface group col-span-1 flex flex-col overflow-hidden ${CARD_SPANS[index % CARD_SPANS.length]} ${wide ? "lg:grid lg:grid-cols-[0.94fr_1.06fr]" : ""}`}>
@@ -149,10 +150,15 @@ function DetailPointGrid(items: Solution["es"]["capabilities"]) {
 export function SolutionDetailView(item: Solution, locale: Locale, routes: Record<string, string>) {
   const localized = item[locale];
   const copy = SOLUTION_DETAIL_COPY[locale];
-  const contactHref = contactHrefForSolution(routes.contact, item.id, localized.title);
-  const whatsappHref = whatsappSolutionUrl(localized.title, locale);
+  const contactHref = contactHrefForSolution(routes.contact, item.id);
+  const whatsappHref = whatsappSolutionHref(item.id, locale) ?? routes.contact;
   const catalogHref = `${routes.engineering}#solutions`;
-  const otherSolutions = PUBLIC_SOLUTIONS.filter((candidate) => candidate.id !== item.id).slice(0, 3);
+  const related = item.relatedIds
+    .map((id) => PUBLIC_SOLUTIONS.find((candidate) => candidate.id === id))
+    .filter((candidate): candidate is Solution => Boolean(candidate));
+  const otherSolutions = related.length
+    ? related
+    : PUBLIC_SOLUTIONS.filter((candidate) => candidate.id !== item.id).slice(0, 3);
 
   return html`
     <article data-solution-id=${item.id} data-solution-kind=${item.kind} data-solution-placement="detail">

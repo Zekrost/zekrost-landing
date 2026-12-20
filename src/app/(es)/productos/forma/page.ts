@@ -9,7 +9,7 @@ import { SiteShell } from "../../../components/site-shell.ts";
 import { alternateForKey } from "../../../data/locale.ts";
 
 const FORMA_NPM_URL = "https://app.unpkg.com/@elurjs/universal-ui@0.7.1";
-const FORMA_SOURCE_URL = "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/src";
+const FORMA_SOURCE_URL = "https://github.com/elurjs/elur-universal/tree/main/packages/universal-ui";
 
 export const generateMetadata: GenerateMetadata = () => {
   const meta = FORMA_PAGE_COPY.es.meta;

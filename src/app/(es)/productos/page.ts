@@ -41,8 +41,8 @@ export function ProductsPageView(copy: ProductsCopy, routes: Record<string, stri
             <p class="mt-5 text-lg leading-[1.65] text-zk-secondary">${copy.studio.body}</p>
             <div class="mt-5">${StatusLine(copy.studio.status)}</div>
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              ${PrimaryLink(routes.studio, copy.studio.link, false, "product_explore", "studio", "products-overview")}
-              ${SecondaryLink(contactHrefWithArea(routes.contact, "studio"), copy.studio.interest, false, "early_interest_click", "studio", "products-overview")}
+              ${PrimaryLink(routes.studio, copy.studio.link, false, "product_view", "studio", "products-overview")}
+              ${SecondaryLink(contactHrefWithArea(routes.contact, "studio"), copy.studio.interest, false, "interest_start", "studio", "products-overview")}
             </div>
           </div>
         </div>
@@ -54,8 +54,8 @@ export function ProductsPageView(copy: ProductsCopy, routes: Record<string, stri
               <p class="mt-5 text-lg leading-[1.65] text-zk-dark-secondary">${copy.cloud.body}</p>
               <div class="mt-5">${StatusLine(copy.cloud.status, true)}</div>
               <div class="mt-6 flex flex-wrap items-center gap-x-6">
-                ${TextLink(routes.cloud, copy.cloud.link, false, true, "product_explore", "cloud", "products-overview")}
-                ${TextLink(contactHrefWithArea(routes.contact, "cloud"), copy.cloud.interest, false, true, "early_interest_click", "cloud", "products-overview")}
+                ${TextLink(routes.cloud, copy.cloud.link, false, true, "product_view", "cloud", "products-overview")}
+                ${TextLink(contactHrefWithArea(routes.contact, "cloud"), copy.cloud.interest, false, true, "interest_start", "cloud", "products-overview")}
               </div>
             </div>
             <div class="lg:col-span-7">
@@ -94,11 +94,11 @@ export function ProductsPageView(copy: ProductsCopy, routes: Record<string, stri
               <article class="border-t-2 border-zk-ink pt-5">
                 <h3 class="font-title text-xl font-bold text-zk-ink">${item.title}</h3>
                 <p class="mt-3 text-base leading-[1.62] text-zk-secondary">${item.body}</p>
-                <div class="mt-5">${TextLink(routes[item.key], item.link, false, false, "product_explore", item.key, "products-open")}</div>
+                <div class="mt-5">${TextLink(routes[item.key], item.link, false, false, "product_view", item.key, "products-open")}</div>
               </article>
             `)}
           </div>
-          <div class="mt-8">${TextLink(routes.technology, copy.open.technologyLink, false, false, "product_explore", "technology", "products-open")}</div>
+          <div class="mt-8">${TextLink(routes.technology, copy.open.technologyLink, false, false, "product_view", "technology", "products-open")}</div>
         </div>
       </div>
     </section>

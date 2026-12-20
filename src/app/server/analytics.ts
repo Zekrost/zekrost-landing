@@ -1,15 +1,15 @@
 import { newId, storeRecord } from "./contact-store.ts";
 
 const EVENTS = new Set([
-  "product_explore",
+  "product_view",
   "cta_click",
-  "early_interest_click",
+  "interest_start",
   "whatsapp_click",
   "engineering_inquiry_click",
   "solution_view",
   "contact_start",
-  "contact_submit_success",
-  "contact_submit_error",
+  "contact_success",
+  "contact_error",
   "docs_click",
   "repository_click",
   "language_change",

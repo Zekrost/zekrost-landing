@@ -1,0 +1,519 @@
+{
+  "baseUrl": "http://127.0.0.1:3001",
+  "startedAt": "2026-12-20T14:52:49.593Z",
+  "mode": "links",
+  "responsive": [],
+  "interactions": [],
+  "links": {
+    "internal": [
+      {
+        "url": "/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/contacto/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/empresa/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/company/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/contact/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/elur-technology/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/b2b-portal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/document-intelligence/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/field-operations/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/integration-and-modernization/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/inventory-and-warehouses/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/engineering/solutions/workflow-automation/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/privacy/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/products/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/resources/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/en/terms/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/automatizacion-de-procesos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/integracion-y-modernizacion/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/inteligencia-documental/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/inventario-y-almacenes/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/operaciones-en-campo/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/engineering/soluciones/portal-b2b/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/privacidad/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/cloud/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/forma/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/preflight/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/studio/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/productos/universal/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/recursos/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/tecnologia-elur/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "/terminos/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "external": [
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal-ui@0.7.1/files/README.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://app.unpkg.com/@elurjs/universal@0.7.1/files/docs/PERFORMANCE-SUITE.md",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://github.com/elurjs/elur",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/docs/DEMO-DEVFEST.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/docs/DISENO-UNIVERSAL-UI-Y-ORACULO-TAFFY.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/docs/ESTADO.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/docs/MUELLE-VERIFICACION.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/docs/PERFORMANCE-SUITE.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/spec/ARCHITECTURE-SPEC.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/spec/EVIDENCE-AND-POSITIONING.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/blob/main/spec/TCK-CONFORMANCE.md",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/tree/main/benchmarks",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/tree/main/packages/universal-ui",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://github.com/elurjs/elur-universal/tree/main/spec",
+        "status": 404,
+        "ok": false
+      },
+      {
+        "url": "https://www.elur.dev/docs/getting-started/introduction/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/color-picker/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/markdown-previewer/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.elur.dev/examples/todo-app/",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "whatsapp": [
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20Zekrost.",
+        "valid": true,
+        "message": "Hola, me gustaría conocer más sobre Zekrost."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20recibir%20informaci%C3%B3n%20sobre%20Elur%20Studio.",
+        "valid": true,
+        "message": "Hola, me interesa recibir información sobre Elur Studio."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hola, me interesa conocer Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20de%20ingenier%C3%ADa%20de%20software.",
+        "valid": true,
+        "message": "Hola, me gustaría conversar sobre un proyecto de ingeniería de software."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20inventario%20y%20almacenes.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de inventario y almacenes."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20operaciones%20en%20campo.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de operaciones en campo."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20portal%20B2B.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de portal B2B."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20automatizaci%C3%B3n%20de%20procesos.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de automatización de procesos."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20integraci%C3%B3n%20y%20modernizaci%C3%B3n.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de integración y modernización."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hola%2C%20me%20interesa%20conocer%20la%20soluci%C3%B3n%20de%20inteligencia%20documental.",
+        "valid": true,
+        "message": "Hola, me interesa conocer la solución de inteligencia documental."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20Zekrost.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about Zekrost."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20receive%20information%20about%20Elur%20Studio.",
+        "valid": true,
+        "message": "Hi, I'd like to receive information about Elur Studio."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20Elur%20Cloud.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about Elur Cloud."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20discuss%20a%20software%20engineering%20project.",
+        "valid": true,
+        "message": "Hi, I'd like to discuss a software engineering project."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20inventory%20and%20warehouses%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the inventory and warehouses solution."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20field%20operations%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the field operations solution."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20B2B%20portal%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the B2B portal solution."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20workflow%20automation%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the workflow automation solution."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20integration%20and%20modernization%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the integration and modernization solution."
+      },
+      {
+        "url": "https://wa.me/573046701922?text=Hi%2C%20I'd%20like%20to%20learn%20more%20about%20the%20document%20intelligence%20solution.",
+        "valid": true,
+        "message": "Hi, I'd like to learn more about the document intelligence solution."
+      }
+    ]
+  },
+  "summary": {
+    "pageViewportChecks": 0,
+    "routes": 40,
+    "viewports": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "errorIssueCount": 0,
+    "warningIssueCount": 0,
+    "interactionChecks": 0,
+    "failedInteractions": 0,
+    "internalLinksChecked": 40,
+    "badInternalLinks": 0,
+    "externalLinksChecked": 22,
+    "badExternalLinks": 12,
+    "whatsappLinksChecked": 20,
+    "badWhatsappLinks": 0,
+    "approximateLcpP75Ms": 0,
+    "maxCls": 0,
+    "maxTransferBytes": 0
+  },
+  "errorIssues": [],
+  "warningIssues": [],
+  "failedInteractionDetails": [],
+  "badInternalLinkDetails": [],
+  "badExternalLinkDetails": [
+    {
+      "url": "https://github.com/elurjs/elur-universal",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/docs/DEMO-DEVFEST.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/docs/DISENO-UNIVERSAL-UI-Y-ORACULO-TAFFY.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/docs/ESTADO.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/docs/MUELLE-VERIFICACION.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/docs/PERFORMANCE-SUITE.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/spec/ARCHITECTURE-SPEC.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/spec/EVIDENCE-AND-POSITIONING.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/blob/main/spec/TCK-CONFORMANCE.md",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/tree/main/benchmarks",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/tree/main/packages/universal-ui",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://github.com/elurjs/elur-universal/tree/main/spec",
+      "status": 404,
+      "ok": false
+    }
+  ],
+  "badWhatsappLinkDetails": [],
+  "completedAt": "2026-12-20T14:53:01.174Z"
+}

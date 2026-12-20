@@ -34,7 +34,7 @@ export function CloudPageView(copy: CloudPageCopy, routes: Record<string, string
       caption: copy.hero.caption,
       darkVisual: true,
       children: html`
-        ${PrimaryLink(interestHref, copy.hero.primary, false, "early_interest_click", "cloud", "cloud-hero")}
+        ${PrimaryLink(interestHref, copy.hero.primary, false, "interest_start", "cloud", "cloud-hero")}
         ${SecondaryLink(routes.studio, copy.hero.secondary)}
       `,
     })}

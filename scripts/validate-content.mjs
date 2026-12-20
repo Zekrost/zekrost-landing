@@ -48,6 +48,7 @@ const editorialFixture = {
   id: "example-demonstration",
   kind: "demonstration",
   status: "published",
+  categoryKey: "engineering",
   author: { name: "Zekrost Engineering" },
   publishedAt: "2026-12-17",
   source: { type: "artifact", url: "https://app.unpkg.com/@elurjs/universal-ui@0.7.1", version: "0.7.1" },

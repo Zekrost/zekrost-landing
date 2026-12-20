@@ -14,7 +14,7 @@ export function Closing(copy: HomeCopy["closing"], routes: Record<string, string
         <div class="lg:col-span-4">
           <div class="flex flex-wrap gap-3 lg:justify-end">
             ${PrimaryLink(routes.contact, copy.primary, false, "cta_click", "contact", "home-closing")}
-            ${SecondaryLink(routes.products, copy.secondary, false, "product_explore", "products", "home-closing")}
+            ${SecondaryLink(routes.products, copy.secondary, false, "product_view", "products", "home-closing")}
           </div>
           <div class="mt-5 lg:text-right">
             ${TextLink(whatsappUrl(copy.whatsappArea, locale), copy.whatsapp, true, false, "whatsapp_click", copy.whatsappArea, "home-closing")}

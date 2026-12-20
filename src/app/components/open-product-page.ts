@@ -32,7 +32,7 @@ export function OpenProductPageView(input: {
           data-track-event=${input.primaryExternal ? "repository_click" : "cta_click"} data-track-placement="product-hero"
           class="zk-button zk-button-primary">${copy.hero.primary}</a>
         <a href=${input.heroSecondaryHref} target=${input.heroSecondaryExternal ? "_blank" : null} rel=${input.heroSecondaryExternal ? "noopener" : null}
-          data-track-event=${input.heroSecondaryExternal ? "docs_click" : "product_explore"} data-track-placement="product-hero"
+          data-track-event=${input.heroSecondaryExternal ? "docs_click" : "product_view"} data-track-placement="product-hero"
           class="zk-button zk-button-secondary">${copy.hero.secondary}</a>
       `,
     })}

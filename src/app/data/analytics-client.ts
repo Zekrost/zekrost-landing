@@ -1,28 +1,28 @@
 const ANALYTICS_EVENTS = new Set([
-  "product_explore",
+  "product_view",
   "cta_click",
-  "early_interest_click",
+  "interest_start",
   "whatsapp_click",
   "engineering_inquiry_click",
   "solution_view",
   "contact_start",
-  "contact_submit_success",
-  "contact_submit_error",
+  "contact_success",
+  "contact_error",
   "docs_click",
   "repository_click",
   "language_change",
 ]);
 
 export type AnalyticsEvent =
-  | "product_explore"
+  | "product_view"
   | "cta_click"
-  | "early_interest_click"
+  | "interest_start"
   | "whatsapp_click"
   | "engineering_inquiry_click"
   | "solution_view"
   | "contact_start"
-  | "contact_submit_success"
-  | "contact_submit_error"
+  | "contact_success"
+  | "contact_error"
   | "docs_click"
   | "repository_click"
   | "language_change";
@@ -78,12 +78,13 @@ export function inferLinkEvent(link: HTMLAnchorElement): { event: AnalyticsEvent
   if (link.href.includes("wa.me/")) return { event: "whatsapp_click", params: { area, placement: link.dataset.trackPlacement } };
   if (link.hasAttribute("hreflang")) return { event: "language_change", params: { target: link.getAttribute("hreflang") || undefined } };
   if (/^https:\/\/(www\.)?elur\.dev\//.test(link.href)) return { event: "docs_click", params: { target: "elur-docs" } };
+  if (link.href.startsWith("https://github.com/elurjs/elur-universal")) return { event: "repository_click", params: { target: "elur-universal" } };
   if (link.href.startsWith("https://github.com/elurjs/")) return { event: "repository_click", params: { target: "elur-core" } };
   if (link.href.startsWith("https://app.unpkg.com/@elurjs/universal")) return { event: "repository_click", params: { target: "elur-universal" } };
   if (area === "engineering") return { event: "engineering_inquiry_click", params: { area, placement: link.dataset.trackPlacement } };
-  if (area === "studio" || area === "cloud") return { event: "early_interest_click", params: { area, placement: link.dataset.trackPlacement } };
+  if (area === "studio" || area === "cloud") return { event: "interest_start", params: { area, placement: link.dataset.trackPlacement } };
   if (link.pathname?.match(/^\/(en\/)?products(\/|$)|^\/productos(\/|$)/)) {
-    return { event: "product_explore", params: { target: link.pathname, placement: link.dataset.trackPlacement } };
+    return { event: "product_view", params: { target: link.pathname, placement: link.dataset.trackPlacement } };
   }
   return null;
 }

@@ -4,6 +4,7 @@ import type { ContactFormCopy } from "../app/data/contact-copy.ts";
 import { trackEvent } from "../app/data/analytics-client.ts";
 import type { Locale } from "../app/data/locale.ts";
 import { solutionRouteEntry } from "../app/data/solution-routing.ts";
+import { solutionContactTopic } from "../app/data/solutions.ts";
 
 type FieldKey = "interest" | "name" | "company" | "email" | "phone" | "message" | "consent";
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -51,9 +52,11 @@ class ContactFormView extends ElurComponent {
         if (select) select.value = requested;
       });
     }
-    this.topic.value = (params.get("topic") || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
     const requestedSolution = (params.get("solution") || "").trim().toLowerCase();
-    if (solutionRouteEntry(requestedSolution)) this.solution.value = requestedSolution;
+    if (solutionRouteEntry(requestedSolution)) {
+      this.solution.value = requestedSolution;
+      this.topic.value = solutionContactTopic(requestedSolution, this.locale) ?? "";
+    }
     this.form.el?.setAttribute("novalidate", "");
     this.formStartedAt.value = Date.now();
     this.idempotencyKey.value = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -116,7 +119,7 @@ class ContactFormView extends ElurComponent {
     if (!this.validate()) {
       this.status.value = "error";
       this.serverMessage.value = this.copy.errorBody;
-      trackEvent("contact_submit_error", { area: this.interest.value || undefined, kind: "client_validation" });
+      trackEvent("contact_error", { area: this.interest.value || undefined, kind: "client_validation" });
       this.focusFirstError();
       return;
     }
@@ -133,7 +136,6 @@ class ContactFormView extends ElurComponent {
           email: this.email.value.trim(),
           phone: this.phone.value.trim() || undefined,
           message: this.message.value,
-          topic: this.topic.value || undefined,
           solution: this.solution.value || undefined,
           consent: this.consent.value,
           website: this.website.value,
@@ -151,7 +153,7 @@ class ContactFormView extends ElurComponent {
       if (response.ok && result?.ok) {
         this.status.value = "success";
         this.resetAfterSuccess();
-        trackEvent("contact_submit_success", { area: this.interest.value });
+        trackEvent("contact_success", { area: this.interest.value });
         window.setTimeout(() => this.form.el?.querySelector<HTMLElement>("[data-success-message]")?.focus(), 0);
         return;
       }
@@ -164,12 +166,12 @@ class ContactFormView extends ElurComponent {
       if (result?.error === "rate_limited") this.serverMessage.value = this.copy.rateLimited;
       else if (result?.error === "contact_unavailable") this.serverMessage.value = this.copy.unavailable;
       else this.serverMessage.value = Object.keys(serverErrors).length ? this.copy.errorBody : this.copy.unavailable;
-      trackEvent("contact_submit_error", { area: this.interest.value || undefined, kind: result?.error || "server" });
+      trackEvent("contact_error", { area: this.interest.value || undefined, kind: result?.error || "server" });
       if (Object.keys(serverErrors).length) this.focusFirstError();
     } catch {
       this.status.value = "error";
       this.serverMessage.value = this.copy.unavailable;
-      trackEvent("contact_submit_error", { area: this.interest.value || undefined, kind: "network" });
+      trackEvent("contact_error", { area: this.interest.value || undefined, kind: "network" });
     }
   }
 
@@ -214,7 +216,6 @@ class ContactFormView extends ElurComponent {
         <input type="hidden" name="formStartedAt" value=${() => String(this.formStartedAt.value)} />
         <input type="hidden" name="idempotencyKey" value=${() => this.idempotencyKey.value} />
         <input type="hidden" name="locale" value=${this.locale} />
-        <input type="hidden" name="topic" value=${() => this.topic.value} />
         <input type="hidden" name="solution" value=${() => this.solution.value} />
         <div class="zk-honeypot" aria-hidden="true">
           <label for="contact-website">${copy.honeypotLabel}</label>

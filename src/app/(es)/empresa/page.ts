@@ -88,7 +88,7 @@ export function CompanyPageView(copy: CompanyPageCopy, routes: Record<string, st
             <p class="border-l-2 border-zk-dark-control pl-4 text-base leading-[1.6] text-zk-dark-secondary"><strong class="text-zk-dark-ink">${copy.company.businessLabel}</strong> ${copy.company.business}</p>
             <p class="border-l-2 border-zk-dark-control pl-4 text-base leading-[1.6] text-zk-dark-secondary"><strong class="text-zk-dark-ink">${copy.company.contactLabel}</strong> ${EMAIL}</p>
           </div>
-          <div class="mt-7">${TextLink(routes.contact, copy.company.contactLink, false, true)}</div>
+          <div class="mt-7">${TextLink(routes.engineering, copy.company.contactLink, false, true)}</div>
         </div>
       </div>
     </section>

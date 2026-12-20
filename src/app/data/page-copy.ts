@@ -1,4 +1,10 @@
 import {
+  ELUR_UNIVERSAL_REPO_URL,
+  ELUR_UNIVERSAL_SPEC_URL,
+  ELUR_UNIVERSAL_ARCHITECTURE_SPEC_URL,
+  ELUR_UNIVERSAL_TCK_URL,
+  ELUR_UNIVERSAL_EVIDENCE_SPEC_URL,
+  ELUR_UNIVERSAL_BENCHMARKS_URL,
   ELUR_ARCHITECTURE_URL,
   ELUR_CONFORMANCE_URL,
   ELUR_COLOR_EXAMPLE_URL,
@@ -50,8 +56,8 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     hero: {
       eyebrow: "Productos",
-      title: "Un ecosistema para construir y operar aplicaciones",
-      lead: "Desde el diseño hasta la publicación, Studio y Cloud comparten una misma dirección: crear aplicaciones mantenibles y operarlas con control.",
+      title: "Del desarrollo a la operación de aplicaciones",
+      lead: "Elur reúne herramientas de creación, ejecución, diseño, verificación y operación. Su base abierta permite desarrollar aplicaciones sin depender de un servicio administrado.",
     },
     studio: {
       title: "Elur Studio",
@@ -65,7 +71,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     cloud: {
       title: "Elur Cloud",
       body: "Para aplicaciones que necesitan continuidad después de su creación. Cloud está concebido para publicar, distribuir revisiones, controlar versiones y revertir dentro de los canales compatibles.",
-      status: "Planificado · fase posterior al lanzamiento inicial de Studio",
+      status: "En desarrollo · publicación básica integrada en Studio",
       link: "Ver Cloud en detalle",
       interest: "Registrar interés",
       caption: "Ilustración conceptual de operación. No representa una consola disponible.",
@@ -116,8 +122,8 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     },
     hero: {
       eyebrow: "Products",
-      title: "An ecosystem for building and operating applications",
-      lead: "From design to publication, Studio and Cloud share the same direction: maintainable applications and controlled operations.",
+      title: "From development to application operations",
+      lead: "Elur brings together tools for creation, execution, design, verification and operations. Its open foundation lets developers build applications independently of a managed service.",
     },
     studio: {
       title: "Elur Studio",
@@ -131,7 +137,7 @@ export const PRODUCTS_COPY: Record<"es" | "en", ProductsCopy> = {
     cloud: {
       title: "Elur Cloud",
       body: "For applications that need continuity after they are created. Cloud is conceived to publish, distribute revisions, control versions, and roll back within compatible channels.",
-      status: "Planned · phase following the initial Studio launch",
+      status: "In development · basic publishing integrated in Studio",
       link: "View Cloud in detail",
       interest: "Register interest",
       caption: "Conceptual illustration of operations. It does not represent an available console.",
@@ -197,8 +203,8 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     },
     hero: {
       eyebrow: "Elur Studio",
-      title: "Crear una aplicación y conservar el control de su código",
-      lead: "Studio está concebido para que desarrolladores, fundadores y equipos de producto diseñen una solución, revisen su comportamiento y continúen su desarrollo con herramientas convencionales cuando lo necesiten.",
+      title: "De la idea a una aplicación propia",
+      lead: "Elur Studio es un entorno en desarrollo que reúne creación asistida, edición visual, verificación y exportación de código para construir aplicaciones que puedas seguir manteniendo con tus propias herramientas.",
       status: "En desarrollo · Web, Android, iOS, Windows, macOS y Linux",
       primary: "Registrar interés en acceso anticipado",
       secondary: "Ver base tecnológica",
@@ -206,13 +212,13 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       visualLabel: "Ilustración conceptual del trabajo modular en Studio",
     },
     ownership: {
-      title: "Un resultado que el equipo puede conservar",
-      body: "La inteligencia artificial facilita parte del trabajo inicial, pero Studio se define por lo que el usuario puede conservar: una aplicación revisada, código exportable y una base que el equipo puede mantener también fuera del editor.",
+      title: "Conserva el control de tu código",
+      body: "La inteligencia artificial facilita parte del trabajo inicial, pero Studio se define por lo que el usuario puede conservar. El objetivo de la exportación es entregar código y configuración de proyecto que puedan mantenerse fuera del editor, respetando las licencias de los componentes.",
       scope: "La cobertura contempla aplicaciones operativas para Web, Android, iOS, Windows, macOS y Linux: catálogos, inventarios, paneles y portales que el equipo puede ejecutar y mantener en la plataforma que necesite.",
     },
     capabilities: {
-      title: "Capacidades organizadas por tarea",
-      lead: "El flujo previsto combina orientación asistida con verificación de ingeniería para sostener una estructura mantenible desde el inicio.",
+      title: "Crea, revisa y entrega desde un mismo entorno",
+      lead: "El flujo previsto combina orientación asistida con verificación de ingeniería: describir, editar, verificar y exportar o compilar según el destino.",
       items: [
         {
           title: "Iniciar",
@@ -234,8 +240,8 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     },
     demonstrations: {
       title: "Lo que ya puede explorarse públicamente",
-      lead: "Studio todavía no tiene una demo comercial. Estos recursos muestran la base pública de Elur —reactividad, composición de interfaces y código— sin representar la interfaz ni el alcance final de Studio.",
-      note: "Las demos son ejemplos públicos del núcleo Elur. La disponibilidad de Studio se comunica por separado porque el producto sigue en desarrollo.",
+      lead: "Studio todavía no tiene una demo comercial. Estos recursos muestran la base pública de ElurJS —el framework web sobre el que se apoya el ecosistema— sin representar la interfaz ni el alcance final de Studio.",
+      note: "Las demos son aplicaciones de ejemplo del framework web ElurJS, publicadas en elur.dev; no son aplicaciones generadas por Studio ni demostraciones de los hosts nativos de Universal.",
       resources: [
         {
           title: "Todo App ejecutable",
@@ -264,7 +270,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       ],
     },
     platforms: {
-      title: "Seis plataformas, una misma base",
+      title: "Una aplicación, seis destinos objetivo",
       lead: "Studio se desarrolla para que una misma aplicación llegue a web, móvil y escritorio sin convertir la portabilidad en un proyecto aparte. Los seis destinos comparten el mismo modelo de interfaz, componentes y verificación.",
       rows: [
         { platform: "Web", status: "En el alcance", description: "Aplicaciones operativas con SSR/SSG, ejecución en navegador y despliegue controlado por el equipo." },
@@ -274,7 +280,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
         { platform: "macOS", status: "En el alcance", description: "Aplicaciones de escritorio sobre el host AppKit/Swift, con paquetes precompilados publicados." },
         { platform: "Linux", status: "En el alcance", description: "Aplicaciones de escritorio sobre el host GTK4 con Taffy, host de referencia de la verificación multiplataforma." },
       ],
-      note: "La cobertura se apoya en los hosts publicados y verificables de Elur Universal. Studio sigue en desarrollo; la disponibilidad comercial se comunicará por separado.",
+      note: "Web, Android, iOS, Windows, macOS y Linux forman parte del alcance inicial previsto. Exportación, compilación y distribución se habilitan por perfil validado.",
     },
     scope: {
       title: "Alcance claro desde el principio",
@@ -285,9 +291,9 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       outside: "Juegos, editores visuales de propósito general y sitios puramente decorativos.",
     },
     relation: {
-      title: "Una base abierta, una operación posterior",
-      body: "Studio se apoya en Universal, Forma y Preflight como infraestructura abierta. Cuando una aplicación necesite publicación y continuidad administrada, Elur Cloud está previsto como la siguiente capa del ciclo.",
-      technologyLink: "Explorar tecnología",
+      title: "De tu proyecto a la publicación",
+      body: "La experiencia inicial contempla publicación Web básica integrada mediante Elur Cloud, con historial de versiones y reversión. Studio y Cloud se construyen sobre la base abierta, coordinados por Elur Platform.",
+      technologyLink: "Conocer Elur Platform",
       cloudLink: "Conocer Cloud",
     },
     closing: {
@@ -307,8 +313,8 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     },
     hero: {
       eyebrow: "Elur Studio",
-      title: "Create an application and keep control of its code",
-      lead: "Studio is designed so developers, founders, and product teams can design a solution, review its behavior, and continue its development with conventional tools when needed.",
+      title: "From an idea to an application you own",
+      lead: "Elur Studio is a workspace in development that brings together assisted creation, visual editing, verification and code export, so you can build applications and continue maintaining them with your own tools.",
       status: "In development · Web, Android, iOS, Windows, macOS, and Linux",
       primary: "Register interest in early access",
       secondary: "View technical foundation",
@@ -316,13 +322,13 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       visualLabel: "Conceptual illustration of modular work in Studio",
     },
     ownership: {
-      title: "A result the team can keep",
-      body: "Artificial intelligence facilitates part of the initial work, but Studio is defined by what the user can keep: a reviewed application, exportable code, and a foundation the team can continue to maintain outside the editor.",
+      title: "Keep control of your code",
+      body: "Artificial intelligence facilitates part of the initial work, but Studio is defined by what the user can keep. The goal of export is to provide code and project configuration that can be maintained outside the editor, subject to component licenses.",
       scope: "The coverage includes operational applications for Web, Android, iOS, Windows, macOS, and Linux: catalogs, inventories, dashboards, and portals that the team can run and maintain on the platform it needs.",
     },
     capabilities: {
-      title: "Capabilities organized by task",
-      lead: "The planned flow combines assisted guidance with engineering controls to sustain a maintainable structure from the start.",
+      title: "Create, review and deliver from one workspace",
+      lead: "The planned flow combines assisted guidance with engineering verification: describe, edit, verify, and export or build for each target.",
       items: [
         {
           title: "Start",
@@ -344,8 +350,8 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
     },
     demonstrations: {
       title: "What can already be explored publicly",
-      lead: "Studio does not have a commercial demo yet. These resources show Elur's public foundation—reactivity, interface composition, and code—without representing Studio's final interface or scope.",
-      note: "The demos are public examples of the Elur core. Studio availability is communicated separately because the product is still in development.",
+      lead: "Studio does not have a commercial demo yet. These resources show the public foundation of ElurJS —the web framework the ecosystem builds on— without representing Studio's final interface or scope.",
+      note: "The demos are sample applications of the ElurJS web framework, published on elur.dev; they are not Studio-generated applications nor demonstrations of Universal's native hosts.",
       resources: [
         {
           title: "Executable Todo App",
@@ -374,7 +380,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       ],
     },
     platforms: {
-      title: "Six platforms, one foundation",
+      title: "One application, six target platforms",
       lead: "Studio is being developed so the same application reaches web, mobile, and desktop without turning portability into a separate project. All six targets share the same interface, component, and verification model.",
       rows: [
         { platform: "Web", status: "In scope", description: "Operational applications with SSR/SSG, browser execution, and deployment controlled by the team." },
@@ -384,7 +390,7 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
         { platform: "macOS", status: "In scope", description: "Desktop applications on the AppKit/Swift host, with published prebuilt packages." },
         { platform: "Linux", status: "In scope", description: "Desktop applications on the GTK4 host with Taffy, the reference host for cross-platform verification." },
       ],
-      note: "Studio is still in development; coverage rests on Elur Universal's published, verifiable hosts, and commercial availability will be communicated separately.",
+      note: "Web, Android, iOS, Windows, macOS and Linux are part of the planned initial scope. Export, build and distribution are enabled for validated profiles.",
     },
     scope: {
       title: "Clear scope from the start",
@@ -395,9 +401,9 @@ export const STUDIO_PAGE_COPY: Record<"es" | "en", StudioPageCopy> = {
       outside: "Games, general-purpose visual editors, and purely decorative sites.",
     },
     relation: {
-      title: "An open foundation, a later operation",
-      body: "Studio relies on Universal, Forma, and Preflight as open infrastructure. When an application needs managed publication and continuity, Elur Cloud is planned as the next layer of the cycle.",
-      technologyLink: "Explore technology",
+      title: "From your project to publication",
+      body: "The initial experience is designed to include integrated basic web publishing through Elur Cloud, with release history and rollback. Studio and Cloud are built on the open foundation, coordinated by Elur Platform.",
+      technologyLink: "Learn about Elur Platform",
       cloudLink: "Learn about Cloud",
     },
     closing: {
@@ -426,14 +432,14 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     meta: {
       title: "Elur Cloud — Publicación y operación administrada",
       description:
-        "Elur Cloud es el servicio planificado de Zekrost para publicar aplicaciones compatibles, distribuir revisiones, controlar versiones y revertir.",
+        "Elur Cloud es la infraestructura en desarrollo para publicar aplicaciones, distribuir revisiones y administrar el ciclo de vida de las aplicaciones compatibles con Elur.",
       keywords: "Elur Cloud, publicación de aplicaciones, operación administrada, versiones, rollback",
     },
     hero: {
       eyebrow: "Elur Cloud",
-      title: "Operar cada versión con evidencia y reversibilidad",
-      lead: "Cloud está concebido para acompañar la aplicación después de su creación: publicar, distribuir revisiones, seguir versiones y revertir dentro de los canales compatibles.",
-      status: "Planificado · fase posterior al lanzamiento inicial de Studio",
+      title: "Tus aplicaciones, más allá del lanzamiento",
+      lead: "Elur Cloud es la infraestructura en desarrollo para publicar, distribuir revisiones y administrar el ciclo de vida de las aplicaciones compatibles con Elur.",
+      status: "En desarrollo · publicación básica integrada en Studio",
       primary: "Registrar interés en Cloud",
       secondary: "Conocer Studio",
       caption: "Ilustración conceptual del ciclo de publicación. No representa una consola ni una función disponible.",
@@ -459,32 +465,32 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
       ],
     },
     readiness: {
-      title: "Qué existe hoy y qué sigue planificado",
-      lead: "Cloud no debe confundirse con la infraestructura que ya está publicada. La base técnica existe en el ecosistema abierto; el servicio administrado todavía no está disponible.",
-      existingTitle: "Base técnica visible",
+      title: "De tu proyecto a la publicación, y más allá",
+      lead: "El servicio se construye en dos pasos: una publicación básica integrada en la experiencia de Studio y una operación ampliada para las aplicaciones que la necesiten. Ambos están en desarrollo.",
+      existingTitle: "Publicación integrada desde Studio",
       existing: [
-        "Sobres SDUI firmados, compatibilidad de vocabulario y herramientas de verificación en el paquete abierto publicado.",
-        "Publicación Web/SSR demostrable dentro de la tecnología Elur, operada por cada equipo.",
-        "Mecanismos de inspección, evidencia y control de divergencias usados por la infraestructura.",
+        "Hosting Web estático y una URL administrada para compartir la aplicación.",
+        "Estado de publicación, historial de releases y reversión.",
+        "Entrega de artefactos nativos habilitada por perfil compatible, según firma y distribución de cada destino.",
       ],
-      plannedTitle: "Servicio Cloud planificado",
+      plannedTitle: "Operación a medida que crecen tus aplicaciones",
       planned: [
-        "Consola y flujo administrado de releases para clientes.",
-        "Gestión de entornos, distribución controlada y rollback operado por Zekrost.",
-        "Monitoreo de producto, políticas de soporte y disponibilidad comercial.",
+        "Dominios propios y SSR administrado.",
+        "Distribución SDUI firmada según compatibilidad y políticas aplicables.",
+        "Controles operativos adicionales, disponibilidad comercial y condiciones de soporte.",
       ],
     },
     limits: {
       title: "Límites que también forman parte del diseño",
-      lead: "Una operación creíble empieza por decir qué no debe asumirse. Cloud no sustituye las revisiones de las tiendas cuando son necesarias ni habilita ejecución arbitraria de código remoto.",
+      lead: "Cloud se diseña dentro de las políticas de cada canal de distribución: las revisiones de las tiendas se respetan y la ejecución remota arbitraria queda fuera del modelo.",
       first: "Las actualizaciones se limitan a los canales y políticas de distribución compatibles.",
-      second: "No existe disponibilidad pública, planes activos ni compromiso de SLA mientras el servicio permanezca en fase planificada.",
+      second: "El servicio está en desarrollo; la disponibilidad comercial, los planes y las condiciones de soporte se comunicarán cuando estén operativos.",
     },
     continuity: {
-      title: "Una continuidad posible después de Studio",
-      body: "Studio concentra la creación y exportación. Cloud se prevé para las aplicaciones que después necesiten publicación administrada y control de versiones. La tecnología abierta seguirá disponible para equipos que prefieran operar por su cuenta.",
+      title: "Un ciclo de vida compartido con Studio",
+      body: "Studio y Cloud se coordinan a través de Elur Platform, el núcleo en desarrollo que conecta proyectos, revisiones, compilaciones y publicaciones. La tecnología abierta seguirá disponible para equipos que prefieran operar por su cuenta.",
       studioLink: "Ver Studio",
-      technologyLink: "Ver tecnología abierta",
+      technologyLink: "Conocer Elur Platform",
     },
     closing: {
       title: "¿Tu aplicación necesita continuidad operativa?",
@@ -498,14 +504,14 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
     meta: {
       title: "Elur Cloud — Managed publication and operations",
       description:
-        "Elur Cloud is Zekrost's planned service for publishing compatible applications, distributing revisions, controlling versions, and rolling back.",
+        "Elur Cloud is the infrastructure in development for publishing applications, distributing revisions and managing the lifecycle of compatible Elur applications.",
       keywords: "Elur Cloud, application publishing, managed operations, versions, rollback",
     },
     hero: {
       eyebrow: "Elur Cloud",
-      title: "Operate an application with control over every version",
-      lead: "Cloud is designed to support the application after it is created: publishing, distributing revisions, tracking versions, and rolling back within compatible channels.",
-      status: "Planned · phase following the initial Studio launch",
+      title: "Your applications, beyond launch",
+      lead: "Elur Cloud is the infrastructure in development for publishing applications, distributing revisions and managing the lifecycle of compatible Elur applications.",
+      status: "In development · basic publishing integrated in Studio",
       primary: "Register interest in Cloud",
       secondary: "Learn about Studio",
       caption: "Conceptual illustration of the publication cycle. It does not represent a console or available functionality.",
@@ -531,32 +537,32 @@ export const CLOUD_PAGE_COPY: Record<"es" | "en", CloudPageCopy> = {
       ],
     },
     readiness: {
-      title: "What exists today and what remains planned",
-      lead: "Cloud should not be confused with the infrastructure already published. The technical foundation exists in the open ecosystem; the managed service is not available yet.",
-      existingTitle: "Visible technical foundation",
+      title: "From your project to publication, and beyond",
+      lead: "The service is being built in two steps: basic publishing integrated into the Studio experience, and expanded operations for the applications that need them. Both are in development.",
+      existingTitle: "Publishing built into Studio",
       existing: [
-        "Signed SDUI envelopes, vocabulary compatibility, and verification tooling in the published open package.",
-        "Demonstrable Web/SSR publication within Elur technology, operated by each team.",
-        "Inspection, evidence, and divergence-control mechanisms used by the infrastructure.",
+        "Static web hosting and a managed URL to share the application.",
+        "Deployment status, release history and rollback.",
+        "Native artifact delivery enabled for compatible profiles, subject to each target's signing and distribution.",
       ],
-      plannedTitle: "Planned Cloud service",
+      plannedTitle: "Operations as your applications grow",
       planned: [
-        "A console and managed release flow for customers.",
-        "Environment management, controlled distribution, and rollback operated by Zekrost.",
-        "Product monitoring, support policies, and commercial availability.",
+        "Custom domains and managed SSR.",
+        "Signed SDUI distribution subject to compatibility and applicable policies.",
+        "Additional operational controls, commercial availability and support terms.",
       ],
     },
     limits: {
       title: "Limits that are also part of the design",
-      lead: "Credible operations begin by stating what should not be assumed. Cloud does not replace store reviews when they are required and does not enable arbitrary remote code execution.",
+      lead: "Cloud is designed within each distribution channel's policies: store reviews are respected and arbitrary remote execution stays outside the model.",
       first: "Updates are limited to compatible channels and applicable distribution policies.",
-      second: "There is no public availability, active plans, or SLA commitment while the service remains in the planned phase.",
+      second: "The service is in development; commercial availability, plans and support terms will be communicated when they are operational.",
     },
     continuity: {
-      title: "A possible continuity after Studio",
-      body: "Studio concentrates creation and export. Cloud is planned for applications that later need managed publication and version control. The open technology will remain available for teams that prefer to operate on their own.",
+      title: "A shared lifecycle with Studio",
+      body: "Studio and Cloud are coordinated through Elur Platform, the core in development that connects projects, revisions, builds and releases. The open technology will remain available for teams that prefer to operate on their own.",
       studioLink: "View Studio",
-      technologyLink: "View open technology",
+      technologyLink: "Learn about Elur Platform",
     },
     closing: {
       title: "Does your application need operational continuity?",
@@ -588,8 +594,8 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
     },
     hero: {
       eyebrow: "Zekrost Engineering",
-      title: "Sistemas que responden a las necesidades de tu organización",
-      lead: "Diseñamos, construimos e integramos software empresarial con alcance definido, responsabilidad técnica y transferencia de conocimiento.",
+      title: "Software para las operaciones de tu empresa",
+      lead: "Diseñamos y desarrollamos aplicaciones, sistemas internos e integraciones alrededor de los procesos de cada organización. Trabajamos con alcance acordado, entregas por hitos y transferencia técnica.",
       primary: "Hablar con Engineering",
       secondary: "Explorar soluciones de referencia",
       visualLabel: "Composición editorial abstracta de arquitectura empresarial",
@@ -662,7 +668,7 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
       ],
     },
     closing: {
-      title: "Hablemos de lo que tu organización necesita",
+      title: "Conversemos sobre tu proyecto",
       lead: "Comparte el problema, los sistemas involucrados y el momento en el que estás. Te responderemos por el canal profesional de Zekrost.",
       primary: "Iniciar conversación técnica",
       secondary: "Ver contacto",
@@ -678,8 +684,8 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
     },
     hero: {
       eyebrow: "Zekrost Engineering",
-      title: "Systems that respond to your organization’s needs",
-      lead: "We design, build, and integrate enterprise software with defined scope, technical accountability, and knowledge transfer.",
+      title: "Software for the way your business operates",
+      lead: "We design and develop applications, internal systems and integrations around the way each organization operates. We work with agreed scope, milestone-based delivery and technical handover.",
       primary: "Talk to Engineering",
       secondary: "Explore reference solutions",
       visualLabel: "Abstract editorial composition of enterprise architecture",
@@ -752,7 +758,7 @@ export const ENGINEERING_PAGE_COPY: Record<"es" | "en", EngineeringPageCopy> = {
       ],
     },
     closing: {
-      title: "Let's talk about what your organization needs",
+      title: "Let's discuss your project",
       lead: "Share the problem, the systems involved, and your current stage. We will respond through Zekrost's professional channel.",
       primary: "Start a technical conversation",
       secondary: "View contact",
@@ -790,8 +796,8 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
     },
     hero: {
       eyebrow: "Empresa",
-      title: "Creemos que el software debe poder evolucionar con quienes lo utilizan",
-      lead: "Zekrost es una compañía de tecnología que desarrolla productos e infraestructura de software y presta servicios especializados de ingeniería empresarial.",
+      title: "Una compañía construida alrededor de la ingeniería",
+      lead: "Zekrost desarrolla productos propios e ingeniería empresarial desde Cartagena, Colombia. Trabajamos para que personas y organizaciones puedan construir software que se mantenga y evolucione con sus necesidades.",
       primary: "Hablar con Zekrost",
       secondary: "Ver productos",
     },
@@ -843,7 +849,7 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
       businessLabel: "Negocios:",
       business: "ecosistema Elur y Zekrost Engineering",
       contactLabel: "Contacto:",
-      contactLink: "Explorar soluciones de referencia",
+      contactLink: "Explorar soluciones empresariales",
     },
     closing: {
       title: "Conoce lo que estamos construyendo",
@@ -861,8 +867,8 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
     },
     hero: {
       eyebrow: "Company",
-      title: "We believe software should be able to evolve with the people who use it",
-      lead: "Zekrost is a technology company that develops software products and infrastructure and provides specialized enterprise engineering services.",
+      title: "A company built around engineering",
+      lead: "From Cartagena, Colombia, Zekrost develops its own products and delivers enterprise engineering. We work to help people and organizations build software they can maintain and evolve as their needs change.",
       primary: "Talk to Zekrost",
       secondary: "View products",
     },
@@ -914,7 +920,7 @@ export const COMPANY_PAGE_COPY: Record<"es" | "en", CompanyPageCopy> = {
       businessLabel: "Businesses:",
       business: "the Elur ecosystem and Zekrost Engineering",
       contactLabel: "Contact:",
-      contactLink: "Explore reference solutions",
+      contactLink: "Explore enterprise solutions",
     },
     closing: {
       title: "See what we are building",
@@ -929,6 +935,7 @@ export interface TechnologyPageCopy {
   meta: MetaCopy;
   hero: { eyebrow: string; title: string; lead: string; visualLabel: string };
   open: { title: string; body: string; detail: string; repository: string; evidence: string };
+  platform: { title: string; body: string; detail: string; status: string };
   pieces: { title: string; lead: string; items: { key: "universal" | "forma" | "preflight"; name: string; status: string; summary: string; detail: string }[] };
   evaluation: { title: string; body: string; resources: ResourceCopy[] };
   closing: { title: string; lead: string; primary: string; secondary: string };
@@ -938,66 +945,78 @@ function technologyResources(locale: "es" | "en"): ResourceCopy[] {
   if (locale === "es") {
     return [
       {
-        title: "Paquete de Elur Universal",
-        description: "Código, documentación, licencias y artefactos públicos incluidos en la distribución del motor.",
+        title: "Repositorio de Elur Universal",
+        description: "Código fuente, hosts, SDKs, herramientas y licencias del motor multiplataforma.",
+        href: ELUR_UNIVERSAL_REPO_URL,
+        external: true,
+      },
+      {
+        title: "Especificación de arquitectura",
+        description: "Referencia normativa del modelo unificado, ejecución, distribución y seguridad.",
+        href: ELUR_UNIVERSAL_ARCHITECTURE_SPEC_URL,
+        external: true,
+      },
+      {
+        title: "Conformidad y TCK",
+        description: "Registro público de verificación, perfiles multi-host y cobertura declarada por versión.",
+        href: ELUR_UNIVERSAL_TCK_URL,
+        external: true,
+      },
+      {
+        title: "Evidencia y posicionamiento",
+        description: "Resultados reportados, metodología, versiones y límites declarados de las mediciones.",
+        href: ELUR_UNIVERSAL_EVIDENCE_SPEC_URL,
+        external: true,
+      },
+      {
+        title: "Benchmarks y metodología",
+        description: "Protocolo P1–P8, comparativas publicadas, entorno de medición y criterios de interpretación.",
+        href: ELUR_UNIVERSAL_BENCHMARKS_URL,
+        external: true,
+      },
+      {
+        title: "Paquete publicado en npm",
+        description: "Distribución inspeccionable del motor con artefactos, documentación y licencias incluidas.",
         href: ELUR_PACKAGE_URL,
-        external: true,
-      },
-      {
-        title: "README y arquitectura",
-        description: "Descripción técnica pública del modelo unificado, ejecución, distribución y herramientas.",
-        href: ELUR_ARCHITECTURE_URL,
-        external: true,
-      },
-      {
-        title: "Pruebas de conformidad",
-        description: "Registro público de verificación, TCK, controles multi-host y deuda técnica fechada.",
-        href: ELUR_CONFORMANCE_URL,
-        external: true,
-      },
-      {
-        title: "Estado y evidencia",
-        description: "Resultados reportados, versiones, paridad, benchmarks y límites declarados.",
-        href: ELUR_EVIDENCE_URL,
-        external: true,
-      },
-      {
-        title: "Metodología de medición",
-        description: "Protocolo P1–P8, repetición, percentiles, entorno y criterios de interpretación.",
-        href: ELUR_METHODOLOGY_URL,
         external: true,
       },
     ];
   }
   return [
     {
-      title: "Elur Universal package",
-      description: "Code, documentation, licenses, and public artifacts included in the engine distribution.",
+      title: "Elur Universal repository",
+      description: "Source code, hosts, SDKs, tooling, and licenses of the cross-platform engine.",
+      href: ELUR_UNIVERSAL_REPO_URL,
+      external: true,
+    },
+    {
+      title: "Architecture specification",
+      description: "Normative reference for the unified model, execution, distribution, and security.",
+      href: ELUR_UNIVERSAL_ARCHITECTURE_SPEC_URL,
+      external: true,
+    },
+    {
+      title: "Conformance and TCK",
+      description: "Public verification record, multi-host profiles, and coverage declared per version.",
+      href: ELUR_UNIVERSAL_TCK_URL,
+      external: true,
+    },
+    {
+      title: "Evidence and positioning",
+      description: "Reported results, methodology, versions, and declared limits of the measurements.",
+      href: ELUR_UNIVERSAL_EVIDENCE_SPEC_URL,
+      external: true,
+    },
+    {
+      title: "Benchmarks and methodology",
+      description: "P1–P8 protocol, published comparisons, measurement environment, and interpretation criteria.",
+      href: ELUR_UNIVERSAL_BENCHMARKS_URL,
+      external: true,
+    },
+    {
+      title: "Published npm package",
+      description: "Inspectable distribution of the engine with artifacts, documentation, and licenses.",
       href: ELUR_PACKAGE_URL,
-      external: true,
-    },
-    {
-      title: "README and architecture",
-      description: "Public technical description of the unified model, execution, distribution, and tooling.",
-      href: ELUR_ARCHITECTURE_URL,
-      external: true,
-    },
-    {
-      title: "Conformance tests",
-      description: "Public record of verification, TCK, multi-host controls, and dated technical debt.",
-      href: ELUR_CONFORMANCE_URL,
-      external: true,
-    },
-    {
-      title: "Status and evidence",
-      description: "Reported results, versions, parity, benchmarks, and declared limits.",
-      href: ELUR_EVIDENCE_URL,
-      external: true,
-    },
-    {
-      title: "Measurement methodology",
-      description: "P1–P8 protocol, repetition, percentiles, environment, and interpretation criteria.",
-      href: ELUR_METHODOLOGY_URL,
       external: true,
     },
   ];
@@ -1013,16 +1032,22 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
     },
     hero: {
       eyebrow: "Tecnología Elur",
-      title: "Infraestructura abierta que puede evaluarse en público",
-      lead: "Universal, Forma y Preflight sostienen la dirección técnica de Elur y pueden evaluarse de forma independiente por equipos que necesitan portabilidad, consistencia y comprobaciones repetibles.",
+      title: "Una base tecnológica común para distintos entornos",
+      lead: "Universal ejecuta aplicaciones en distintos sistemas. Forma aporta componentes y Preflight comprueba propiedades de la interfaz. Studio y Cloud se construyen sobre esa base, coordinados por Platform.",
       visualLabel: "Composición geométrica de tecnología abierta",
     },
     open: {
       title: "Licencias, artefactos y límites visibles",
       body: "La infraestructura se distribuye con licencias, código, documentación y registros de verificación inspeccionables. Eso permite evaluarla, integrarla y comprender sus límites antes de adoptarla en un proyecto real.",
-      detail: "Los seis destinos documentados del motor no equivalen a seis builds comerciales activos en Studio. La disponibilidad de producto se comunica por separado.",
-      repository: "Abrir paquete",
+      detail: "El motor documenta seis destinos de ejecución; Studio y Cloud construyen la experiencia de producto sobre esa base y comunican su disponibilidad por separado.",
+      repository: "Abrir repositorio",
       evidence: "Ver evidencia",
+    },
+    platform: {
+      title: "Elur Platform: un ciclo de vida compartido",
+      body: "Elur Platform es el núcleo en desarrollo que conecta proyectos, revisiones, permisos, compilaciones y publicaciones entre Studio y Cloud. Está diseñado para que el usuario trabaje desde un mismo entorno, sin duplicar la gestión de sus aplicaciones.",
+      detail: "Coordina la experiencia de Studio y Cloud sin sustituir la base abierta: Universal, Forma y Preflight pueden evaluarse y utilizarse de forma independiente.",
+      status: "En desarrollo · núcleo compartido, no disponible como producto independiente",
     },
     pieces: {
       title: "Tres piezas, tres responsabilidades",
@@ -1033,14 +1058,14 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
           name: "Elur Universal",
           status: "Núcleo abierto disponible · Apache-2.0",
           summary: "Infraestructura para representar interfaces y comportamiento en un modelo común y ejecutarlos mediante hosts de referencia.",
-          detail: "Su base documentada contempla Web, Android, iOS, Windows, macOS y Linux. Es una capa técnica de integración; no equivale a builds comerciales ya disponibles en Studio.",
+          detail: "Su base documentada contempla Web, Android, iOS, Windows, macOS y Linux, con una matriz de capacidades registrada por versión y destino.",
         },
         {
           key: "forma",
           name: "Elur Forma",
           status: "Biblioteca abierta disponible · Apache-2.0",
           summary: "Componentes, temas e iconografía que aportan un vocabulario visual y funcional compartido para aplicaciones Elur.",
-          detail: "El catálogo de referencia incluye 22 componentes y 86 iconos. La accesibilidad final de una aplicación también depende de su contenido y composición.",
+          detail: "El paquete publicado incluye builders de interfaz de base, datos, feedback, navegación y diseño adaptable, junto a un pack de 86 iconos vectoriales. La accesibilidad final de una aplicación también depende de su contenido y composición.",
         },
         {
           key: "preflight",
@@ -1059,7 +1084,7 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
     closing: {
       title: "¿Quieres evaluar la base técnica?",
       lead: "Explora el paquete y la documentación pública, o escríbenos si necesitas orientar una evaluación técnica para tu organización.",
-      primary: "Abrir paquete",
+      primary: "Abrir repositorio",
       secondary: "Hablar con Zekrost",
     },
   },
@@ -1072,16 +1097,22 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
     },
     hero: {
       eyebrow: "Elur technology",
-      title: "Open infrastructure for building with judgment",
-      lead: "Universal, Forma, and Preflight support Elur's technical direction and can be evaluated independently by teams that need portability, consistency, and repeatable checks.",
+      title: "A shared technical foundation for different environments",
+      lead: "Universal runs applications across different systems. Forma provides components and Preflight checks interface properties. Studio and Cloud are built on that foundation, coordinated by Platform.",
       visualLabel: "Geometric composition of open technology",
     },
     open: {
       title: "Visible licenses, artifacts, and limits",
       body: "The infrastructure is distributed with inspectable licenses, code, documentation, and verification records. That makes it possible to evaluate, integrate, and understand its limits before adopting it in a real project.",
-      detail: "The six documented engine targets do not equal six active commercial product builds in Studio. Product availability is communicated separately.",
-      repository: "Open package",
+      detail: "The engine documents six execution targets; Studio and Cloud build the product experience on that foundation and communicate their availability separately.",
+      repository: "Open repository",
       evidence: "View evidence",
+    },
+    platform: {
+      title: "Elur Platform: a shared application lifecycle",
+      body: "Elur Platform is the shared foundation under development that connects projects, revisions, permissions, builds and releases across Studio and Cloud. It is designed to let users manage their applications from a single environment.",
+      detail: "It coordinates the Studio and Cloud experience without replacing the open foundation: Universal, Forma and Preflight can be evaluated and used independently.",
+      status: "In development · shared core, not available as a standalone product",
     },
     pieces: {
       title: "Three pieces, three responsibilities",
@@ -1092,14 +1123,14 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
           name: "Elur Universal",
           status: "Open core available · Apache-2.0",
           summary: "Infrastructure for representing interfaces and behavior in a common model and executing them through reference hosts.",
-          detail: "Its documented foundation covers Web, Android, iOS, Windows, macOS, and Linux. It is a technical integration layer; it does not equal commercial product builds already available in Studio.",
+          detail: "Its documented foundation covers Web, Android, iOS, Windows, macOS, and Linux, with a capability matrix recorded per version and target.",
         },
         {
           key: "forma",
           name: "Elur Forma",
           status: "Open library available · Apache-2.0",
           summary: "Components, themes, and iconography that provide a shared visual and functional vocabulary for Elur applications.",
-          detail: "The reference catalog includes 22 components and 86 icons. The final accessibility of an application also depends on its content and composition.",
+          detail: "The published package includes interface builders for base, data, feedback, navigation and adaptive layout, alongside a pack of 86 vector icons. The final accessibility of an application also depends on its content and composition.",
         },
         {
           key: "preflight",
@@ -1118,7 +1149,7 @@ export const TECHNOLOGY_PAGE_COPY: Record<"es" | "en", TechnologyPageCopy> = {
     closing: {
       title: "Do you want to evaluate the technical foundation?",
       lead: "Explore the package and public documentation, or write to us if you need help structuring a technical evaluation for your organization.",
-      primary: "Open package",
+      primary: "Open repository",
       secondary: "Talk to Zekrost",
     },
   },
@@ -1143,8 +1174,8 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
     },
     hero: {
       eyebrow: "Recursos",
-      title: "Recursos verificables para evaluar Elur",
-      lead: "Reunimos los destinos públicos que permiten evaluar la tecnología Elur: documentación, ejemplos, paquetes, arquitectura y metodología de resultados.",
+      title: "Ideas, tecnología y avances",
+      lead: "Artículos, demostraciones, documentación y resultados de ingeniería de Zekrost y Elur.",
     },
     guide: {
       title: "Leer según la pregunta",
@@ -1167,7 +1198,7 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
         },
         {
           title: "Repositorio público del núcleo Elur",
-          description: "Código abierto del framework base verificado durante esta iteración; no confundir con el repositorio privado de Universal.",
+          description: "Código abierto del framework web base del ecosistema, con ejemplos y tooling público.",
           href: ELUR_CORE_REPOSITORY_URL,
           external: true,
         },
@@ -1199,8 +1230,8 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
     },
     hero: {
       eyebrow: "Resources",
-      title: "Verifiable resources for evaluating Elur",
-      lead: "We bring together the public destinations that make it possible to evaluate Elur technology: documentation, examples, packages, architecture, and results methodology.",
+      title: "Ideas, technology and progress",
+      lead: "Articles, demonstrations, documentation and engineering results from Zekrost and Elur.",
     },
     guide: {
       title: "Read according to the question",
@@ -1223,7 +1254,7 @@ export const RESOURCES_PAGE_COPY: Record<"es" | "en", ResourcesPageCopy> = {
         },
         {
           title: "Public Elur core repository",
-          description: "Open code for the base framework verified during this iteration; the Universal repository remains private.",
+          description: "Open code for the web framework powering the documentation and examples on elur.dev.",
           href: ELUR_CORE_REPOSITORY_URL,
           external: true,
         },

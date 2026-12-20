@@ -2,6 +2,17 @@ import type { Locale } from "./locale.ts";
 
 export type EditorialKind = "engineering_note" | "product_update" | "demonstration" | "case_study";
 export type EditorialStatus = "draft" | "published";
+
+/** Canonical publication categories for the resources editorial center. */
+export const EDITORIAL_CATEGORIES = ["product", "engineering", "research", "company"] as const;
+export type EditorialCategory = (typeof EDITORIAL_CATEGORIES)[number];
+
+export const EDITORIAL_CATEGORY_LABELS: Record<EditorialCategory, Record<Locale, string>> = {
+  product: { es: "Producto", en: "Product" },
+  engineering: { es: "Ingeniería", en: "Engineering" },
+  research: { es: "Investigación", en: "Research" },
+  company: { es: "Empresa", en: "Company" },
+};
 export type EditorialSourceType = "original" | "external" | "artifact" | "client_evidence";
 
 export interface EditorialSource {
@@ -19,10 +30,15 @@ export interface EditorialLocalizedContent {
   category: string;
 }
 
+export interface EditorialEntryBase {
+  categoryKey: EditorialCategory;
+}
+
 export interface EditorialEntry {
   id: string;
   kind: EditorialKind;
   status: EditorialStatus;
+  categoryKey: EditorialCategory;
   author: {
     name: string;
     role?: string;
@@ -84,6 +100,7 @@ export function validateEditorialEntries(entries: EditorialEntry[]): EditorialEn
       if (slugs.has(key)) fail(`duplicate ${locale} editorial slug: ${entry[locale].slug}`);
       slugs.add(key);
     }
+    if (!EDITORIAL_CATEGORIES.includes(entry.categoryKey)) fail(`${entry.id}.categoryKey must be one of: ${EDITORIAL_CATEGORIES.join(", ")}`);
     if (entry.status === "published" && entry.kind === "case_study" && entry.source.type !== "client_evidence") {
       fail(`${entry.id}: published case studies require client_evidence source metadata`);
     }
@@ -95,3 +112,16 @@ export function validateEditorialEntries(entries: EditorialEntry[]): EditorialEn
 }
 
 export const EDITORIAL_ENTRIES: EditorialEntry[] = validateEditorialEntries([]);
+
+/** Only explicitly published entries may ever render publicly. Drafts are excluded here,
+ *  and long-form draft manuscripts live outside `src/` (docs/editorial-drafts/) so they
+ *  cannot reach the public bundle, sitemap or indexable routes. */
+export function publishedEditorialEntries(entries: EditorialEntry[] = EDITORIAL_ENTRIES): EditorialEntry[] {
+  return entries.filter((entry) => entry.status === "published");
+}
+
+/** Categories visible in the resources center: only those with at least one published entry. */
+export function visibleEditorialCategories(entries: EditorialEntry[] = EDITORIAL_ENTRIES): EditorialCategory[] {
+  const published = publishedEditorialEntries(entries);
+  return EDITORIAL_CATEGORIES.filter((category) => published.some((entry) => entry.categoryKey === category));
+}

@@ -1,0 +1,273 @@
+{
+  "tool": "Lighthouse 13.7.0 (npx, temporary; not added as project dependency)",
+  "baseUrl": "http://127.0.0.1:3001",
+  "environment": {
+    "node": "v22.14.0",
+    "chrome": "Google Chrome 159.0.8154.112",
+    "formFactor": "mobile",
+    "note": "Local production build served by elur-kit preview. Lighthouse lab emulation; not field data."
+  },
+  "limitations": [
+    "INP is a field metric and is not reported by these lab Lighthouse runs.",
+    "A separate keyboard/pointer Event Timing approximation is recorded in docs/qa/interactions-consolidation.json; it is not a substitute for real-user INP."
+  ],
+  "summary": {
+    "pagesMeasured": 5,
+    "minPerformanceScore": 100,
+    "minAccessibilityScore": 100,
+    "minBestPracticesScore": 100,
+    "minSeoScore": 100,
+    "maxLcpMs": 1090.6,
+    "maxCls": 0,
+    "maxTbtMs": 31,
+    "maxPotentialFidMs": 131
+  },
+  "pages": [
+    {
+      "page": "home",
+      "url": "http://127.0.0.1:3001/",
+      "fetchTime": "2026-12-20T14:44:42.354Z",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 962.7494,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "largest-contentful-paint": {
+          "numericValue": 962.7494,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "total-blocking-time": {
+          "numericValue": 0,
+          "displayValue": "0 ms",
+          "score": 1
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0,
+          "displayValue": "0",
+          "score": 1
+        },
+        "speed-index": {
+          "numericValue": 962.7494,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "interactive": {
+          "numericValue": 962.7494000000002,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "max-potential-fid": {
+          "numericValue": 48,
+          "displayValue": "50 ms",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "engineering",
+      "url": "http://127.0.0.1:3001/engineering/",
+      "fetchTime": "2026-12-20T14:44:54.178Z",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 1090.6100000000001,
+          "displayValue": "1.1 s",
+          "score": 0.99
+        },
+        "largest-contentful-paint": {
+          "numericValue": 1090.6100000000001,
+          "displayValue": "1.1 s",
+          "score": 1
+        },
+        "total-blocking-time": {
+          "numericValue": 6,
+          "displayValue": "10 ms",
+          "score": 1
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0,
+          "displayValue": "0",
+          "score": 1
+        },
+        "speed-index": {
+          "numericValue": 1090.6100000000001,
+          "displayValue": "1.1 s",
+          "score": 1
+        },
+        "interactive": {
+          "numericValue": 1146.6100000000001,
+          "displayValue": "1.1 s",
+          "score": 1
+        },
+        "max-potential-fid": {
+          "numericValue": 95,
+          "displayValue": "100 ms",
+          "score": 0.97
+        }
+      }
+    },
+    {
+      "page": "solution-inventory",
+      "url": "http://127.0.0.1:3001/engineering/soluciones/inventario-y-almacenes/",
+      "fetchTime": "2026-12-20T14:45:06.003Z",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 954.24855,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "largest-contentful-paint": {
+          "numericValue": 954.24855,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "total-blocking-time": {
+          "numericValue": 31,
+          "displayValue": "30 ms",
+          "score": 1
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0,
+          "displayValue": "0",
+          "score": 1
+        },
+        "speed-index": {
+          "numericValue": 954.24855,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "interactive": {
+          "numericValue": 1085.24855,
+          "displayValue": "1.1 s",
+          "score": 1
+        },
+        "max-potential-fid": {
+          "numericValue": 131,
+          "displayValue": "130 ms",
+          "score": 0.89
+        }
+      }
+    },
+    {
+      "page": "forma",
+      "url": "http://127.0.0.1:3001/productos/forma/",
+      "fetchTime": "2026-12-20T14:45:17.703Z",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 958.68205,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "largest-contentful-paint": {
+          "numericValue": 958.68205,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "total-blocking-time": {
+          "numericValue": 0,
+          "displayValue": "0 ms",
+          "score": 1
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0,
+          "displayValue": "0",
+          "score": 1
+        },
+        "speed-index": {
+          "numericValue": 958.68205,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "interactive": {
+          "numericValue": 958.6820500000001,
+          "displayValue": "1.0 s",
+          "score": 1
+        },
+        "max-potential-fid": {
+          "numericValue": 48,
+          "displayValue": "50 ms",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "url": "http://127.0.0.1:3001/contacto/",
+      "fetchTime": "2026-12-20T14:45:29.372Z",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 803.3653,
+          "displayValue": "0.8 s",
+          "score": 1
+        },
+        "largest-contentful-paint": {
+          "numericValue": 803.3653,
+          "displayValue": "0.8 s",
+          "score": 1
+        },
+        "total-blocking-time": {
+          "numericValue": 0,
+          "displayValue": "0 ms",
+          "score": 1
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0,
+          "displayValue": "0",
+          "score": 1
+        },
+        "speed-index": {
+          "numericValue": 803.3653,
+          "displayValue": "0.8 s",
+          "score": 1
+        },
+        "interactive": {
+          "numericValue": 803.3653,
+          "displayValue": "0.8 s",
+          "score": 1
+        },
+        "max-potential-fid": {
+          "numericValue": 18,
+          "displayValue": "20 ms",
+          "score": 1
+        }
+      }
+    }
+  ],
+  "generatedAt": "2026-12-20T14:45:37.454Z"
+}

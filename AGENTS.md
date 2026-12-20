@@ -1,6 +1,6 @@
 # Zekrost Landing — Elur Kit
 
-Sitio corporativo multipágina y bilingüe de Zekrost construido con **@elurjs/kit** (SSG + islands). La dirección actual sigue el Manual Corporativo v7.2: presencia editorial de compañía tecnológica, no manual técnico ni landing de agencia.
+Sitio corporativo multipágina y bilingüe de Zekrost construido con **@elurjs/kit** (SSG + islands). La dirección actual sigue el Manual Corporativo v7.3 y la consolidación web v1.2 (sistema visual v7.2): presencia editorial de compañía tecnológica, no manual técnico ni landing de agencia.
 
 ## Comandos
 
@@ -133,13 +133,25 @@ scripts/
 - `.zk-wrap` = `min(80rem, 100% - 2 * var(--zk-gutter))`; retícula `.zk-grid` de 4/8/12 columnas. Display home: 38–84 px; títulos de página: 38–64 px; cuerpo principal 16–18 px.
 - Los visuales de producto son composiciones conceptuales rotuladas, no capturas. No presentarlos como UI real ni inventar pantallas del producto. Sus `aria-label` y captions también deben localizarse.
 
-## Posicionamiento editorial v7.2
+## Posicionamiento editorial v7.3 / v1.2
 
 - Zekrost es la marca corporativa. Elur es una familia de productos, no toda la identidad de la empresa.
-- Prioridad comercial: **Elur Studio** (en desarrollo; cobertura para las seis plataformas Web, Android, iOS, Windows, macOS y Linux) y después **Elur Cloud** (planificado). No publicar precios, cronogramas internos ni disponibilidad no confirmada; el estado "en desarrollo" debe permanecer visible junto a Studio.
+- Prioridad comercial: **Elur Studio** (en desarrollo; alcance objetivo de seis plataformas — Web, Android, iOS, Windows, macOS y Linux — con exportación, compilación y distribución habilitadas por perfil validado) y **Elur Cloud** (en desarrollo; la publicación Web básica integrada forma parte de la experiencia inicial de Studio y la operación avanzada —dominios propios, SSR administrado, SDUI firmada— es expansión posterior). No afirmar que Cloud es totalmente posterior ni que la publicación ya está activa; no publicar precios, cronogramas internos ni disponibilidad no confirmada; el estado "en desarrollo" debe permanecer visible junto a Studio y Cloud.
+- **Elur Platform** es el núcleo compartido en desarrollo que conecta proyectos, revisiones, permisos, compilaciones y publicaciones entre Studio y Cloud. Se menciona públicamente solo en `/tecnologia-elur/#platform` y enlaces contextuales; no es Universal, no es un producto activo ni una tarjeta comercial.
 - Tecnología abierta: **Universal, Forma y Preflight** sustentan la infraestructura. Los seis destinos documentados del motor no equivalen a seis builds comerciales activos de Studio.
 - **Zekrost Engineering** es una división empresarial para sistemas de negocio, aplicaciones, integraciones y modernización. No presentarla como laboratorio ni exponer cupos, caja o financiación interna.
 - Enterprise y Trust permanecen en reserva: no promocionar como ofertas activas.
 - La evidencia pública debe identificarse como resultado reportado de infraestructura Elur/motor abierto, con enlace a metodología, y nunca como rendimiento de Studio o Cloud en producción.
 - Contacto real: `contacto@zekrost.com`, WhatsApp corporativo `+57 304 670 1922` mediante URLs contextuales generadas con `encodeURIComponent`, y formulario serverless verificado en `/api/contact`. No simular formularios, checkout ni lista de espera; si faltan credenciales de producción hay que documentarlas y el endpoint no debe fingir persistencia.
-- Los enlaces públicos de tecnología apuntan a artefactos npm/unpkg inspeccionables porque el repositorio GitHub de Elur Universal está privado. El repositorio público del núcleo `https://github.com/elurjs/elur` sí está enlazado tras verificación HTTP 200; no enlazar rutas de especificación o repos de Universal hasta confirmar que son públicos.
+- Los enlaces de tecnología de Elur Universal se mantienen apuntando a `https://github.com/elurjs/elur-universal` (y subrutas `spec/`, `docs/`, `benchmarks/`, `packages/universal-ui`) por decisión explícita del responsable del proyecto; npm/unpkg (`@elurjs/universal@0.7.1`, `@elurjs/universal-ui@0.7.1`) permanece como inspección secundaria. Nota verificada: `elur-universal` respondió HTTP 200 el 17 dic 2026 y HTTP 404 sin autenticar el 20 dic 2026 — confirmar visibilidad pública antes de desplegar. El repositorio del framework web ElurJS (`https://github.com/elurjs/elur`) sigue público (HTTP 200) y es un proyecto distinto: las demos Todo/ColorPicker/Markdown son ejemplos de ElurJS, no aplicaciones de Studio ni demostraciones de hosts nativos de Universal; etiquetarlas siempre con su tecnología real.
+
+## Contratos de consolidación v1.2
+
+- Artefactos QA vigentes: `docs/qa/responsive-consolidation.json`, `interactions-consolidation.json`, `links-consolidation.json`, `lighthouse-consolidation.json` (los `-polish`/`lighthouse-polish` son de la iteración v1.1). El script de auditoría escribe por defecto en `/tmp/zk-browser-report.json`; usar `AUDIT_OUT` para persistir. Antes de auditar el formulario, matar TODOS los preview obsoletos (`pkill -f 'elur-kit.js preview'` — el patrón `elur-kit preview` no coincide con el binario real): el rate limit vive en memoria del proceso y un servidor viejo contamina las pruebas.
+
+- **Topic de contacto**: nunca se deriva de texto libre de query strings. La URL lleva solo `interest` + `solution` (IDs validados); el servidor deriva `topic` del mapa tipado `contactTopic` en `src/app/data/solutions.ts` (`solutionContactTopic`). El cliente no envía `topic`; cualquier valor arbitrario recibido se ignora. WhatsApp usa `whatsappSolutionHref(id, locale)` con los mismos datos controlados.
+- **Analítica**: taxonomía `product_view`, `solution_view`, `cta_click`, `whatsapp_click`, `interest_start`, `contact_start`, `contact_success`, `contact_error`, `docs_click`, `language_change` (+auxiliares `engineering_inquiry_click`, `repository_click`). Lista cerrada en `analytics-client.ts` y `server/analytics.ts`; renombrar implica actualizar ambas.
+- **Soluciones**: `relatedIds` obligatorios (2–3) por ID estable, nunca índices; la ficha no se incluye a sí misma. Entradillas y relacionados se validan en `check:content`.
+- **Editorial**: categorías canónicas `product/engineering/research/company`. Los borradores viven fuera de `src/` en `docs/editorial-drafts/` con frontmatter `status: draft` — no entran al bundle, sitemap ni rutas. Publicar exige mover el contenido al modelo tipado con `status: "published"` y autorización. No crear categorías vacías visibles (`visibleEditorialCategories`).
+- **Copy**: no reintroducir metacomentarios tipo "no promesas infladas", "no debe leerse como", "no debe confundirse" ni descripciones de la propia web. Las condiciones de disponibilidad/licencia van en contexto natural, una vez, sin repetir disclaimers en cada tarjeta.
+- **Evidencia**: PulseFeed 1000 se midió con Elur Universal **0.4.3** (5 dic 2026; 5,69 MB APK, 90 ms arranque cálido, 107,1 MB PSS reportados, Redmi Note 15); la versión publicada actual es 0.7.1. Mantener versión/fecha/metodología enlazada junto a cada cifra y nunca extrapolar a Studio/Cloud.

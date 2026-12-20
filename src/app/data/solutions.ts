@@ -1,3 +1,4 @@
+import { whatsappSolutionMessage, WHATSAPP_BASE_URL } from "./contact.ts";
 import { otherLocale, type Locale } from "./locale.ts";
 import { SOLUTION_ROUTE_ENTRIES, solutionIdentityForPath, solutionPathForId, solutionRouteEntry } from "./solution-routing.ts";
 
@@ -50,6 +51,10 @@ export interface Solution {
   id: string;
   kind: SolutionKind;
   publication: SolutionPublication;
+  /** Related solutions by stable ID, rendered as navigation at the end of each detail page. */
+  relatedIds: string[];
+  /** Server-controlled contact topic per locale, derived from the solution ID — never from free query text. */
+  contactTopic: Record<Locale, string>;
   media: SolutionMedia;
   evidence: SolutionEvidence | null;
   es: SolutionLocalizedContent;
@@ -129,6 +134,13 @@ export function validateSolutions(items: Solution[]): Solution[] {
     validateEvidence(item);
     validateLocalized(item.es, item.id, "es");
     validateLocalized(item.en, item.id, "en");
+    requireText(item.contactTopic.es, `${item.id}.contactTopic.es`);
+    requireText(item.contactTopic.en, `${item.id}.contactTopic.en`);
+    if (!Array.isArray(item.relatedIds) || item.relatedIds.length < 2 || item.relatedIds.length > 3) {
+      fail(`${item.id}.relatedIds must contain two or three entries`);
+    }
+    if (new Set(item.relatedIds).size !== item.relatedIds.length) fail(`${item.id}.relatedIds contains duplicates`);
+    if (item.relatedIds.includes(item.id)) fail(`${item.id}.relatedIds must not reference itself`);
     for (const locale of ["es", "en"] as const) {
       const title = item[locale].metaTitle;
       const description = item[locale].metaDescription;
@@ -152,6 +164,11 @@ export function validateSolutions(items: Solution[]): Solution[] {
   for (const entry of SOLUTION_ROUTE_ENTRIES) {
     if (!contentIds.has(entry.id)) fail(`route entry has no content entry: ${entry.id}`);
   }
+  for (const item of items) {
+    for (const related of item.relatedIds) {
+      if (!contentIds.has(related)) fail(`${item.id}.relatedIds references unknown solution: ${related}`);
+    }
+  }
   return items;
 }
 
@@ -164,6 +181,11 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
     id: "inventario",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["b2b", "campo", "datos"],
+    contactTopic: {
+      es: "inventario y almacenes",
+      en: "inventory and warehouses",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -183,7 +205,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "inventario empresarial, almacenes, control de existencias, trazabilidad, Zekrost Engineering",
       sector: "Operaciones y cadena de suministro",
       title: "Inventario y almacenes",
-      summary: "Un sistema para controlar existencias, movimientos, ubicaciones y alertas con trazabilidad operativa e integración con los sistemas que ya usa la organización.",
+      summary: "Centraliza existencias, recepciones, despachos y conteos en un sistema adaptado a tus almacenes y a las integraciones que ya utilizas.",
       context: "Cuando el inventario se administra entre hojas de cálculo, mensajes y sistemas desconectados, la operación pierde visibilidad y cada ajuste se vuelve difícil de explicar. Esta solución ordena el ciclo completo sin asumir que todos los almacenes funcionan igual.",
       capabilities: [
         { title: "Catálogo y existencias", description: "Productos, variantes, unidades, ubicaciones y disponibilidad por almacén o centro operativo." },
@@ -207,7 +229,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "enterprise inventory, warehouses, stock control, traceability, Zekrost Engineering",
       sector: "Operations and supply chain",
       title: "Inventory and warehouses",
-      summary: "A system for controlling stock, movements, locations, and alerts with operational traceability and integration with the systems the organization already uses.",
+      summary: "Bring stock, receiving, dispatch and stocktaking together in a system tailored to your warehouses and existing integrations.",
       context: "When inventory is managed across spreadsheets, messages, and disconnected systems, operations lose visibility and every adjustment becomes difficult to explain. This solution organizes the full cycle without assuming every warehouse works the same way.",
       capabilities: [
         { title: "Catalog and stock", description: "Products, variants, units, locations, and availability by warehouse or operating center." },
@@ -223,13 +245,18 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Control and evidence", description: "Movement audit trails, authorizations, report exports, and verifiable correction mechanisms." },
       ],
       operatingContext: "It can be adapted to a single warehouse or a network with multiple locations. Scope depends on current processes, data quality, and the integrations required.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
   solution({
     id: "campo",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["inventario", "flujos", "datos"],
+    contactTopic: {
+      es: "operaciones en campo",
+      en: "field operations",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -249,7 +276,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "operaciones en campo, órdenes de trabajo, aplicación móvil empresarial, sincronización offline",
       sector: "Servicios, logística y mantenimiento",
       title: "Operaciones en campo",
-      summary: "Un sistema móvil y de supervisión para asignar trabajo, capturar evidencia, controlar avances y mantener la operación funcionando incluso con conectividad variable.",
+      summary: "Organiza órdenes de trabajo, asignaciones y evidencias desde aplicaciones que pueden diseñarse para entornos con conectividad limitada.",
       context: "Los equipos en campo no pueden depender de formularios pensados para una oficina. Necesitan instrucciones claras, captura rápida de evidencia y una operación que no se detenga cuando la red falla.",
       capabilities: [
         { title: "Órdenes de trabajo", description: "Asignación, prioridades, instrucciones, estados y cierre de actividades desde dispositivos móviles." },
@@ -273,7 +300,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "field operations, work orders, enterprise mobile application, offline synchronization",
       sector: "Services, logistics, and maintenance",
       title: "Field operations",
-      summary: "A mobile and supervision system for assigning work, capturing evidence, controlling progress, and keeping operations running even with variable connectivity.",
+      summary: "Organize work orders, assignments and evidence with applications designed around limited-connectivity environments where needed.",
       context: "Field teams cannot depend on forms designed for an office. They need clear instructions, fast evidence capture, and an operation that does not stop when connectivity fails.",
       capabilities: [
         { title: "Work orders", description: "Assignment, priorities, instructions, states, and activity closure from mobile devices." },
@@ -289,13 +316,18 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Supervision and integrations", description: "Operational console and connection to customers, assets, inventory, invoicing, or corporate systems." },
       ],
       operatingContext: "Useful for technical services, maintenance, inspections, logistics, or territorial operations. The mobile and offline strategy is defined according to devices, coverage, and the criticality of evidence.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
   solution({
     id: "b2b",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["inventario", "datos", "flujos"],
+    contactTopic: {
+      es: "portal B2B",
+      en: "B2B portal",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -315,7 +347,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "portal B2B, catálogo privado, pedidos empresariales, listas de precios, comercio B2B",
       sector: "Comercio y relaciones empresariales",
       title: "Portal B2B",
-      summary: "Un portal para que clientes empresariales consulten catálogos, precios y condiciones propias, realicen pedidos y sigan su estado sin depender de correos y llamadas.",
+      summary: "Facilita a tus clientes empresariales la consulta de catálogos, condiciones comerciales, pedidos y documentos desde un portal propio.",
       context: "La venta B2B suele combinar condiciones por cuenta, catálogos cambiantes y pedidos que requieren validación. Un portal bien diseñado reduce fricción sin ignorar las reglas comerciales que hacen distinto a cada cliente.",
       capabilities: [
         { title: "Catálogo privado", description: "Productos visibles por cuenta, segmento o región, con información comercial actualizada." },
@@ -339,7 +371,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "B2B portal, private catalog, enterprise orders, price lists, B2B commerce",
       sector: "Commerce and business relationships",
       title: "B2B portal",
-      summary: "A portal where business customers can consult catalogs, prices, and account-specific terms, place orders, and track their status without depending on emails and calls.",
+      summary: "Give business customers a dedicated portal for catalogs, commercial terms, orders and documents.",
       context: "B2B sales often combine account-specific terms, changing catalogs, and orders that require validation. A well-designed portal reduces friction without ignoring the commercial rules that make every customer different.",
       capabilities: [
         { title: "Private catalog", description: "Products visible by account, segment, or region, with up-to-date commercial information." },
@@ -355,13 +387,18 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Enterprise integrations", description: "ERP, CRM, invoicing, payments, logistics, or existing catalogs according to the organization's ecosystem." },
       ],
       operatingContext: "It can serve manufacturers, distributors, or service companies with recurring relationships. Scope depends on the level of integration with pricing, inventory, and fulfillment.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
   solution({
     id: "flujos",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["documentos", "campo", "datos"],
+    contactTopic: {
+      es: "automatización de procesos",
+      en: "workflow automation",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -381,7 +418,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "automatización de procesos, workflow empresarial, aprobaciones, integraciones, trazabilidad",
       sector: "Operaciones internas y back office",
       title: "Automatización de procesos",
-      summary: "Un sistema para convertir procesos manuales en flujos digitales trazables, con formularios, reglas, aprobaciones, integraciones y control del trabajo pendiente.",
+      summary: "Lleva aprobaciones, tareas y solicitudes a flujos digitales con reglas, responsables e historial de cambios definidos.",
       context: "Muchos procesos críticos siguen avanzando por correo, hojas de cálculo y aprobaciones difíciles de rastrear. Automatizarlos no significa eliminar el juicio humano: significa hacer visible cada estado, responsable y decisión.",
       capabilities: [
         { title: "Modelado del proceso", description: "Estados, transiciones, responsables, plazos y excepciones definidos a partir de la operación real." },
@@ -405,7 +442,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "workflow automation, enterprise workflow, approvals, integrations, traceability",
       sector: "Internal operations and back office",
       title: "Workflow automation",
-      summary: "A system for turning manual processes into traceable digital flows, with forms, rules, approvals, integrations, and control over pending work.",
+      summary: "Move approvals, tasks and requests into digital workflows with defined rules, owners and change history.",
       context: "Many critical processes still move through email, spreadsheets, and approvals that are difficult to trace. Automating them does not mean removing human judgment: it means making every state, owner, and decision visible.",
       capabilities: [
         { title: "Process modeling", description: "States, transitions, owners, deadlines, and exceptions defined from the real operation." },
@@ -421,13 +458,18 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Operational control", description: "Metrics, audit trails, reassignment, exception handling, and evidence export." },
       ],
       operatingContext: "It applies to purchasing, hiring, internal support, document management, commercial validation, or other repeatable processes. The first phase should focus on one high-value flow with clear scope.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
   solution({
     id: "datos",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["inventario", "b2b", "flujos"],
+    contactTopic: {
+      es: "integración y modernización",
+      en: "integration and modernization",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -447,7 +489,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "integración de sistemas, modernización empresarial, migración de datos, APIs, sistemas legados",
       sector: "Tecnología empresarial y transformación",
       title: "Integración y modernización",
-      summary: "Una forma progresiva de conectar sistemas existentes, ordenar datos y modernizar capacidades sin detener la operación ni apostar todo a un reemplazo único.",
+      summary: "Conecta sistemas existentes, mejora sus interfaces y sustituye componentes de forma progresiva sin perder de vista la continuidad operativa.",
       context: "Las organizaciones rara vez pueden reemplazar sus sistemas de una sola vez. La modernización responsable empieza por comprender dependencias, proteger la continuidad y crear rutas de transición que puedan verificarse.",
       capabilities: [
         { title: "Evaluación y mapa de sistemas", description: "Dependencias, fuentes de verdad, calidad de datos, riesgos operativos y prioridades de intervención." },
@@ -471,7 +513,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "systems integration, enterprise modernization, data migration, APIs, legacy systems",
       sector: "Enterprise technology and transformation",
       title: "Integration and modernization",
-      summary: "A progressive way to connect existing systems, organize data, and modernize capabilities without stopping operations or betting everything on a single replacement.",
+      summary: "Connect existing systems, improve their interfaces and replace components progressively with operational continuity in mind.",
       context: "Organizations can rarely replace their systems all at once. Responsible modernization begins by understanding dependencies, protecting continuity, and creating transition paths that can be verified.",
       capabilities: [
         { title: "Assessment and systems map", description: "Dependencies, sources of truth, data quality, operational risks, and intervention priorities." },
@@ -487,13 +529,18 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Control plane", description: "Monitoring, alerts, security, audit trails, and rollback or reprocessing procedures." },
       ],
       operatingContext: "The solution adapts to the criticality and reality of existing systems. It does not assume an ideal architecture; it defines a possible, measurable, and reversible transition when necessary.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
   solution({
     id: "documentos",
     kind: "reference_solution",
     publication: "reference",
+    relatedIds: ["flujos", "datos"],
+    contactTopic: {
+      es: "inteligencia documental",
+      en: "document intelligence",
+    },
     evidence: null,
     media: {
       kind: "concept",
@@ -513,7 +560,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "inteligencia documental, procesamiento de documentos, extracción de datos, revisión humana, IA aplicada",
       sector: "Documentos, cumplimiento y operación",
       title: "Inteligencia documental",
-      summary: "Un sistema para capturar documentos, clasificarlos, extraer información relevante, revisar excepciones y llevar los datos validados a los sistemas empresariales.",
+      summary: "Diseña flujos para clasificar documentos, extraer información y gestionar revisiones humanas antes de incorporar datos a los sistemas de negocio.",
       context: "Facturas, contratos, formularios y soportes llegan en formatos heterogéneos y con distinto nivel de calidad. La automatización útil combina extracción, reglas de validación y revisión humana donde el riesgo lo exige.",
       capabilities: [
         { title: "Captura y clasificación", description: "Recepción desde canales acordados, identificación del tipo documental y asignación de prioridad." },
@@ -537,7 +584,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
       metaKeywords: "document intelligence, document processing, data extraction, human review, applied AI",
       sector: "Documents, compliance, and operations",
       title: "Document intelligence",
-      summary: "A system for capturing documents, classifying them, extracting relevant information, reviewing exceptions, and moving validated data into enterprise systems.",
+      summary: "Design workflows to classify documents, extract information and manage human review before data enters business systems.",
       context: "Invoices, contracts, forms, and supporting documents arrive in heterogeneous formats and with different levels of quality. Useful automation combines extraction, validation rules, and human review where risk requires it.",
       capabilities: [
         { title: "Capture and classification", description: "Reception through agreed channels, document-type identification, and priority assignment." },
@@ -553,7 +600,7 @@ export const SOLUTION_ENTRIES: Solution[] = validateSolutions([
         { title: "Distribution", description: "Connectors to enterprise systems, structured export, and evidence preservation." },
       ],
       operatingContext: "Feasibility depends on volume, source quality, language, format variability, and data sensitivity. Before automating, real samples and acceptable error criteria must be evaluated.",
-      cta: "Ask about this solution",
+      cta: "Discuss this solution",
     },
   }),
 ]);
@@ -597,6 +644,18 @@ export function solutionForPath(pathname: string) {
   return identity ? solutionById(identity.id) : null;
 }
 
+export function solutionContactTopic(id: string, locale: Locale): string | null {
+  const item = PUBLIC_SOLUTIONS.find((candidate) => candidate.id === id);
+  return item ? item.contactTopic[locale] : null;
+}
+
+/** WhatsApp URL whose message is derived from the stable solution ID, not free text. */
+export function whatsappSolutionHref(id: string, locale: Locale) {
+  const topic = solutionContactTopic(id, locale);
+  if (!topic) return null;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(whatsappSolutionMessage(topic, locale))}`;
+}
+
 export const SOLUTIONS_SECTION_COPY = {
   es: {
     eyebrow: "Catálogo",
@@ -622,7 +681,7 @@ export const SOLUTION_DETAIL_COPY = {
   es: {
     back: "Volver a soluciones",
     reference: "Solución de referencia",
-    referenceBody: "Esta página describe un tipo de sistema que Zekrost puede diseñar y construir. No representa un proyecto entregado a un cliente ni implica disponibilidad de un producto empaquetado.",
+    referenceBody: "Un tipo de sistema que Zekrost puede diseñar y construir a medida; cada proyecto real parte del contexto de la organización.",
     evidenceTitle: "Evidencia publicada",
     evidenceVersion: "Versión",
     evidencePublished: "Fecha de publicación",
@@ -644,7 +703,7 @@ export const SOLUTION_DETAIL_COPY = {
   en: {
     back: "Back to solutions",
     reference: "Reference solution",
-    referenceBody: "This page describes a type of system Zekrost can design and build. It does not represent a project delivered to a customer or imply the availability of a packaged product.",
+    referenceBody: "A type of system Zekrost can design and build to measure; every real project starts from the organization's context.",
     evidenceTitle: "Published evidence",
     evidenceVersion: "Version",
     evidencePublished: "Publication date",

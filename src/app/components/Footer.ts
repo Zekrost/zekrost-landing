@@ -1,5 +1,5 @@
 import { html } from "@elurjs/core";
-import { ELUR_DOCS_URL, ELUR_EVIDENCE_URL, ELUR_PACKAGE_URL, EMAIL } from "../data/content.ts";
+import { ELUR_DOCS_URL, ELUR_UNIVERSAL_EVIDENCE_SPEC_URL, ELUR_UNIVERSAL_REPO_URL, EMAIL } from "../data/content.ts";
 import { routesFor, type Locale } from "../data/locale.ts";
 import { whatsappUrl, WHATSAPP_DISPLAY } from "../data/contact.ts";
 import { ArrowUpRightIcon, MailIcon } from "./icons.ts";
@@ -18,7 +18,7 @@ const FOOTER_COPY = {
     companyPage: "Empresa",
     resources: "Recursos",
     contact: "Contacto",
-    github: "Paquete de Elur Universal",
+    github: "Repositorio de Elur Universal",
     docs: "Documentación de Elur",
     evidence: "Evidencia técnica",
     whatsapp: "WhatsApp",
@@ -41,7 +41,7 @@ const FOOTER_COPY = {
     companyPage: "Company",
     resources: "Resources",
     contact: "Contact",
-    github: "Elur Universal package",
+    github: "Elur Universal repository",
     docs: "Elur documentation",
     evidence: "Technical evidence",
     whatsapp: "WhatsApp",
@@ -111,11 +111,11 @@ export function Footer(locale: Locale = "es") {
                 class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
                 ${copy.whatsapp} · ${WHATSAPP_DISPLAY}
               </a>
-              <a href=${ELUR_PACKAGE_URL} target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
+              <a href=${ELUR_UNIVERSAL_REPO_URL} target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zk-secondary transition-colors hover:text-zk-ink">
                 ${ArrowUpRightIcon("h-4 w-4")} ${copy.github}
               </a>
               ${FooterLink(ELUR_DOCS_URL, copy.docs, true)}
-              ${FooterLink(ELUR_EVIDENCE_URL, copy.evidence, true)}
+              ${FooterLink(ELUR_UNIVERSAL_EVIDENCE_SPEC_URL, copy.evidence, true)}
             </div>
           </div>
         </div>

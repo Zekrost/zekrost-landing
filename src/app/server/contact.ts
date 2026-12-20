@@ -1,5 +1,6 @@
 import { CONTACT_AREAS, CONTACT_EMAIL, type ContactArea } from "../data/contact.ts";
 import { solutionRouteEntry } from "../data/solution-routing.ts";
+import { solutionContactTopic } from "../data/solutions.ts";
 import { hitCounter, newId, reserveIdempotencyKey, sha256, storageConfigurationState, storeRecord } from "./contact-store.ts";
 
 const MAX_NAME = 120;
@@ -7,7 +8,6 @@ const MAX_COMPANY = 160;
 const MAX_EMAIL = 254;
 const MAX_PHONE = 60;
 const MAX_MESSAGE = 4000;
-const MAX_TOPIC = 180;
 const MAX_PAGE = 180;
 const fallbackHashSecret = newId();
 
@@ -82,7 +82,6 @@ export function validateContactPayload(input: Record<string, unknown>) {
   const email = clean(input.email, MAX_EMAIL).toLowerCase();
   const phone = clean(input.phone, MAX_PHONE);
   const message = cleanMultiline(input.message, MAX_MESSAGE);
-  const topic = clean(input.topic, MAX_TOPIC);
   const solution = clean(input.solution, 80).toLowerCase();
   const locale = clean(input.locale, 8) === "en" ? "en" : "es";
   const sourcePage = clean(input.sourcePage, MAX_PAGE) || "/";
@@ -98,6 +97,11 @@ export function validateContactPayload(input: Record<string, unknown>) {
   if (solution && !solutionRouteEntry(solution)) errors.solution = "invalid_solution";
 
   if (Object.keys(errors).length) return { errors } as const;
+  // The topic attached to a solution is derived from the server-controlled content
+  // model, never from free query-string or client text. Unknown free-text topics
+  // without a solution are normalized away.
+  const derivedTopic = solution ? solutionContactTopic(solution, locale) : null;
+  const topic = solution ? (derivedTopic ?? undefined) : undefined;
   return {
     payload: {
       interest,
@@ -106,7 +110,7 @@ export function validateContactPayload(input: Record<string, unknown>) {
       email,
       phone: phone || undefined,
       message,
-      topic: topic || undefined,
+      topic,
       solution: solution || undefined,
       locale,
       sourcePage,

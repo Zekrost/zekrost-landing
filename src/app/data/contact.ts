@@ -18,20 +18,20 @@ export type ContactArea = (typeof CONTACT_AREAS)[number];
 
 const WHATSAPP_MESSAGES: Record<Locale, Record<ContactArea, string>> = {
   es: {
-    engineering: "Hola, estoy interesado en conocer las soluciones de ingeniería empresarial de Zekrost.",
-    studio: "Hola, me gustaría recibir información sobre Elur Studio y su acceso anticipado.",
-    cloud: "Hola, estoy interesado en conocer más sobre Elur Cloud.",
+    engineering: "Hola, me gustaría conversar sobre un proyecto de ingeniería de software.",
+    studio: "Hola, me interesa recibir información sobre Elur Studio.",
+    cloud: "Hola, me interesa conocer Elur Cloud.",
     "open-technology": "Hola, me gustaría conocer más sobre la tecnología abierta de Elur.",
     partnerships: "Hola, me gustaría conversar sobre una alianza o colaboración con Zekrost.",
-    other: "Hola, me gustaría conocer más sobre Zekrost y sus soluciones tecnológicas.",
+    other: "Hola, me gustaría conocer más sobre Zekrost.",
   },
   en: {
-    engineering: "Hello, I am interested in learning about Zekrost's enterprise engineering solutions.",
-    studio: "Hello, I would like to receive information about Elur Studio and early access.",
-    cloud: "Hello, I am interested in learning more about Elur Cloud.",
+    engineering: "Hi, I'd like to discuss a software engineering project.",
+    studio: "Hi, I'd like to receive information about Elur Studio.",
+    cloud: "Hi, I'd like to learn more about Elur Cloud.",
     "open-technology": "Hello, I would like to learn more about Elur's open technology.",
     partnerships: "Hello, I would like to discuss a partnership or collaboration with Zekrost.",
-    other: "Hello, I would like to learn more about Zekrost and its technology solutions.",
+    other: "Hi, I'd like to learn more about Zekrost.",
   },
 };
 
@@ -43,11 +43,16 @@ export function whatsappUrl(area: ContactArea = "other", locale: Locale = "es") 
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(WHATSAPP_MESSAGES[locale][area])}`;
 }
 
-export function whatsappSolutionUrl(solutionTitle: string, locale: Locale = "es") {
-  const message = locale === "en"
-    ? `Hello, I would like to discuss the “${solutionTitle}” reference solution with Zekrost Engineering.`
-    : `Hola, me gustaría conversar con Zekrost Engineering sobre la solución de referencia “${solutionTitle}”.`;
-  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+/**
+ * WhatsApp deep link for a solution context. The message is derived from the stable
+ * solution ID through the typed content model — never from free query or user text.
+ * Implemented in solutions-contact.ts to avoid a circular import with solutions.ts.
+ */
+
+export function whatsappSolutionMessage(topic: string, locale: Locale = "es") {
+  return locale === "en"
+    ? `Hi, I'd like to learn more about the ${topic} solution.`
+    : `Hola, me interesa conocer la solución de ${topic}.`;
 }
 
 export function contactHrefWithArea(basePath: string, area?: ContactArea) {
@@ -56,10 +61,13 @@ export function contactHrefWithArea(basePath: string, area?: ContactArea) {
   return `${basePath}${separator}interest=${encodeURIComponent(area)}`;
 }
 
-export function contactHrefForSolution(basePath: string, solutionId: string, solutionTitle?: string) {
+/**
+ * Contact URL for a solution context. Carries only validated identifiers
+ * (`interest` + `solution`); the topic is derived server-side from the solution ID.
+ */
+export function contactHrefForSolution(basePath: string, solutionId: string) {
   const withArea = contactHrefWithArea(basePath, "engineering");
-  const topic = solutionTitle ? `&topic=${encodeURIComponent(solutionTitle)}` : "";
-  return `${withArea}&solution=${encodeURIComponent(solutionId)}${topic}`;
+  return `${withArea}&solution=${encodeURIComponent(solutionId)}`;
 }
 
 export function mailtoFor(area: ContactArea, locale: Locale = "es") {
