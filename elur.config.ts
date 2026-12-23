@@ -39,7 +39,11 @@ const SOLUTION_SITEMAP_URLS = PUBLIC_SOLUTIONS.flatMap((solution) =>
   })),
 );
 
-const SITEMAP_URLS = [...STATIC_SITEMAP_URLS, ...SOLUTION_SITEMAP_URLS];
+const STANDALONE_SITEMAP_URLS = [
+  { url: "/games/honkchain/privacy-policy/", priority: 0.3, changefreq: "yearly" as const },
+];
+
+const SITEMAP_URLS = [...STATIC_SITEMAP_URLS, ...SOLUTION_SITEMAP_URLS, ...STANDALONE_SITEMAP_URLS];
 
 const seoIntegration: ElurKitIntegration = {
   name: "zekrost-seo",
